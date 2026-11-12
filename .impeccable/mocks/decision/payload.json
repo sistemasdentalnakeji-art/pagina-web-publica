@@ -1,0 +1,73 @@
+{
+  "title": "Nuevo diseño del artículo",
+  "question": "Tres formas de armar el artículo de Implantes dentales. Elige una (puedes pedir otras tres).",
+  "options": [
+    {
+      "id": "margen",
+      "kind": "assigned",
+      "label": "Hoja con notas al margen",
+      "kicker": "THE ROLL",
+      "lineage": "Libros de referencia con notas al margen",
+      "thesis": "Una sola columna cómoda para leer; a su lado, en el margen, las fuentes y los otros artículos del tema.",
+      "palette": [
+        "#0a1529",
+        "#ffffff",
+        "#e0b65c",
+        "#7bc3eb"
+      ],
+      "materials": [
+        "columna clara sobre azul noche",
+        "notas al margen con rayita dorada"
+      ],
+      "viewport": "Título grande a la izquierda, foto a todo lo ancho debajo; la respuesta abre la columna y al margen aparecen la FDA y 'Sigue con: All on 4'.",
+      "risk": "Con artículos cortos el margen puede verse vacío si no se llena con los artículos del tema.",
+      "html": ".impeccable/mocks/decision/margen.html"
+    },
+    {
+      "id": "preguntas",
+      "kind": "dealt",
+      "label": "Preguntas a la izquierda, respuestas a la derecha",
+      "lineage": "Folleto de preguntas frecuentes de consultorio",
+      "thesis": "Las tres preguntas del artículo quedan fijas a la izquierda como índice; cada respuesta se lee a la derecha, sin abrir ni cerrar nada.",
+      "palette": [
+        "#0a1529",
+        "#183154",
+        "#e0b65c",
+        "#ffffff"
+      ],
+      "materials": [
+        "vidrio azul",
+        "números dorados grandes"
+      ],
+      "viewport": "Arriba el título y la respuesta breve; abajo dos columnas: 01·02·03 con las preguntas a la izquierda y el texto a la derecha.",
+      "risk": "En celular las dos columnas se vuelven una sola lista y pierde su gracia.",
+      "html": ".impeccable/mocks/decision/preguntas.html"
+    },
+    {
+      "id": "ruta",
+      "kind": "dealt",
+      "label": "Ruta del tema",
+      "lineage": "Serie de guías por capítulos",
+      "thesis": "El artículo es una parada dentro de su tema: una ruta muestra los 4 artículos de Implantes y te lleva al siguiente.",
+      "palette": [
+        "#0a1529",
+        "#e0b65c",
+        "#7bc3eb",
+        "#ffffff"
+      ],
+      "materials": [
+        "línea de ruta dorada",
+        "tarjetas de vidrio azul"
+      ],
+      "viewport": "A la izquierda la ruta 1 de 4 con el artículo actual marcado; al centro el texto; al final una tarjeta grande 'Siguiente: All on 4 implants'.",
+      "risk": "Si un tema tiene un solo artículo, la ruta queda corta.",
+      "html": ".impeccable/mocks/decision/ruta.html"
+    }
+  ],
+  "reroll": true,
+  "steer": true,
+  "buildPath": {
+    "value": "code",
+    "toggle": false
+  }
+}
