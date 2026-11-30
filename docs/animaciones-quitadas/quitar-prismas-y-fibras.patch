@@ -1,0 +1,765 @@
+diff --git a/src/components/decor/FibersBackground.tsx b/src/components/decor/FibersBackground.tsx
+index 4bb4dba..3750f09 100644
+--- a/src/components/decor/FibersBackground.tsx
++++ b/src/components/decor/FibersBackground.tsx
+@@ -1,6 +1,6 @@
+ // ─────────────────────────────────────────────────────────────────────────────
+ // FONDO DE FIBRAS: GhostFibers de React Bits con los colores del proyecto (azul de marca, aguamarina del hero y un celeste
+-// claro para los destellos). Lo usan el héroe del homepage y /nosotros/.
++// claro para los destellos). Lo usa /nosotros/ (el héroe del homepage ya no: docs/animaciones-quitadas.md).
+ // Rellena a su contenedor (absolute, detrás del contenido). Dentro de una banda con `band--clip` (páginas largas) se queda
+ // fijo del tamaño de la pantalla (sticky, ver ghost-fibers.css). Respeta "Pausar animaciones" (evento `motionchange`);
+ // "reducir movimiento" lo respeta el propio GhostFibers.
+@@ -14,7 +14,7 @@ import { motionOff } from '@/lib/motion'
+ // Azul de marca y aguamarina: los mismos de la aurora del hero y del footer.
+ const [BRAND, , AQUA] = AURORA_PALETTES.dark.colors
+ 
+-export function FibersBackground({ lightMode = false }: { lightMode?: boolean }) {
++export function FibersBackground() {
+   const [paused, setPaused] = useState(false)
+ 
+   useEffect(() => {
+@@ -31,7 +31,6 @@ export function FibersBackground({ lightMode = false }: { lightMode?: boolean })
+         glowColor={BRAND}
+         secondaryColor={AQUA}
+         lineColor="#bfe9f5"
+-        lightMode={lightMode}
+         dpr={0.75}
+         paused={paused}
+       />
+diff --git a/src/components/decor/ParticlesBackground.tsx b/src/components/decor/ParticlesBackground.tsx
+deleted file mode 100644
+index 2fa72cf..0000000
+--- a/src/components/decor/ParticlesBackground.tsx
++++ /dev/null
+@@ -1,221 +0,0 @@
+-// ─────────────────────────────────────────────────────────────────────────────
+-// FONDO DE PARTÍCULAS (estilo particles.js): sección diente, Servicios destacados y Agendar (menos partículas) del homepage.
+-// • Unas 140 partículas por cada 800×800 px que flotan al azar, rebotan en los bordes, titilan y cambian de tamaño; las
+-//   cercanas (160 px) se unen con líneas.
+-// • Prisma: el color corre por la paleta de la marca (oro → blanco → azul claro → azul) a lo ancho de la banda, y al acercar
+-//   el mouse las partículas se conectan con el cursor en un abanico oro → blanco → azul según el ángulo.
+-// • Un clic agrega 4 partículas donde se hizo.
+-// • `avoid`: selector de un elemento (el diente de la sección diente) alrededor del cual las partículas y líneas se desvanecen.
+-// Sin librería ni CDN (la CSP de vercel.json no permite scripts externos). Se pasa como `decor` de una Band: queda encima
+-// del fondo y debajo del contenido (particles-bg.css, que también lo oculta en celular y tableta). Respeta "Pausar
+-// animaciones" / "reducir movimiento" (queda quieto) y se detiene fuera de pantalla.
+-// ─────────────────────────────────────────────────────────────────────────────
+-
+-import { useEffect, useRef } from 'react'
+-import { motionOff } from '@/lib/motion'
+-import { BRAND, GOLD, SKY, WHITE, paletteAt, rgba } from './palette'
+-
+-/** Abanico de luz, del oro al azul (el "arcoíris" de la marca). */
+-const FAN = [GOLD, [240, 214, 150], WHITE, SKY, [90, 152, 214], BRAND]
+-/** Distancias (px a 1440 de ancho): líneas entre partículas y alcance del mouse. */
+-const LINK = 160
+-const GRAB = 220
+-/** Partículas por cada 800×800 px y tope (las líneas se revisan por pares). */
+-const DENSITY = 140
+-const MAX = 200
+-const PUSH = 4
+-/** Menos partículas en todo el sitio (-30 %): el prisma acompaña, no protagoniza. */
+-const AMOUNT = 0.7
+-/** Brillo según la posición: pleno en los costados y nada en el centro (el texto queda limpio y se dibuja menos). */
+-const CLEAR = 0.4 // franja central vacía: 40 % del ancho
+-const side = (x: number, width: number) =>
+-  Math.min(1, Math.max(0, (Math.abs((2 * x) / width - 1) - CLEAR) / (0.85 - CLEAR))) ** 1.2
+-
+-interface Particle {
+-  x: number
+-  y: number
+-  vx: number
+-  vy: number
+-  /** Radio máximo (1…3) y fase del titileo y del tamaño. */
+-  r: number
+-  phase: number
+-}
+-
+-const spawn = (x: number, y: number): Particle => {
+-  const a = Math.random() * Math.PI * 2
+-  const v = 0.3 + Math.random() * 0.7
+-  return { x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 1 + Math.random() * 2, phase: Math.random() * 6 }
+-}
+-
+-/** Hueco alrededor de `avoid`: vacío hasta HOLE × su tamaño y se llena en FADE px más. */
+-const HOLE = 1.1
+-const FADE = 110
+-
+-interface ParticlesProps {
+-  /** Partículas por cada 800×800 px. */
+-  density?: number
+-  /** Tope de partículas (las líneas se revisan por pares). */
+-  max?: number
+-  /** Selector del elemento que debe quedar libre de partículas (se sigue cuadro a cuadro: puede moverse). */
+-  avoid?: string
+-}
+-
+-export function ParticlesBackground({ density = DENSITY, max = MAX, avoid }: ParticlesProps) {
+-  const ref = useRef<HTMLCanvasElement>(null)
+-
+-  useEffect(() => {
+-    const canvas = ref.current
+-    const host = canvas?.parentElement
+-    const ctx = canvas?.getContext('2d')
+-    if (!canvas || !host || !ctx) return
+-
+-    let width = 0
+-    let height = 0
+-    let particles: Particle[] = []
+-    let mouse: { x: number; y: number } | null = null
+-    let visible = false
+-    let frame = 0
+-    let last = 0
+-    let time = 0
+-
+-    const scale = () => Math.min(1.2, Math.max(0.65, width / 1440))
+-    /** Color de prisma según la posición horizontal (y corre despacio con el tiempo). */
+-    const tint = (x: number) => paletteAt((x / width) * 1.5 + time * 0.05)
+-
+-    const draw = () => {
+-      ctx.clearRect(0, 0, width, height)
+-      // Oculto (celular y tableta): el lienzo mide 0 y tint() dividiría entre 0.
+-      if (!width) return
+-      // Opacidad de cada partícula según su distancia al elemento que se evita (1 = sin hueco).
+-      const box = avoid ? document.querySelector(avoid)?.getBoundingClientRect() : undefined
+-      const origin = canvas.getBoundingClientRect()
+-      const fade = particles.map((p) => {
+-        const s = side(p.x, width)
+-        if (!box?.width) return s
+-        const d = Math.hypot(p.x + origin.left - (box.left + box.width / 2), p.y + origin.top - (box.top + box.height / 2))
+-        const inner = (Math.max(box.width, box.height) / 2) * HOLE
+-        return s * Math.min(1, Math.max(0, (d - inner) / FADE))
+-      })
+-      const link = LINK * scale()
+-      ctx.lineWidth = 1.2
+-      for (let i = 0; i < particles.length; i++) {
+-        if (!fade[i]) continue // en el centro no hay líneas: se salta la mitad del cálculo
+-        const a = particles[i]
+-        for (let j = i + 1; j < particles.length; j++) {
+-          const b = particles[j]
+-          const d = Math.hypot(a.x - b.x, a.y - b.y)
+-          const f = Math.min(fade[i], fade[j])
+-          if (d >= link || !f) continue
+-          ctx.strokeStyle = rgba(tint((a.x + b.x) / 2), 0.4 * (1 - d / link) * f)
+-          ctx.beginPath()
+-          ctx.moveTo(a.x, a.y)
+-          ctx.lineTo(b.x, b.y)
+-          ctx.stroke()
+-        }
+-      }
+-
+-      if (mouse) {
+-        const grab = GRAB * scale()
+-        for (const [i, p] of particles.entries()) {
+-          const d = Math.hypot(p.x - mouse.x, p.y - mouse.y)
+-          if (d >= grab || !fade[i]) continue
+-          // Abanico de prisma: el color depende del ángulo con que la partícula ve al cursor.
+-          const angle = Math.atan2(p.y - mouse.y, p.x - mouse.x) / Math.PI
+-          ctx.strokeStyle = rgba(FAN[Math.floor(((angle + 1) / 2) * FAN.length) % FAN.length], 0.8 * (1 - d / grab) * fade[i])
+-          ctx.beginPath()
+-          ctx.moveTo(mouse.x, mouse.y)
+-          ctx.lineTo(p.x, p.y)
+-          ctx.stroke()
+-        }
+-      }
+-
+-      for (const [i, p] of particles.entries()) {
+-        if (!fade[i]) continue
+-        const wave = Math.sin(time + p.phase)
+-        ctx.fillStyle = rgba(tint(p.x), (0.5 + 0.2 * wave) * fade[i])
+-        ctx.beginPath()
+-        ctx.arc(p.x, p.y, Math.max(1, p.r * (0.75 + 0.25 * wave)), 0, Math.PI * 2)
+-        ctx.fill()
+-      }
+-    }
+-
+-    const tick = (now: number) => {
+-      frame = 0
+-      // Pasos medidos en tiempo (no en cuadros) para moverse igual en pantallas de 60 y de 120 Hz.
+-      const step = last ? Math.min(0.05, (now - last) / 1000) * 60 : 1
+-      last = now
+-      time += step / 60
+-      for (const p of particles) {
+-        p.x += p.vx * step
+-        p.y += p.vy * step
+-        if (p.x < 0 || p.x > width) p.vx = -p.vx
+-        if (p.y < 0 || p.y > height) p.vy = -p.vy
+-      }
+-      draw()
+-      play()
+-    }
+-
+-    const play = () => {
+-      if (motionOff()) last = 0
+-      else if (!frame && visible && width) frame = requestAnimationFrame(tick)
+-    }
+-
+-    const resize = () => {
+-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5) // puntos de 1-2 px: 1.5 se ve igual y pinta ~44% menos
+-      width = canvas.clientWidth
+-      height = canvas.clientHeight
+-      canvas.width = width * dpr
+-      canvas.height = height * dpr
+-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+-      const count = Math.min(max, Math.round((AMOUNT * density * width * height) / (800 * 800)))
+-      particles = Array.from({ length: count }, () => spawn(Math.random() * width, Math.random() * height))
+-      draw()
+-      play()
+-    }
+-
+-    // El mouse se escucha en la sección entera: el lienzo va debajo del contenido y no recibe eventos.
+-    const point = (e: PointerEvent) => {
+-      const rect = canvas.getBoundingClientRect()
+-      return { x: e.clientX - rect.left, y: e.clientY - rect.top }
+-    }
+-    const onMove = (e: PointerEvent) => {
+-      mouse = point(e)
+-      if (motionOff()) draw()
+-    }
+-    const onLeave = () => {
+-      mouse = null
+-      if (motionOff()) draw()
+-    }
+-    const onDown = (e: PointerEvent) => {
+-      const { x, y } = point(e)
+-      particles.push(...Array.from({ length: PUSH }, () => spawn(x, y)))
+-      // Las más viejas salen primero para no pasar del tope.
+-      if (particles.length > max) particles.splice(0, particles.length - max)
+-      if (motionOff()) draw()
+-    }
+-
+-    const sizeObserver = new ResizeObserver(resize)
+-    sizeObserver.observe(canvas)
+-    const viewObserver = new IntersectionObserver(([entry]) => {
+-      visible = entry.isIntersecting
+-      last = 0
+-      play()
+-    })
+-    viewObserver.observe(canvas)
+-    host.addEventListener('pointermove', onMove)
+-    host.addEventListener('pointerleave', onLeave)
+-    host.addEventListener('pointerdown', onDown)
+-    window.addEventListener('motionchange', play)
+-    return () => {
+-      cancelAnimationFrame(frame)
+-      sizeObserver.disconnect()
+-      viewObserver.disconnect()
+-      host.removeEventListener('pointermove', onMove)
+-      host.removeEventListener('pointerleave', onLeave)
+-      host.removeEventListener('pointerdown', onDown)
+-      window.removeEventListener('motionchange', play)
+-    }
+-  }, [density, max, avoid])
+-
+-  return <canvas ref={ref} className="particles-bg" aria-hidden="true" />
+-}
+diff --git a/src/components/decor/palette.ts b/src/components/decor/palette.ts
+index 8f18acd..205bd36 100644
+--- a/src/components/decor/palette.ts
++++ b/src/components/decor/palette.ts
+@@ -1,4 +1,4 @@
+-// Colores de prisma de la marca para el fondo de partículas (ParticlesBackground).
++// Colores de prisma de la marca para el círculo con siluetas (rings/Rings.tsx).
+ 
+ // Paleta de la marca (tokens.css): oro base, blanco, azul claro del isotipo y azul del isotipo.
+ export const GOLD = [224, 182, 92]
+diff --git a/src/pages/home/HomePage.tsx b/src/pages/home/HomePage.tsx
+index 8889464..764a36b 100644
+--- a/src/pages/home/HomePage.tsx
++++ b/src/pages/home/HomePage.tsx
+@@ -18,11 +18,10 @@ import { ContactLocation } from '@/pages/home/sections/ContactLocation'
+ 
+ export function HomePage() {
+   return (
+-    // Un solo fondo para toda la página (el degradado azul del hero, en App.tsx), fijo detrás de las secciones. Las
+-    // fibras de luz animadas van solo en el hero.
++    // Un solo fondo para toda la página (el degradado azul del hero, en App.tsx), fijo detrás de las secciones.
+     <div className="home-canvas">
+       <GlassLights gold="none" />
+-      {/* Primera pantalla, con las fibras de luz */}
++      {/* Primera pantalla */}
+       <Hero />
+       {/* Tres mensajes animados con el scroll */}
+       <SeccionDiente />
+diff --git a/src/pages/home/sections/FeaturedServices.tsx b/src/pages/home/sections/FeaturedServices.tsx
+index 20867f9..946df39 100644
+--- a/src/pages/home/sections/FeaturedServices.tsx
++++ b/src/pages/home/sections/FeaturedServices.tsx
+@@ -16,7 +16,6 @@ import { FEATURED_ITEMS, type FeaturedItem } from '@/data/featuredServices'
+ import { SERVICES_SECTION } from '@/data/home'
+ import { UI } from '@/data/ui'
+ import { Band } from '@/components/decor/Band'
+-import { ParticlesBackground } from '@/components/decor/ParticlesBackground'
+ import { Carousel } from '@/components/ui/Carousel'
+ import { Icon } from '@/components/ui/Icon'
+ import { InteractiveHoverContent } from '@/components/ui/AnimatedButtons'
+@@ -83,7 +82,7 @@ export function FeaturedServices() {
+   const lang = useLang()
+   const section = SERVICES_SECTION[lang]
+   return (
+-    <Band tone="tint" className="band--services" labelledBy="servicios-titulo" waveTop="flip" decor={<ParticlesBackground />}>
++    <Band tone="tint" className="band--services" labelledBy="servicios-titulo" waveTop="flip">
+       <div className="container">
+         <header className="section-head">
+           <h2 id="servicios-titulo" className="section-title">
+diff --git a/src/pages/home/sections/Hero.tsx b/src/pages/home/sections/Hero.tsx
+index 8fdd1a8..0a7f138 100644
+--- a/src/pages/home/sections/Hero.tsx
++++ b/src/pages/home/sections/Hero.tsx
+@@ -2,11 +2,10 @@ import { InteractiveHoverContent } from '@/components/ui/AnimatedButtons'
+ // ─────────────────────────────────────────────────────────────────────────────
+ // SECCIÓN HERO (primera pantalla del homepage)
+ //
+-// Fondo de fibras de luz animadas + orbe con el isotipo + título, texto, botones y frases.
++// Orbe con el isotipo + título, texto, botones y frases sobre el degradado azul fijo de toda la homepage (HomePage.tsx y
++// home/canvas.css). Las fibras de luz animadas se quitaron por rendimiento (docs/animaciones-quitadas.md).
+ // • Textos y tema (oscuro/claro) → src/data/home.ts (HERO).
+ // • Burbujas flotantes → hero.ambientLabels en src/data/home.ts.
+-// • Fibras de luz animadas → src/components/decor/FibersBackground.tsx (solo aquí). El degradado azul es el fondo fijo
+-//   compartido por toda la homepage (HomePage.tsx y home/canvas.css).
+ // • Estilos → src/styles/pages/home/hero.css.
+ // ─────────────────────────────────────────────────────────────────────────────
+ 
+@@ -15,7 +14,6 @@ import { useLang } from '@/app/lang'
+ import { SCHEDULE_ANCHOR, routeOf, type ServiceKey } from '@/config/routes'
+ import { SITE } from '@/config/site'
+ import { HERO } from '@/data/home'
+-import { FibersBackground } from '@/components/decor/FibersBackground'
+ import { BrandOrb } from '@/components/ui/BrandOrb'
+ import { ExternalLink } from '@/components/ui/ExternalLink'
+ import { Icon } from '@/components/ui/Icon'
+@@ -30,7 +28,6 @@ export function Hero() {
+   const hero = HERO[lang]
+   return (
+     <section className={`hero hero--${hero.theme}`} aria-labelledby="hero-titulo">
+-      <FibersBackground lightMode={hero.theme === 'light'} />
+       <div className="hero__scrim" aria-hidden="true" />
+       <SectionDecor variant="wave" position="bottom" />
+ 
+diff --git a/src/pages/home/sections/Partners.tsx b/src/pages/home/sections/Partners.tsx
+index 6e86f26..e1c14db 100644
+--- a/src/pages/home/sections/Partners.tsx
++++ b/src/pages/home/sections/Partners.tsx
+@@ -10,7 +10,6 @@
+ // • Estilos → src/styles/pages/home/partners.css.
+ // ─────────────────────────────────────────────────────────────────────────────
+ 
+-import { ParticlesBackground } from '@/components/decor/ParticlesBackground'
+ import type { CSSProperties } from 'react'
+ import { useLang } from '@/app/lang'
+ import { PARTNER_GROUPS, PARTNERS_CTA, PARTNERS_CTA_LABEL, type Partner } from '@/data/partners'
+@@ -59,7 +58,6 @@ export function Partners() {
+       className="partners-band"
+       labelledBy="aseguranzas-titulo"
+       waveTop="plain"
+-      decor={<ParticlesBackground density={110} max={180} />}
+     >
+       <div className="container">
+         <header className="section-head">
+diff --git a/src/pages/home/sections/Reviews.tsx b/src/pages/home/sections/Reviews.tsx
+index d13a4dd..4b0f1de 100644
+--- a/src/pages/home/sections/Reviews.tsx
++++ b/src/pages/home/sections/Reviews.tsx
+@@ -15,7 +15,6 @@ import { UI } from '@/data/ui'
+ import { REVIEWS_SECTION } from '@/data/home'
+ import { Marquee } from '@/components/ui/Marquee'
+ import { Band } from '@/components/decor/Band'
+-import { ParticlesBackground } from '@/components/decor/ParticlesBackground'
+ import { ExternalLink } from '@/components/ui/ExternalLink'
+ import { Stars } from '@/components/ui/Stars'
+ import { useGoogleReviews } from '@/lib/useGoogleReviews'
+@@ -126,9 +125,6 @@ export function Reviews() {
+   const cardsBottom = [...cards.slice(shift), ...cards.slice(0, shift)]
+   return (
+     <Band tone="tint" className="reviews-band" labelledBy="resenas-titulo">
+-      {/* Prismas de las orillas: solo detrás de "Google" y la ventana; las filas de reseñas de abajo quedan sin ellos. */}
+-      <div className="reviews-top">
+-        <ParticlesBackground density={110} max={180} />
+       <div className="container">
+         <div className="reviews-intro">
+           <div className="reviews-intro__google">
+@@ -181,7 +177,6 @@ export function Reviews() {
+           </div>
+         </div>
+       </div>
+-      </div>
+ 
+       {cards.length > 0 && (
+         <div className="reviews-rows">
+diff --git a/src/pages/home/sections/Schedule.tsx b/src/pages/home/sections/Schedule.tsx
+index 67580e2..346e2e9 100644
+--- a/src/pages/home/sections/Schedule.tsx
++++ b/src/pages/home/sections/Schedule.tsx
+@@ -14,7 +14,6 @@ import { SCHEDULE } from '@/data/home'
+ import { UI } from '@/data/ui'
+ import { BookingForm } from '@/features/booking/BookingForm'
+ import { Band } from '@/components/decor/Band'
+-import { ParticlesBackground } from '@/components/decor/ParticlesBackground'
+ import { ExternalLink } from '@/components/ui/ExternalLink'
+ import { Icon } from '@/components/ui/Icon'
+ import { SectionIntro } from '@/components/ui/SectionIntro'
+@@ -22,12 +21,10 @@ import { SectionIntro } from '@/components/ui/SectionIntro'
+ interface ScheduleProps {
+   /** Servicio preseleccionado en el formulario (se usa en las páginas de servicio). */
+   service?: string
+-  /** Fondo de partículas. Las páginas de servicio lo apagan (fondo sin animación). */
+-  flow?: boolean
+ }
+ 
+ /** También es la sección 3 de las páginas de servicio (src/pages/service/ServicePage.tsx). */
+-export function Schedule({ service, flow = true }: ScheduleProps) {
++export function Schedule({ service }: ScheduleProps) {
+   const lang = useLang()
+   const schedule = SCHEDULE[lang]
+   return (
+@@ -37,7 +34,6 @@ export function Schedule({ service, flow = true }: ScheduleProps) {
+       className="band--schedule"
+       labelledBy="agendar-titulo"
+       waveTop="plain"
+-      decor={flow && <ParticlesBackground density={110} max={200} avoid=".story__tip" />}
+     >
+       <div className="container">
+         <div className="schedule">
+diff --git a/src/pages/home/sections/SeccionDiente.tsx b/src/pages/home/sections/SeccionDiente.tsx
+index 966d082..c62d8ee 100644
+--- a/src/pages/home/sections/SeccionDiente.tsx
++++ b/src/pages/home/sections/SeccionDiente.tsx
+@@ -1,5 +1,5 @@
+ // ─────────────────────────────────────────────────────────────────────────────
+-// SECCIÓN DEBAJO DEL HERO: tres mensajes ("un hilo de sonrisa") sobre el fondo de partículas
++// SECCIÓN DEBAJO DEL HERO: tres mensajes ("un hilo de sonrisa")
+ //
+ //   1. Deseo cotidiano → a la izquierda.
+ //   2. Lo importante del cuidado (h2) → centrado.
+@@ -20,7 +20,6 @@ import { useLang } from '@/app/lang'
+ import { STORY, type StoryLines } from '@/data/story'
+ import { AnimatedLines, type Line } from '@/components/decor/SectionDecor'
+ import { Band } from '@/components/decor/Band'
+-import { ParticlesBackground } from '@/components/decor/ParticlesBackground'
+ import { storyThread, type StoryLayout } from '@/lib/storyThread'
+ import { below, BP } from '@/config/breakpoints'
+ 
+@@ -273,7 +272,7 @@ export function SeccionDiente() {
+   const scrub = useScrollScrub(areaRef, layout ? d : undefined)
+ 
+   return (
+-    <Band tone="tint" className="story" labelledBy="historia-titulo" decor={<ParticlesBackground avoid=".story__tip" />}>
++    <Band tone="tint" className="story" labelledBy="historia-titulo">
+       <div ref={areaRef} className={scrub ? 'container story__inner story--scrub' : 'container story__inner'}>
+         {/* Hilo decorativo: curva animada como las de Agendar, que se va dibujando con el scroll (máscara .decor-reveal)
+             con el diente en la punta. */}
+diff --git a/src/pages/home/sections/Testimonials.tsx b/src/pages/home/sections/Testimonials.tsx
+index acaaf61..a832ae1 100644
+--- a/src/pages/home/sections/Testimonials.tsx
++++ b/src/pages/home/sections/Testimonials.tsx
+@@ -3,7 +3,6 @@
+ //   • Izquierda: los videos de pacientes. • Derecha: las reseñas (foto + cita).
+ // En cada panel solo una tarjeta está abierta; las demás quedan como tiras con su foto/portada, nombre y "+" (o "▶").
+ // Al tocar otra, se abre y la anterior se guarda. Inspirado en "pastel-testimonial-section" (21st.dev).
+-// Fondo: las partículas de prisma de Servicios destacados (máscaras en testimonials.css y services.css).
+ //
+ // Accesibilidad (patrón acordeón APG): cada tarjeta es un <h3><button aria-expanded>; en la abierta el botón es la "×" y la cierra
+ // (con todas cerradas, las tiras llenan el panel). Las flechas del teclado mueven el foco entre encabezados sin abrir; Enter/Espacio abre.
+@@ -18,7 +17,6 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore, type Keyboard
+ import { useLang } from '@/app/lang'
+ import { TESTIMONIAL_VIDEOS, TESTIMONIALS, TESTIMONIALS_SECTION, type Testimonial } from '@/data/testimonials'
+ import { Band } from '@/components/decor/Band'
+-import { ParticlesBackground } from '@/components/decor/ParticlesBackground'
+ import { BrandOrb } from '@/components/ui/BrandOrb'
+ import { Icon } from '@/components/ui/Icon'
+ import { SectionIntro } from '@/components/ui/SectionIntro'
+@@ -215,7 +213,7 @@ export function Testimonials() {
+   if (VIDEOS.length + REVIEWS.length === 0) return null
+ 
+   return (
+-    <Band tone="white" className="testimonials-band" labelledBy="testimonios-titulo" decor={<ParticlesBackground density={150} max={180} />}>
++    <Band tone="white" className="testimonials-band" labelledBy="testimonios-titulo">
+       <div className="container">
+         <div className="testimonials-intro">
+           <SectionIntro icon="message" id="testimonios-titulo" title={section.title} text={section.text} />
+diff --git a/src/pages/service/ServicePage.tsx b/src/pages/service/ServicePage.tsx
+index 0e9d3dc..e13aad2 100644
+--- a/src/pages/service/ServicePage.tsx
++++ b/src/pages/service/ServicePage.tsx
+@@ -36,7 +36,7 @@ export function ServicePage({ route, content }: ServicePageProps) {
+       <ServiceAbout content={content} serviceKey={route.key} />
+       {/* 3. Agenda (el botón "Reservar cita" baja hasta aquí) */}
+       {/* El formulario guarda el nombre en español (valor fijo que valida Code.gs), sea cual sea el idioma de la página. */}
+-      <Schedule service={routeOf(route.key, 'es').label} flow={false} />
++      <Schedule service={routeOf(route.key, 'es').label} />
+     </div>
+   )
+ }
+diff --git a/src/styles/components/ghost-fibers.css b/src/styles/components/ghost-fibers.css
+index 633ceb5..d094c53 100644
+--- a/src/styles/components/ghost-fibers.css
++++ b/src/styles/components/ghost-fibers.css
+@@ -1,5 +1,5 @@
+ /* ==========================================================================
+-   GhostFibers (components/decor/GhostFibers.tsx, de React Bits) y su fondo (FibersBackground.tsx): héroe y /nosotros/.
++   GhostFibers (components/decor/GhostFibers.tsx, de React Bits) y su fondo (FibersBackground.tsx): /nosotros/.
+    ========================================================================== */
+ .ghost-fibers-container {
+   position: relative;
+diff --git a/src/styles/components/particles-bg.css b/src/styles/components/particles-bg.css
+deleted file mode 100644
+index 194f257..0000000
+--- a/src/styles/components/particles-bg.css
++++ /dev/null
+@@ -1,22 +0,0 @@
+-/* ==========================================================================
+-   Fondo de nodos (components/decor/ParticlesBackground.tsx): sección diente y Servicios destacados del homepage.
+-   Rellena la banda, encima de su fondo y debajo del contenido (la banda lleva isolation). Va primero en el DOM, así que
+-   el hilo y el diente de la sección diente (también z-index -1) se pintan encima.
+-   ========================================================================== */
+-.particles-bg {
+-  position: absolute;
+-  inset: 0;
+-  z-index: -1;
+-  display: block;
+-  width: 100%;
+-  height: 100%;
+-  pointer-events: none;
+-}
+-
+-/* Celular y tableta (antes de BP.lg): sin figuras, no caben sin tapar el texto. Con display none el lienzo mide 0 y no
+-   se dibuja ni anima. */
+-@media (width < 960px) {
+-  .particles-bg {
+-    display: none;
+-  }
+-}
+diff --git a/src/styles/index.css b/src/styles/index.css
+index bb5f4d3..d031845 100644
+--- a/src/styles/index.css
++++ b/src/styles/index.css
+@@ -25,7 +25,6 @@
+ @import './components/page-gradient.css';
+ @import './components/page-plasma.css';
+ @import './components/ghost-fibers.css';
+-@import './components/particles-bg.css';
+ @import './components/shiny-text.css';
+ @import './components/text-blur-reveal.css';
+ @import './components/spin-shutter.css';
+diff --git a/src/styles/pages/home/canvas.css b/src/styles/pages/home/canvas.css
+index f8f86f2..5b41cd9 100644
+--- a/src/styles/pages/home/canvas.css
++++ b/src/styles/pages/home/canvas.css
+@@ -1,6 +1,6 @@
+ /* ==========================================================================
+    Fondo compartido de la homepage (pages/home/HomePage.tsx): el degradado azul del hero queda fijo del tamaño de la
+-   pantalla (lo pone App.tsx en .page-shell) detrás de TODAS las secciones y del footer; las fibras de luz solo en el hero.
++   pantalla (lo pone App.tsx en .page-shell) detrás de TODAS las secciones y del footer.
+    Como en /nosotros/: títulos dorados, textos claros y paneles de vidrio azul translúcido para que el contenido no se
+    pierda. Las decoraciones propias de cada sección (diente, curvas del formulario, círculos) se conservan; solo se
+    ocultan las olas y el arco blanco, que unían bandas de colores distintos.
+@@ -13,13 +13,13 @@
+   isolation: isolate;
+   margin: var(--band-gap) var(--band-gap) 0;
+   border-radius: var(--band-radius) var(--band-radius) 0 0;
+-  /* clip (no hidden): las fibras sticky y las animaciones ligadas al scroll necesitan que no sea contenedor de scroll. */
++  /* clip (no hidden): las animaciones ligadas al scroll necesitan que no sea contenedor de scroll. */
+   /* Solo a los lados: abajo, los anillos de Contacto pueden pasar al footer sin quedar cortados en línea recta. */
+   overflow-x: clip;
+   color: var(--text-on-dark);
+ }
+ 
+-/* Fondo: el degradado fijo compartido (components/decor/PageGradient.tsx). Las fibras de luz van solo en el hero (Hero.tsx). */
++/* Fondo: el degradado fijo compartido (components/decor/PageGradient.tsx). */
+ 
+ /* Las secciones ya no llevan fondo propio: se ven sobre el fondo compartido. */
+ .home-canvas .hero,
+@@ -33,19 +33,6 @@
+   border-radius: 0;
+ }
+ 
+-/* Las fibras del hero se desvanecen solo en los últimos 140 px, para no dejar un corte con la sección siguiente sin
+-   recortar la animación. */
+-.home-canvas .hero .fibers-bg {
+-  -webkit-mask-image: linear-gradient(#000 calc(100% - 140px), transparent);
+-  mask-image: linear-gradient(#000 calc(100% - 140px), transparent);
+-}
+-
+-/* Las fibras se ven igual que en /nosotros/ (about.css): la misma intensidad atenuada. */
+-.home-canvas .hero .fibers-bg__view {
+-  opacity: 0.76;
+-  filter: saturate(0.82) contrast(0.92);
+-}
+-
+ .home-canvas .band {
+   margin-top: 0;
+ }
+diff --git a/src/styles/pages/home/hero.css b/src/styles/pages/home/hero.css
+index e2b1732..3cec943 100644
+--- a/src/styles/pages/home/hero.css
++++ b/src/styles/pages/home/hero.css
+@@ -1,5 +1,5 @@
+ /* ==========================================================================
+-   Hero (fibras de luz de GhostFibers + orbe luminoso + etiquetas ambientales)
++   Hero (orbe luminoso + etiquetas ambientales)
+    Diseño inspirado en "Hero 21" de React Bits Pro, recreado con código propio
+    y los azules de la clínica.
+    ========================================================================== */
+@@ -41,12 +41,7 @@
+     var(--hero-bg);
+ }
+ 
+-/* El fondo de fibras (FibersBackground) va debajo del velo. */
+-.hero .fibers-bg {
+-  z-index: -3;
+-}
+-
+-/* Velo para asegurar el contraste del texto sobre las fibras. */
++/* Velo para asegurar el contraste del texto sobre el fondo. */
+ .hero__scrim {
+   position: absolute;
+   inset: 0;
+@@ -297,18 +292,8 @@
+   }
+ }
+ 
+-/* Escritorio: contenido a la izquierda. Las fibras se corren a la izquierda (la parte más densa queda detrás de las letras) y
+-   se desvanecen hacia la derecha, donde van las burbujas. */
++/* Escritorio: contenido a la izquierda; a la derecha van las burbujas. */
+ @media (width >= 1080px) {
+-  .hero .fibers-bg {
+-    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 35%, transparent 62%);
+-    mask-image: linear-gradient(90deg, #000 0%, #000 35%, transparent 62%);
+-  }
+-
+-  .hero .fibers-bg__view {
+-    transform: translateX(-22%);
+-  }
+-
+   .hero__scrim {
+     background: linear-gradient(90deg, rgba(var(--hero-scrim), 0.62) 0%, rgba(var(--hero-scrim), 0.28) 45%, transparent 72%);
+   }
+diff --git a/src/styles/pages/home/partners.css b/src/styles/pages/home/partners.css
+index ce3734d..398cbaa 100644
+--- a/src/styles/pages/home/partners.css
++++ b/src/styles/pages/home/partners.css
+@@ -357,28 +357,3 @@ html[data-motion='paused'] .rail__track {
+ html[data-motion='paused'] .rail__list--copy {
+   display: none;
+ }
+-
+-/* Prismas (ParticlesBackground) en las orillas izquierda y derecha, fuera del contenido: siguen los de Servicios destacados. */
+-.partners-band .particles-bg,
+-.reviews-top .particles-bg {
+-  --edge: calc(50% - var(--container) / 2);
+-
+-  mask-image: linear-gradient(
+-    to right,
+-    #000 calc(var(--edge) - 120px),
+-    transparent calc(var(--edge) + 10px),
+-    transparent calc(100% - var(--edge) - 10px),
+-    #000 calc(100% - var(--edge) + 120px)
+-  );
+-}
+-
+-/* Reseñas de Google: el lienzo cubre solo el bloque de Google, desde donde termina Aseguranzas (el relleno de la banda). */
+-.reviews-top {
+-  position: relative;
+-}
+-
+-.reviews-top .particles-bg {
+-  top: calc(var(--band-padding) * -1);
+-  height: auto;
+-  bottom: 0;
+-}
+diff --git a/src/styles/pages/home/schedule.css b/src/styles/pages/home/schedule.css
+index 5753780..462166b 100644
+--- a/src/styles/pages/home/schedule.css
++++ b/src/styles/pages/home/schedule.css
+@@ -146,12 +146,6 @@
+   }
+ }
+ 
+-/* Fondo de partículas (ParticlesBackground): toda la sección. Arriba y abajo se ven completas (arriba se unen con las de
+-   la sección anterior); en medio, detrás del texto de la izquierda, quedan tenues para que se lea bien. */
+-.band--schedule .particles-bg {
+-  mask-image: linear-gradient(#000, rgba(0, 0, 0, 0.22) 14%, rgba(0, 0, 0, 0.22) 40%, #000 62%);
+-}
+-
+ /* ---------------------------------------------------------------------------
+    Formulario
+    --------------------------------------------------------------------------- */
+diff --git a/src/styles/pages/home/services.css b/src/styles/pages/home/services.css
+index 2622c7f..77dcd6b 100644
+--- a/src/styles/pages/home/services.css
++++ b/src/styles/pages/home/services.css
+@@ -160,22 +160,3 @@
+   background: var(--color-ink-strong);
+   transform: translateY(-2px);
+ }
+-
+-/* Fondo de partículas (ParticlesBackground): en las orillas izquierda y derecha, fuera del contenido (título y tarjetas),
+-   y arriba, a todo lo ancho, hasta el título: ahí se une con la franja de abajo de Testimonios (testimonials.css). Se
+-   desvanecen al acercarse al contenido; en pantallas sin orillas libres solo se ve la franja de arriba. */
+-.band--services .particles-bg {
+-  --edge: calc(50% - var(--container) / 2);
+-  /* Alto del relleno de arriba de la banda (--band-padding + el extra de .band--wave-top): llega hasta el título. */
+-  --top: calc(var(--band-padding) + clamp(12px, 2.5vw, 36px));
+-
+-  mask-image:
+-    linear-gradient(
+-      to right,
+-      #000 calc(var(--edge) - 120px),
+-      transparent calc(var(--edge) + 10px),
+-      transparent calc(100% - var(--edge) - 10px),
+-      #000 calc(100% - var(--edge) + 120px)
+-    ),
+-    linear-gradient(to bottom, #000 calc(var(--top) - 70px), transparent calc(var(--top) + 10px));
+-}
+diff --git a/src/styles/pages/home/story.css b/src/styles/pages/home/story.css
+index f180b2e..b9949e0 100644
+--- a/src/styles/pages/home/story.css
++++ b/src/styles/pages/home/story.css
+@@ -107,17 +107,6 @@
+   }
+ }
+ 
+-/* Fondo de partículas (ParticlesBackground) solo en la esquina inferior izquierda, junto al diente: arriba no pasa por
+-   detrás de los textos. Sus orillas se desvanecen para que no se vea el corte. */
+-.story .particles-bg {
+-  inset: auto auto 0 0;
+-  width: 60%;
+-  height: clamp(280px, 34%, 440px);
+-  /* La mitad de arriba (a la altura del diente y del tercer mensaje) queda casi vacía; abajo se unen con las de Agendar. */
+-  mask-image: linear-gradient(to top, #000 30%, rgba(0, 0, 0, 0.15) 60%, transparent 85%), linear-gradient(to left, transparent, #000 25%);
+-  mask-composite: intersect;
+-}
+-
+ /* Hilo detrás de los mensajes (se estira al alto de la sección): tramos rectos con vueltas de 90° (SeccionDiente.tsx), con las
+    clases de las líneas de Agendar (.decor, .decor-line y .decor-line__light de components/decor.css: las recorre una luz). */
+ .story__thread {
+diff --git a/src/styles/pages/home/testimonials.css b/src/styles/pages/home/testimonials.css
+index 467e876..2418e24 100644
+--- a/src/styles/pages/home/testimonials.css
++++ b/src/styles/pages/home/testimonials.css
+@@ -535,24 +535,6 @@ html[data-motion='paused'] .tcard__panel {
+   }
+ }
+ 
+-/* Fondo de partículas de prisma (ParticlesBackground): en las orillas, fuera del contenido (como en Servicios destacados) y,
+-   abajo, la franja a todo lo ancho que queda hasta el título de esa sección; ahí se une con sus partículas (ver services.css).
+-   Dos capas de máscara se suman: ve donde cualquiera de las dos es visible. Con menos de 960 px no hay partículas. */
+-.testimonials-band .particles-bg {
+-  /* Borde del contenido de esta sección (los dos paneles, 1320 px de ancho). */
+-  --edge: calc(50% - 660px);
+-
+-  mask-image:
+-    linear-gradient(
+-      to right,
+-      #000 calc(var(--edge) - 120px),
+-      transparent calc(var(--edge) + 10px),
+-      transparent calc(100% - var(--edge) - 10px),
+-      #000 calc(100% - var(--edge) + 120px)
+-    ),
+-    linear-gradient(to top, #000 var(--band-padding), transparent calc(var(--band-padding) + 70px));
+-}
+-
+ /* ── Dos paneles: videos a la izquierda (su ancho justo) y reseñas a la derecha (el resto) ── */
+ .tpanels {
+   display: grid;

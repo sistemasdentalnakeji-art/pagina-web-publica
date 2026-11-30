@@ -2,11 +2,10 @@ import { InteractiveHoverContent } from '@/components/ui/AnimatedButtons'
 // ─────────────────────────────────────────────────────────────────────────────
 // SECCIÓN HERO (primera pantalla del homepage)
 //
-// Fondo de fibras de luz animadas + orbe con el isotipo + título, texto, botones y frases.
+// Orbe con el isotipo + título, texto, botones y frases sobre el degradado azul fijo de toda la homepage (HomePage.tsx y
+// home/canvas.css). Las fibras de luz animadas se quitaron por rendimiento (docs/animaciones-quitadas.md).
 // • Textos y tema (oscuro/claro) → src/data/home.ts (HERO).
 // • Burbujas flotantes → hero.ambientLabels en src/data/home.ts.
-// • Fibras de luz animadas → src/components/decor/FibersBackground.tsx (solo aquí). El degradado azul es el fondo fijo
-//   compartido por toda la homepage (HomePage.tsx y home/canvas.css).
 // • Estilos → src/styles/pages/home/hero.css.
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -15,7 +14,6 @@ import { useLang } from '@/app/lang'
 import { SCHEDULE_ANCHOR, routeOf, type ServiceKey } from '@/config/routes'
 import { SITE } from '@/config/site'
 import { HERO } from '@/data/home'
-import { FibersBackground } from '@/components/decor/FibersBackground'
 import { BrandOrb } from '@/components/ui/BrandOrb'
 import { ExternalLink } from '@/components/ui/ExternalLink'
 import { Icon } from '@/components/ui/Icon'
@@ -30,7 +28,6 @@ export function Hero() {
   const hero = HERO[lang]
   return (
     <section className={`hero hero--${hero.theme}`} aria-labelledby="hero-titulo">
-      <FibersBackground lightMode={hero.theme === 'light'} />
       <div className="hero__scrim" aria-hidden="true" />
       <SectionDecor variant="wave" position="bottom" />
 

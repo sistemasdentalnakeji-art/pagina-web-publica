@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Hero (fibras de luz de GhostFibers + orbe luminoso + etiquetas ambientales)
+   Hero (orbe luminoso + etiquetas ambientales)
    Diseño inspirado en "Hero 21" de React Bits Pro, recreado con código propio
    y los azules de la clínica.
    ========================================================================== */
@@ -41,12 +41,7 @@
     var(--hero-bg);
 }
 
-/* El fondo de fibras (FibersBackground) va debajo del velo. */
-.hero .fibers-bg {
-  z-index: -3;
-}
-
-/* Velo para asegurar el contraste del texto sobre las fibras. */
+/* Velo para asegurar el contraste del texto sobre el fondo. */
 .hero__scrim {
   position: absolute;
   inset: 0;
@@ -112,11 +107,10 @@
   animation-delay: calc(var(--word) * 29ms + 1.7s);
 }
 
-/* Celular: ~50 palabras con blur(10px) a la vez traban el cuadro; aquí solo fundido y subida (mucho más ligero). */
-@media (width < 768px) {
-  .hero__lead .text-blur-reveal {
-    animation-name: text-fade-up;
-  }
+/* ~50 palabras con blur(10px) a la vez traban el cuadro justo al abrir: el párrafo solo se funde y sube (el título sí
+   lleva el desenfoque). */
+.hero__lead .text-blur-reveal {
+  animation-name: text-fade-up;
 }
 
 @keyframes text-fade-up {
@@ -210,9 +204,8 @@
   padding: 12px 20px 12px 12px;
   border: 1px solid #ffffff;
   border-radius: var(--radius-pill);
+  /* Sin backdrop-filter: detrás solo hay el degradado liso (el blur no se notaba y se recalculaba en cada cuadro). */
   background: var(--hero-glass);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
   color: var(--hero-text);
   font-size: 1.0625rem;
   font-weight: 500;
@@ -297,18 +290,8 @@
   }
 }
 
-/* Escritorio: contenido a la izquierda. Las fibras se corren a la izquierda (la parte más densa queda detrás de las letras) y
-   se desvanecen hacia la derecha, donde van las burbujas. */
+/* Escritorio: contenido a la izquierda; a la derecha van las burbujas. */
 @media (width >= 1080px) {
-  .hero .fibers-bg {
-    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 35%, transparent 62%);
-    mask-image: linear-gradient(90deg, #000 0%, #000 35%, transparent 62%);
-  }
-
-  .hero .fibers-bg__view {
-    transform: translateX(-22%);
-  }
-
   .hero__scrim {
     background: linear-gradient(90deg, rgba(var(--hero-scrim), 0.62) 0%, rgba(var(--hero-scrim), 0.28) 45%, transparent 72%);
   }

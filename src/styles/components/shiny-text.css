@@ -1,7 +1,7 @@
 /* ==========================================================================
    Texto con brillo (clase .shiny-text)
    Inspirado en "Shiny Text" de React Bits (código propio): una franja de luz diagonal cruza el texto de
-   izquierda a derecha y hace una pausa antes de repetir. Aquí en blanco perla, con un degradado muy suave hacia el azul claro de la marca (sutil: el fondo ya tiene su propia animación).
+   izquierda a derecha y hace una pausa; lo hace dos veces y se queda quieto. Aquí en blanco perla, con un degradado muy suave hacia el azul claro de la marca (sutil: el fondo ya tiene su propia animación).
    • Color base del texto: --shiny-base. Ángulo: --shiny-angle. Duración del ciclo (barrido + pausa): --shiny-speed.
    • Sobre fondo CLARO se añade .shiny-text--ink: la misma animación, pero en tinta azul con el barrido en azul de la marca
      (el perla y el blanco no se verían sobre blanco).
@@ -38,7 +38,8 @@
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  animation: shiny-sweep var(--shiny-speed) ease-in-out infinite;
+  /* 2 barridos al aparecer y quieto: mover el fondo del texto obliga a repintar en cada cuadro (rendimiento, nov 2026). */
+  animation: shiny-sweep var(--shiny-speed) ease-in-out 2;
 }
 
 /* Fondo claro: tinta azul con el barrido en azul de la marca. */

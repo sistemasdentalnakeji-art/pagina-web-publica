@@ -15,7 +15,6 @@ import { UI } from '@/data/ui'
 import { REVIEWS_SECTION } from '@/data/home'
 import { Marquee } from '@/components/ui/Marquee'
 import { Band } from '@/components/decor/Band'
-import { ParticlesBackground } from '@/components/decor/ParticlesBackground'
 import { ExternalLink } from '@/components/ui/ExternalLink'
 import { Stars } from '@/components/ui/Stars'
 import { useGoogleReviews } from '@/lib/useGoogleReviews'
@@ -113,7 +112,8 @@ export function Reviews() {
   const lang = useLang()
   const ui = UI[lang].reviews
   const section = REVIEWS_SECTION[lang]
-  const live = useGoogleReviews(lang)
+  const top = useRef<HTMLDivElement>(null)
+  const live = useGoogleReviews(lang, top)
   const { profileUrl } = REVIEWS_SUMMARY
   const domain = new URL(SITE.origin).host.replace(/^www\./, '')
   // Cuatro tarjetas: con seis la sección se vuelve pesada en celular. Sin reseñas reales (HTML prerenderizado, desarrollo)
@@ -126,10 +126,7 @@ export function Reviews() {
   const cardsBottom = [...cards.slice(shift), ...cards.slice(0, shift)]
   return (
     <Band tone="tint" className="reviews-band" labelledBy="resenas-titulo">
-      {/* Prismas de las orillas: solo detrás de "Google" y la ventana; las filas de reseñas de abajo quedan sin ellos. */}
-      <div className="reviews-top">
-        <ParticlesBackground density={110} max={180} />
-      <div className="container">
+      <div ref={top} className="container">
         <div className="reviews-intro">
           <div className="reviews-intro__google">
             <GoogleBrand />
@@ -180,7 +177,6 @@ export function Reviews() {
             </div>
           </div>
         </div>
-      </div>
       </div>
 
       {cards.length > 0 && (

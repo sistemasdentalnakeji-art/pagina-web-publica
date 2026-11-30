@@ -78,7 +78,7 @@
   mask-repeat: no-repeat;
   -webkit-mask-size: auto 100%;
   mask-size: auto 100%;
-  animation: shiny-sweep 4.2s ease-in-out infinite;
+  animation: shiny-sweep 4.2s ease-in-out 2; /* dos barridos y quieto (está en todas las páginas) */
 }
 
 .logo__word--left {

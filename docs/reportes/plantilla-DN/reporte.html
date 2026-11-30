@@ -1,0 +1,353 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>DN-RW-2026-01 · Reporte Dental Nakeji</title><style>@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:400;src:url(fonts/zilla-slab-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:500;src:url(fonts/zilla-slab-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Zilla Slab';font-style:normal;font-weight:600;src:url(fonts/zilla-slab-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Zilla Slab';font-style:italic;font-weight:400;src:url(fonts/zilla-slab-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:100 900;src:url(fonts/inter-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Inter;font-weight:100 900;src:url(fonts/inter-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF,U+2190-21FF}
+@font-face{font-family:Montserrat;font-weight:100 900;src:url(fonts/montserrat-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Montserrat;font-weight:100 900;src:url(fonts/montserrat-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1EFF,U+2190-21FF}/* Formato DN-RW v1 (28-11-2026), adaptado de LD-RW v2. Tipografía del sitio Dental Nakeji: Zilla Slab (títulos), Inter (texto), Montserrat (etiquetas). */
+:root{--night:#0a1529;--navy:#14284a;--ink:#121d33;--text:#2c3649;--muted:#6a7488;--line:#e2e6ee;--paper:#fbfaf7;--soft:#f1f3f7;--blue:#3a70b0;--sky:#7bc3eb;
+  --gold:#E0B65C;--gold-ink:#9a6f1c;--red:#E0262D;--red-bg:#fde7e7;--green:#11875a;--green-bg:#e2f4ec;--serif:'Zilla Slab',Georgia,serif;--sans:Inter,Arial,sans-serif;--ui:Montserrat,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:#8f98a7;color:var(--text);font:400 10.5px/1.55 var(--sans)}
+.sheet{width:8.5in;height:11in;margin:16px auto;background:var(--paper);position:relative;overflow:hidden;display:flex;flex-direction:column}
+@page{size:letter;margin:0}
+@media print{html,body{background:var(--paper)}.sheet{margin:0;break-after:page}.sheet:last-child{break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* portada */
+.cover{background:var(--night);color:#e9f0fb;padding:.62in .62in .45in}
+.cover::after{content:"";position:absolute;right:-1.6in;top:2.2in;width:5in;height:5in;border-radius:50%;background:radial-gradient(circle,rgba(123,195,235,.10),transparent 65%);pointer-events:none}
+.cover .stamp{position:absolute;top:.5in;right:.55in;border:2px solid var(--red);color:var(--red);border-radius:4px;padding:5px 14px;font:800 10.5px/1.2 var(--ui);letter-spacing:.22em}
+.cover .logo{width:2.15in;margin-top:.1in}
+.cover .mid{margin:auto 0}
+.cover .t1{font:400 17px/1.3 var(--serif);color:#d4def0;letter-spacing:.01em}
+.cover h1{font:400 52px/1.05 var(--serif);margin:.1in 0 .14in;color:#fff;letter-spacing:-.01em}
+.cover .rule{width:.5in;height:3px;background:var(--gold);border-radius:2px}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 22px;border-top:1px solid #2a3c5e;padding-top:16px}
+.fields span{display:block;font:700 9px/1.3 var(--ui);letter-spacing:.16em;color:var(--sky);text-transform:uppercase}
+.fields b{display:block;font:600 13px/1.4 var(--sans);color:var(--gold);margin-top:4px}
+.conf{margin-top:18px}
+.conf span{display:block;font:700 8.5px/1.3 var(--ui);letter-spacing:.14em;color:var(--sky);text-transform:uppercase}
+.conf p{margin:4px 0 0;font-size:9px;line-height:1.5;color:#b9c6db}
+
+/* encabezado y pie de cada hoja */
+.rh{display:flex;align-items:center;gap:10px;padding:.3in .5in .12in;border-bottom:1px solid var(--line);font:600 8px/1 var(--sans);letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.rh b{color:var(--ink);font-weight:800}
+.rh .sep{color:#c5cbd6}
+.rh .c{margin-left:auto;color:var(--red);font-weight:800;letter-spacing:.18em}
+.body{flex:1;min-height:0;padding:.26in .5in .1in;display:flex;flex-direction:column}
+.ft{display:flex;justify-content:space-between;align-items:center;padding:.1in .5in .26in;border-top:1px solid var(--line);font-size:8.5px;color:var(--muted)}
+.ft em{font-style:normal;color:var(--blue);font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:8px}
+
+/* hoja de cambio: info | fotos */
+.chg{display:grid;grid-template-columns:2.55in 1fr;gap:.32in;flex:1;min-height:0}
+.info{display:flex;flex-direction:column;gap:13px;padding-right:.28in;border-right:1px solid var(--line)}
+.eyebrow{display:flex;align-items:center;gap:9px;font:800 8.5px/1 var(--ui);letter-spacing:.18em;color:var(--blue);text-transform:uppercase}
+.eyebrow .no{font:500 13px/1 var(--serif);letter-spacing:0;color:#fff;background:var(--navy);border-radius:4px;padding:4px 7px}
+.title{margin:2px 0 0;font:400 27px/1.1 var(--serif);color:var(--ink);letter-spacing:-.005em}
+.status{align-self:flex-start;font:800 8px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;padding:5px 9px;border-radius:99px}
+.status.ok{background:var(--green-bg);color:var(--green)}
+.status.done{background:#e6eefa;color:var(--blue)}
+.blk h3{margin:0 0 5px;font:800 8px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px}
+.blk h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.blk p{margin:0;font-size:10.5px;line-height:1.6;color:var(--text)}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.kpi{background:#fff;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:5px;padding:8px 9px 7px}
+.kpi b{display:block;font:500 19px/1.05 var(--serif);color:var(--ink)}
+.kpi span{display:block;margin-top:3px;font-size:8.5px;line-height:1.3;color:var(--muted)}
+ul.checks{margin:0;padding:0;list-style:none;display:grid;gap:5px}
+ul.checks li{position:relative;padding-left:17px;font-size:10px;line-height:1.45}
+ul.checks li::before{content:"";position:absolute;left:0;top:3px;width:10px;height:10px;border-radius:50%;background:var(--green-bg);box-shadow:inset 0 0 0 1px var(--green)}
+ul.checks li::after{content:"";position:absolute;left:3.2px;top:5.3px;width:4px;height:2px;border-left:1.5px solid var(--green);border-bottom:1.5px solid var(--green);transform:rotate(-45deg)}
+.src p{font-size:9.5px;color:var(--muted)}
+
+.shots{display:flex;flex-direction:column;gap:14px;min-height:0}
+.shot img,.gal img,.celgrid img{display:block;width:100%;height:auto;border-radius:4px;border:1px solid #d9dee7;box-shadow:0 1px 2px rgba(16,29,51,.06),0 6px 16px -10px rgba(16,29,51,.35)}
+.tag{display:flex;align-items:center;gap:8px;margin-bottom:6px;height:16px}
+.pill{font:800 8px/1 var(--ui);letter-spacing:.16em;padding:4px 8px;border-radius:3px;color:#fff}
+.pill.antes{background:var(--red)}
+.pill.ahora{background:var(--green)}
+.tag .when{font:600 8.5px/1 var(--sans);color:var(--muted)}
+.tag .cap{font:400 10px/1 var(--serif);font-style:italic;color:var(--ink);margin-left:auto}
+.celrow{margin-top:2px}
+.celhead{font:800 8px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.celhead::after{content:"";flex:1;height:1px;background:var(--line)}
+.celgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.celgrid.three{grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+figure{margin:0}
+figcaption{margin-top:4px;font-size:9px;color:var(--muted)}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+
+/* resumen, índice y pendientes */
+.sum{display:flex;flex-direction:column;gap:16px}
+.sumhead .eyebrow{margin-bottom:6px}
+.big{margin:0;font:400 34px/1.1 var(--serif);color:var(--ink);letter-spacing:-.01em}
+.lead{margin:8px 0 0;font-size:11.5px;line-height:1.6;color:var(--text);max-width:6.6in}
+.bigkpis{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.bk{background:var(--night);border-radius:7px;padding:12px 12px 11px;color:#cfdaec}
+.bk b{display:block;font:400 30px/1 var(--serif);color:var(--gold)}
+.bk span{display:block;margin-top:6px;font-size:9px;line-height:1.35}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:7px;padding:12px 14px}
+.panel h3{margin:0 0 10px;font:800 8.5px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.bar{display:grid;grid-template-columns:1.25in 1fr 22px;align-items:center;gap:8px;margin-bottom:7px;font-size:10px}
+.bt{height:9px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bt i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--sky));border-radius:99px}
+.bar b{font:600 12px/1 var(--serif);color:var(--ink);text-align:right}
+.panel ul.checks li{font-size:10px}
+.panel ul.checks b{color:var(--ink)}
+table.qa{width:100%;border-collapse:collapse;font-size:10px}
+.qa th{text-align:left;font:800 8px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:0 6px 7px;border-bottom:1px solid var(--line)}
+.qa td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+.qa tr:last-child td{border-bottom:0}
+.qa td:first-child{font-weight:700;color:var(--ink)}
+.chip{font:800 7.5px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;padding:3px 6px;border-radius:99px;margin-right:6px}
+.chip.ok{background:var(--green-bg);color:var(--green)}
+
+.toc{display:grid;gap:18px;margin-top:6px}
+.tgh{display:flex;align-items:center;gap:10px;font:800 9px/1 var(--ui);letter-spacing:.18em;text-transform:uppercase;color:var(--blue);margin-bottom:8px;padding-bottom:7px;border-bottom:2px solid var(--ink)}
+.tgn{font:500 15px/1 var(--serif);letter-spacing:0;color:var(--gold-ink)}
+.ti{display:flex;align-items:baseline;gap:8px;padding:3px 0 3px 26px;font:400 13px/1.35 var(--serif);color:var(--ink)}
+.ti .dots{flex:1;border-bottom:1px dotted #b8c0cd;transform:translateY(-3px)}
+.ti .tn{font:700 10.5px/1 var(--ui);color:var(--ink);min-width:18px;text-align:right}
+
+.pend{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:7px;padding:13px 14px;border-top:4px solid var(--navy)}
+.ph{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.pn{font:500 22px/1 var(--serif);color:var(--gold-ink)}
+.ph h3{margin:0;font:400 19px/1 var(--serif);color:var(--ink)}
+.prio{margin-left:auto;font:800 7.5px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;padding:4px 7px;border-radius:99px}
+.prio.hi{background:var(--red-bg);color:#b3161c}
+.prio.mid{background:#fbf1dc;color:var(--gold-ink)}
+.cnt{font:700 9px/1 var(--ui);color:#fff;background:var(--ink);border-radius:99px;padding:4px 7px}
+ul.todo{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+ul.todo li{position:relative;padding-left:20px;font-size:10.5px;line-height:1.5}
+ul.todo li::before{content:"";position:absolute;left:0;top:2px;width:11px;height:11px;border:1.5px solid #9aa4b5;border-radius:3px}
+.next p{margin:0;font-size:11px;line-height:1.6}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px}
+.sign div{border-top:1px solid var(--ink);padding-top:5px;font-size:9.5px;color:var(--muted)}
+
+/* ---- v2.1 (27-11-2026, ajustes de Jadro) ---- */
+/* títulos de hoja «Azul | Negro», mismo tamaño */
+.phead{margin-bottom:2px}
+.big{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.big .hb{color:var(--blue)}
+.big .vl{width:2px;height:32px;background:var(--line);background:#c9d1de;border-radius:2px}
+/* datos de cada cambio */
+.kpi{padding:8px 9px 8px}
+.kpi .kl{display:block;font:800 7.5px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.kpi b{font:500 17px/1.1 var(--serif)}
+.kpi .ks{display:block;margin-top:3px;font-size:8.5px;line-height:1.3;color:var(--muted)}
+.blk p{font-size:11.5px;line-height:1.55;color:var(--ink)}
+/* título visible arriba de cada foto y etiqueta dentro de la foto */
+.stitle{display:flex;align-items:center;gap:8px;margin-bottom:6px;font:700 12.5px/1.2 var(--ui);color:var(--ink)}
+.stitle::before{content:"";width:4px;height:13px;border-radius:2px;background:var(--gold)}
+.frame{position:relative}
+.frame .pill{position:absolute;right:9px;bottom:9px;font-size:8.5px;padding:5px 9px;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,.35),0 0 0 1.5px rgba(255,255,255,.85)}
+.celgrid .frame .pill{right:7px;bottom:7px}
+.gal .shot .stitle{font-size:11px;margin-bottom:4px}
+/* resumen: dos tarjetas alargadas */
+.two.tall{flex:1;align-items:stretch}
+.two.tall .panel{display:flex;flex-direction:column;padding:16px 16px}
+.area{padding:10px 0;border-bottom:1px solid var(--line)}
+.area:last-child{border-bottom:0}
+.area .bar{margin-bottom:5px;font-weight:700;color:var(--ink)}
+.area .al{font-size:9.5px;line-height:1.5;color:var(--muted)}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:12px}
+.team div{background:var(--night);border-radius:6px;padding:9px 10px}
+.team b{display:block;font:400 24px/1 var(--serif);color:var(--gold)}
+.team span{display:block;margin-top:4px;font-size:8.5px;color:#cfdaec}
+.agent{border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:6px;padding:10px 11px;margin-bottom:10px}
+.ah{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.an{font:800 8px/1 var(--ui);letter-spacing:.12em;color:#fff;background:var(--navy);border-radius:3px;padding:4px 6px}
+.at{font:400 15px/1 var(--serif);color:var(--ink)}
+.ah .chip{margin-left:auto;margin-right:0}
+.agent p{margin:0 0 8px;font-size:10px;line-height:1.5;color:var(--text)}
+.ast{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.ast div{background:var(--soft);border-radius:4px;padding:6px 7px}
+.ast b{display:block;font:500 15px/1 var(--serif);color:var(--ink)}
+.ast span{display:block;margin-top:3px;font-size:8px;line-height:1.25;color:var(--muted)}
+.verdict{margin-top:auto;background:var(--green-bg);border-radius:6px;padding:10px 12px;font-size:10.5px;line-height:1.5;color:#0d5a3d}
+.verdict b{color:var(--green)}
+.crew{margin-top:8px;font-size:9px;color:var(--muted)}
+/* pendientes en azul noche con oro */
+.pcard{background:var(--night);border:0;border-top:4px solid var(--gold);color:#dbe4f2}
+.pcard .pn{color:var(--gold)}
+.pcard .ph h3{color:#fff}
+.pcard .prio.hi{background:rgba(224,38,45,.18);color:#ff9ea2}
+.pcard .prio.mid{background:rgba(224,182,92,.16);color:var(--gold)}
+.pcard .cnt{background:var(--gold);color:var(--night)}
+.pcard ul.todo li{color:#dbe4f2}
+.pcard ul.todo li::before{border-color:rgba(224,182,92,.75)}
+.body>.sum{flex:1}
+.two.tall .panel:first-child .area{flex:1;display:flex;flex-direction:column;justify-content:center}
+.area .al{font-size:10px}
+.team{margin-bottom:14px}
+.agent{margin-bottom:12px;padding:12px 12px}
+.body>.sum{flex:0 0 auto}
+.two.tall .panel:first-child .area{flex:0 0 auto;display:block;padding:13px 0}
+.two.tall{flex:0 0 auto}
+.bk{padding:16px 14px 14px}.bk b{font-size:36px}.bk span{font-size:9.5px;margin-top:8px}
+.bigkpis{gap:10px}
+.verdict{margin-top:6px}
+
+/* ---- v2.2 (27-11-2026) ---- */
+:root{--aqua:#34bfcc;--aqua-bg:#e3f6f8;--aqua-ink:#0f6f78}
+/* encabezados «En escritorio» / «En celular»: barra oro, negro y línea divisora */
+.sechead{display:flex;align-items:center;gap:8px;margin-bottom:8px;font:800 12px/1.2 var(--ui);color:var(--ink)}
+.sechead::before{content:"";width:4px;height:14px;border-radius:2px;background:var(--gold);flex:none}
+.sechead::after{content:"";flex:1;height:1px;background:var(--line)}
+.celrow{margin-top:6px}
+.collab{font:700 9px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.gal{gap:12px 12px}
+/* qué se cambió / por qué: tarjetas que resaltan junto a las fotos */
+.qp{border-radius:7px;padding:11px 13px 12px}
+.qp h3{margin:0 0 6px;font:800 8px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase}
+.qp p{margin:0;font:500 12.5px/1.5 var(--sans);color:var(--ink)}
+.qp.que{background:#eaf1fb;border-left:4px solid var(--blue)}
+.qp.que h3{color:var(--blue)}
+.qp.why{background:#fbf3e1;border-left:4px solid var(--gold)}
+.qp.why h3{color:var(--gold-ink)}
+/* cambios por área: lista con ES y EN */
+.lhead{display:grid;grid-template-columns:1fr 34px 34px;align-items:center;gap:6px;padding-bottom:6px;border-bottom:2px solid var(--ink);font:800 7.5px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.lang{text-align:center;border-radius:3px;padding:3px 0;color:#fff;letter-spacing:.1em}
+.lang.es{background:var(--navy)}.lang.en{background:var(--blue)}
+.larea{margin-top:10px;font:800 8px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.lrow{display:grid;grid-template-columns:1fr 34px 34px;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--line)}
+.lrow b{display:block;font-size:10.5px;color:var(--ink)}
+.lrow span{display:block;font-size:9px;line-height:1.35;color:var(--muted);margin-top:1px}
+.lrow em,.ltotal em{font:500 15px/1 var(--serif);font-style:normal;color:var(--ink);text-align:center}
+.ltotal{display:grid;grid-template-columns:1fr 34px 34px 40px;align-items:center;gap:6px;margin-top:10px;padding:10px 10px;background:var(--night);border-radius:6px;color:#cfdaec}
+.ltotal b{display:block;font-size:10.5px;color:#fff}
+.ltotal span{display:block;font-size:8.5px;margin-top:2px}
+.ltotal em{color:#fff}
+.ltotal strong{font:500 20px/1 var(--serif);color:var(--gold);text-align:center}
+.lnote{margin:9px 0 0;font-size:9.5px;line-height:1.45;color:var(--muted)}
+/* pendientes: números en azul agua */
+.pcard .cnt{background:var(--aqua);color:var(--night)}
+/* firmas */
+.firmas{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px;padding:0 8px}
+.firma .fl{display:block;font:800 8.5px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.firma .fline{height:70px;border-bottom:1.5px solid var(--ink)}
+.firma b{display:block;margin-top:7px;font:500 15px/1.2 var(--serif);color:var(--ink)}
+.firma .fr{display:block;margin-top:2px;font-size:9.5px;color:var(--muted)}
+
+/* hojas de datos (velocidad, limpieza, textos) */
+.dt{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.dt th{font:800 8px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:var(--night);text-align:left;padding:9px 10px}
+.dt th.a{background:var(--red)}.dt th.n{background:var(--green)}
+.dt td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:10.5px;line-height:1.45;color:var(--ink)}
+.dt tr:last-child td{border-bottom:0}
+.dt.num td:not(:first-child){font:500 17px/1.2 var(--serif);white-space:nowrap}
+.dt.num td:nth-child(2){color:var(--muted)}
+.dt.num td:nth-child(3){color:var(--green)}
+.dt td small{display:block;font:400 9px/1.35 var(--sans);color:var(--muted);margin-top:2px}
+.dnote{margin:2px 0 0;font-size:9.5px;line-height:1.5;color:var(--muted)}
+.pend{gap:10px}.pcard{padding:11px 13px}
+
+.logochip{align-self:flex-start;background:#fff;border-radius:10px;padding:10px 16px;margin-top:.1in}.logochip .logo{width:1.9in;margin:0;display:block}
+.ph-empty{display:flex;align-items:center;justify-content:center;min-height:2.2in;border:1.5px dashed #b9c3d6;border-radius:4px;color:#8a95ab;font:700 9px/1 var(--ui);letter-spacing:.18em}</style></head><body>
+<section class="sheet cover">
+  <div class="stamp">CONFIDENCIAL</div>
+  <div class="logochip"><img class="logo" src="logo.webp" alt="Dental Nakeji"></div>
+  <div class="mid"><div class="t1">Proyecto página web</div><h1>Dental Nakeji</h1><div class="rule"></div></div>
+  <div class="fields">
+    <div><span>Reporte</span><b>DN-RW-2026-01</b></div>
+    <div><span>Empresa</span><b>Dental Nakeji · Tijuana, B.C.</b></div>
+    <div><span>Departamento</span><b>IT · Páginas web</b></div>
+    <div><span>Dirigido a</span><b>Dirección</b></div>
+    <div><span>Elaboró</span><b>Jadro Montes</b></div>
+    <div><span>Fecha</span><b>28 de noviembre de 2026</b></div>
+  </div>
+  <div class="conf"><span>Documento interno de uso exclusivo de la empresa</span>
+  <p>Aviso de confidencialidad. Este documento es propiedad de Dental Nakeji y contiene información reservada. Queda prohibido copiarlo, distribuirlo o divulgarlo, en todo o en parte, sin autorización por escrito de la empresa. Si usted lo recibió por error, avise a quien se lo envió y elimínelo.</p></div>
+</section>
+<section class="sheet is-sum"><div class="rh"><b>DN-RW-2026-01</b><span>Dental Nakeji · Tijuana, B.C.</span><span class="sep">|</span><span>IT · Páginas web</span><span class="sep">|</span><span>28 de noviembre de 2026</span><span class="c">Confidencial</span></div><div class="body"><div class="sum"><div class="phead"><h2 class="big"><span class="hb">Contenido</span><span class="vl"></span><span>Índice</span></h2></div><div class="toc"><div class="tg"><div class="tgh"><span class="tgn">01</span><span>Resumen</span></div><div class="ti"><span class="tt">Resumen del día</span><span class="dots"></span><span class="tn">3</span></div></div><div class="tg"><div class="tgh"><span class="tgn">02</span><span>Velocidad</span></div><div class="ti"><span class="tt">Fondos de prismas quitados</span><span class="dots"></span><span class="tn">4</span></div><div class="ti"><span class="tt">Fibras de luz del héroe quitadas</span><span class="dots"></span><span class="tn">5</span></div><div class="ti"><span class="tt">Animaciones que se calman</span><span class="dots"></span><span class="tn">6</span></div><div class="ti"><span class="tt">Videos de testimonios con portada</span><span class="dots"></span><span class="tn">7</span></div><div class="ti"><span class="tt">Reseñas de Google al acercarse</span><span class="dots"></span><span class="tn">8</span></div><div class="ti"><span class="tt">Medidas de velocidad (celular)</span><span class="dots"></span><span class="tn">9</span></div></div><div class="tg"><div class="tgh"><span class="tgn">03</span><span>Carga</span></div><div class="ti"><span class="tt">Estilos de cada ruta en el HTML</span><span class="dots"></span><span class="tn">10</span></div></div><div class="tg"><div class="tgh"><span class="tgn">04</span><span>Pruebas</span></div><div class="ti"><span class="tt">Pruebas esperan al inicio completo</span><span class="dots"></span><span class="tn">11</span></div></div><div class="tg"><div class="tgh"><span class="tgn">05</span><span>Pendientes</span></div><div class="ti"><span class="tt">Pendientes</span><span class="dots"></span><span class="tn">12</span></div></div></div></div></div><div class="ft"><span>Dirigido a Dirección &nbsp;|&nbsp; Elaboró Jadro Montes &nbsp;|&nbsp; Documento interno de uso exclusivo de la empresa</span><span><em>Índice</em> &nbsp; HOJA 2 DE 12</span></div></section>
+<section class="sheet is-sum"><div class="rh"><b>DN-RW-2026-01</b><span>Dental Nakeji · Tijuana, B.C.</span><span class="sep">|</span><span>IT · Páginas web</span><span class="sep">|</span><span>28 de noviembre de 2026</span><span class="c">Confidencial</span></div><div class="body"><div class="sum"><div class="phead"><h2 class="big"><span class="hb">Resumen</span><span class="vl"></span><span>Lo que cambió el 28 de noviembre</span></h2></div>
+  <div class="bigkpis"><div class="bk"><b>7</b><span>cambios del día</span></div><div class="bk"><b>33</b><span>archivos tocados (contra el último commit)</span></div><div class="bk"><b>−323</b><span>líneas de código netas (+144 / −467)</span></div><div class="bk"><b>6</b><span>secciones sin prismas</span></div><div class="bk"><b>5</b><span>videos con portada</span></div><div class="bk"><b>13.6 MB</b><span>de video declarado que ya no se pide al abrir</span></div><div class="bk"><b>0</b><span>commits nuevos</span></div><div class="bk"><b>0</b><span>cambios publicados</span></div></div>
+  <div class="two tall">
+    <div class="panel"><h3>Cambios por área</h3>
+      <div class="lhead"><span>Qué cambió · en qué páginas</span><span class="lang es">ES</span><span class="lang en">EN</span></div>
+      <div class="larea">Velocidad</div>
+      <div class="lrow"><div><b>Prismas, fibras y animaciones calmadas</b><span>Inicio</span></div><em>1</em><em>1</em></div>
+      <div class="lrow"><div><b>Videos con portada y reseñas diferidas</b><span>Inicio</span></div><em>1</em><em>1</em></div>
+      <div class="lrow"><div><b>Botón de WhatsApp y logo</b><span>Todas las páginas</span></div><em>45</em><em>45</em></div>
+      <p class="lnote">45 páginas por idioma, contadas en la compilación (npm run build).</p>
+    </div>
+    <div class="panel"><h3>Pruebas de QA</h3>
+      <div class="agent"><div class="ah"><span class="an">QA</span><span class="at">Pendiente</span><span class="chip">Por correr</span></div><p>No se ha corrido QA formal sobre estos cambios. Sí hay capturas antes/ahora del Inicio (PC 1440 y celular 375), la medida de videos y reseñas al abrir y la medida de velocidad en celular simulado.</p></div>
+      <div class="verdict"><b>Resultado general:</b> typecheck y build sin errores. En celular simulado: 1.6 → 59.4 cuadros por segundo al bajar y carga de 2.83 s → 1.99 s. Falta QA y probar en un teléfono real.</div>
+    </div>
+  </div></div></div><div class="ft"><span>Dirigido a Dirección &nbsp;|&nbsp; Elaboró Jadro Montes &nbsp;|&nbsp; Documento interno de uso exclusivo de la empresa</span><span><em>Resumen</em> &nbsp; HOJA 3 DE 12</span></div></section>
+<section class="sheet is-chg"><div class="rh"><b>DN-RW-2026-01</b><span>Dental Nakeji · Tijuana, B.C.</span><span class="sep">|</span><span>IT · Páginas web</span><span class="sep">|</span><span>28 de noviembre de 2026</span><span class="c">Confidencial</span></div><div class="body"><div class="chg"><div class="info">
+    <div class="eyebrow"><span class="no">01</span><span>Velocidad</span></div>
+    <h2 class="title">Fondos de prismas quitados</h2>
+    <div class="status done">Hecho</div>
+    <div class="qp que"><h3>Qué se cambió</h3><p>Se quitó la red de puntos y líneas de colores que se movía a los lados de 6 secciones del inicio (solo se veía en computadora).</p></div>
+    <div class="qp why"><h3>Por qué</h3><p>Gastaba procesador sin aportar información; el sitio se sentía pesado.</p></div>
+    <div class="blk"><h3>Datos</h3><div class="kpis"><div class="kpi"><span class="kl">Páginas</span><b>Inicio</b><span class="ks">6 secciones, ES y EN</span></div><div class="kpi"><span class="kl">Idiomas</span><b>ES y EN</b><span class="ks">las dos versiones</span></div><div class="kpi"><span class="kl">Probado en</span><b>2 tamaños</b><span class="ks">PC 1440 y celular 375</span></div><div class="kpi"><span class="kl">Revisión</span><b>Typecheck y build</b><span class="ks">sin errores (30-11); QA sin correr</span></div></div></div>
+  </div><div class="shots"><div class="sechead">En escritorio</div><div class="shot"><div class="frame" style="height:2.9in;overflow:hidden;border-radius:4px"><img src="img/antes-pc-prismas.jpg" alt="" style="height:100%;object-fit:cover;object-position:center"><span class="pill antes">ANTES</span></div></div><div class="shot"><div class="frame" style="height:2.9in;overflow:hidden;border-radius:4px"><img src="img/ahora-pc-prismas.jpg" alt="" style="height:100%;object-fit:cover;object-position:center"><span class="pill ahora">AHORA</span></div></div><p class="dnote">En celular (menos de 960 px) los prismas ya no se mostraban, por eso esta hoja solo lleva fotos de computadora. Captura con movimiento normal: con «reducir movimiento» el fondo no se dibuja.</p></div></div></div><div class="ft"><span>Dirigido a Dirección &nbsp;|&nbsp; Elaboró Jadro Montes &nbsp;|&nbsp; Documento interno de uso exclusivo de la empresa</span><span><em>Velocidad</em> &nbsp; HOJA 4 DE 12</span></div></section>
+<section class="sheet is-chg"><div class="rh"><b>DN-RW-2026-01</b><span>Dental Nakeji · Tijuana, B.C.</span><span class="sep">|</span><span>IT · Páginas web</span><span class="sep">|</span><span>28 de noviembre de 2026</span><span class="c">Confidencial</span></div><div class="body"><div class="chg"><div class="info">
+    <div class="eyebrow"><span class="no">02</span><span>Velocidad</span></div>
+    <h2 class="title">Fibras de luz del héroe quitadas</h2>
+    <div class="status done">Hecho</div>
+    <div class="qp que"><h3>Qué se cambió</h3><p>La primera pantalla ya no lleva los hilos de luz animados detrás del título. Siguen en la página Nosotros.</p></div>
+    <div class="qp why"><h3>Por qué</h3><p>Eran la animación más costosa del inicio, sobre todo en celular.</p></div>
+    <div class="blk"><h3>Datos</h3><div class="kpis"><div class="kpi"><span class="kl">Páginas</span><b>Inicio</b><span class="ks">solo el héroe</span></div><div class="kpi"><span class="kl">Idiomas</span><b>ES y EN</b><span class="ks">las dos versiones</span></div><div class="kpi"><span class="kl">Probado en</span><b>2 tamaños</b><span class="ks">PC 1440 y celular 375</span></div><div class="kpi"><span class="kl">Revisión</span><b>Typecheck y build</b><span class="ks">sin errores (30-11); QA sin correr</span></div></div></div>
+  </div><div class="shots"><div class="sechead">En escritorio</div><div class="shot"><div class="frame" style="height:2.5in;overflow:hidden;border-radius:4px"><img src="img/antes-pc-heroe.jpg" alt="" style="height:100%;object-fit:cover;object-position:top"><span class="pill antes">ANTES</span></div></div><div class="shot"><div class="frame" style="height:2.5in;overflow:hidden;border-radius:4px"><img src="img/ahora-pc-heroe.jpg" alt="" style="height:100%;object-fit:cover;object-position:top"><span class="pill ahora">AHORA</span></div></div><div class="celrow"><div class="sechead">En celular</div><div class="celgrid"><div class="frame" style="height:3.3in;overflow:hidden;border-radius:4px"><img src="img/antes-cel-heroe.jpg" alt="" style="height:100%;object-fit:cover;object-position:top"><span class="pill antes">ANTES</span></div><div class="frame" style="height:3.3in;overflow:hidden;border-radius:4px"><img src="img/ahora-cel-heroe.jpg" alt="" style="height:100%;object-fit:cover;object-position:top"><span class="pill ahora">AHORA</span></div></div></div></div></div></div><div class="ft"><span>Dirigido a Dirección &nbsp;|&nbsp; Elaboró Jadro Montes &nbsp;|&nbsp; Documento interno de uso exclusivo de la empresa</span><span><em>Velocidad</em> &nbsp; HOJA 5 DE 12</span></div></section>
+<section class="sheet is-chg"><div class="rh"><b>DN-RW-2026-01</b><span>Dental Nakeji · Tijuana, B.C.</span><span class="sep">|</span><span>IT · Páginas web</span><span class="sep">|</span><span>28 de noviembre de 2026</span><span class="c">Confidencial</span></div><div class="body"><div class="chg"><div class="info">
+    <div class="eyebrow"><span class="no">03</span><span>Velocidad</span></div>
+    <h2 class="title">Animaciones que se calman</h2>
+    <div class="status done">Hecho</div>
+    <div class="qp que"><h3>Qué se cambió</h3><p>El contorno luminoso, el brillo del título y del logo y el pulso del botón de WhatsApp se mueven unas veces y se quedan quietos. Las manchas de luz del fondo ya no se desplazan.</p></div>
+    <div class="qp why"><h3>Por qué</h3><p>Repetirlas sin fin mantenía al celular muy ocupado en la primera pantalla.</p></div>
+    <div class="blk"><h3>Datos</h3><div class="kpis"><div class="kpi"><span class="kl">Páginas</span><b>Todo el sitio</b><span class="ks">botón y logo en todas</span></div><div class="kpi"><span class="kl">Idiomas</span><b>ES y EN</b><span class="ks">las dos versiones</span></div><div class="kpi"><span class="kl">Probado en</span><b>2 tamaños</b><span class="ks">PC 1440 y celular 375</span></div><div class="kpi"><span class="kl">Revisión</span><b>Typecheck y build</b><span class="ks">sin errores (30-11); QA sin correr</span></div></div></div>
+  </div><div class="shots"><div class="sechead">Cuántas veces se mueven</div><table class="dt"><tr><th>Animación</th><th class="a">Antes</th><th class="n">Ahora</th></tr><tr><td>Contorno luminoso (giro y respiro)</td><td>sin fin</td><td>3 veces</td></tr><tr><td>Brillo del título y del logo</td><td>sin fin</td><td>2 veces</td></tr><tr><td>Pulso del botón de WhatsApp</td><td>sin fin</td><td>3 veces</td></tr><tr><td>Manchas de luz del fondo</td><td>se movían (32 s)</td><td>quietas</td></tr><tr><td>Burbujas del héroe</td><td>con desenfoque de vidrio</td><td>sin desenfoque</td></tr><tr><td>Párrafo del héroe en computadora</td><td>con desenfoque</td><td>fundido y subida</td></tr></table><p class="dnote">Para que vuelvan a ser infinitas se cambia el número por «infinite». Detalle en docs/animaciones-quitadas.md.</p></div></div></div><div class="ft"><span>Dirigido a Dirección &nbsp;|&nbsp; Elaboró Jadro Montes &nbsp;|&nbsp; Documento interno de uso exclusivo de la empresa</span><span><em>Velocidad</em> &nbsp; HOJA 6 DE 12</span></div></section>
+<section class="sheet is-chg"><div class="rh"><b>DN-RW-2026-01</b><span>Dental Nakeji · Tijuana, B.C.</span><span class="sep">|</span><span>IT · Páginas web</span><span class="sep">|</span><span>28 de noviembre de 2026</span><span class="c">Confidencial</span></div><div class="body"><div class="chg"><div class="info">
+    <div class="eyebrow"><span class="no">04</span><span>Velocidad</span></div>
+    <h2 class="title">Videos de testimonios con portada</h2>
+    <div class="status done">Hecho</div>
+    <div class="qp que"><h3>Qué se cambió</h3><p>Cada video muestra una portada y se descarga solo al darle play. Antes el navegador bajaba parte de los 5 videos al abrir la página.</p></div>
+    <div class="qp why"><h3>Por qué</h3><p>Los videos (2 a 4 MB cada uno) competían con la carga del inicio.</p></div>
+    <div class="blk"><h3>Datos</h3><div class="kpis"><div class="kpi"><span class="kl">Páginas</span><b>Inicio</b><span class="ks">Testimonios</span></div><div class="kpi"><span class="kl">Idiomas</span><b>ES y EN</b><span class="ks">las dos versiones</span></div><div class="kpi"><span class="kl">Videos pedidos al abrir</span><b>5 → 0</b><span class="ks">13.6 MB declarados → 0; medido en servidor de pruebas</span></div><div class="kpi"><span class="kl">Revisión</span><b>Typecheck y build</b><span class="ks">sin errores (30-11); QA sin correr</span></div></div></div>
+  </div><div class="shots"><div class="sechead">En escritorio</div><div class="shot"><div class="frame" style="height:2.5in;overflow:hidden;border-radius:4px"><img src="img/antes-pc-testimonios.jpg" alt="" style="height:100%;object-fit:cover;object-position:top"><span class="pill antes">ANTES</span></div></div><div class="shot"><div class="frame" style="height:2.5in;overflow:hidden;border-radius:4px"><img src="img/ahora-pc-testimonios.jpg" alt="" style="height:100%;object-fit:cover;object-position:top"><span class="pill ahora">AHORA</span></div></div><div class="celrow"><div class="sechead">En celular</div><div class="celgrid"><div class="frame" style="height:3.3in;overflow:hidden;border-radius:4px"><img src="img/antes-cel-testimonios.jpg" alt="" style="height:100%;object-fit:cover;object-position:top"><span class="pill antes">ANTES</span></div><div class="frame" style="height:3.3in;overflow:hidden;border-radius:4px"><img src="img/ahora-cel-testimonios.jpg" alt="" style="height:100%;object-fit:cover;object-position:top"><span class="pill ahora">AHORA</span></div></div></div></div></div></div><div class="ft"><span>Dirigido a Dirección &nbsp;|&nbsp; Elaboró Jadro Montes &nbsp;|&nbsp; Documento interno de uso exclusivo de la empresa</span><span><em>Velocidad</em> &nbsp; HOJA 7 DE 12</span></div></section>
+<section class="sheet is-chg"><div class="rh"><b>DN-RW-2026-01</b><span>Dental Nakeji · Tijuana, B.C.</span><span class="sep">|</span><span>IT · Páginas web</span><span class="sep">|</span><span>28 de noviembre de 2026</span><span class="c">Confidencial</span></div><div class="body"><div class="chg"><div class="info">
+    <div class="eyebrow"><span class="no">05</span><span>Velocidad</span></div>
+    <h2 class="title">Reseñas de Google al acercarse</h2>
+    <div class="status done">Hecho</div>
+    <div class="qp que"><h3>Qué se cambió</h3><p>Las reseñas se piden cuando la sección está a unos 800 px de la pantalla, no al abrir la página.</p></div>
+    <div class="qp why"><h3>Por qué</h3><p>Así la petición no compite con la carga del inicio. La sección se ve igual.</p></div>
+    <div class="blk"><h3>Datos</h3><div class="kpis"><div class="kpi"><span class="kl">Páginas</span><b>Inicio</b><span class="ks">Reseñas</span></div><div class="kpi"><span class="kl">Idiomas</span><b>ES y EN</b><span class="ks">las dos versiones</span></div><div class="kpi"><span class="kl">Probado en</span><b>2 tamaños</b><span class="ks">PC 1440 y celular 375</span></div><div class="kpi"><span class="kl">Revisión</span><b>Typecheck y build</b><span class="ks">sin errores (30-11); QA sin correr</span></div></div></div>
+  </div><div class="shots"><div class="sechead">Cómo cambia</div><table class="dt"><tr><th>Momento</th><th class="a">Antes</th><th class="n">Ahora</th></tr><tr><td>Cuándo se piden las reseñas<small>medido al abrir /en/, 4 corridas en PC y celular</small></td><td>entre 0.45 y 0.61 s de abrir</td><td>no se piden al abrir; salen al acercarse</td></tr><tr><td>Si no hay conexión</td><td>se quedan los marcadores</td><td>igual</td></tr></table></div></div></div><div class="ft"><span>Dirigido a Dirección &nbsp;|&nbsp; Elaboró Jadro Montes &nbsp;|&nbsp; Documento interno de uso exclusivo de la empresa</span><span><em>Velocidad</em> &nbsp; HOJA 8 DE 12</span></div></section>
+<section class="sheet is-chg"><div class="rh"><b>DN-RW-2026-01</b><span>Dental Nakeji · Tijuana, B.C.</span><span class="sep">|</span><span>IT · Páginas web</span><span class="sep">|</span><span>28 de noviembre de 2026</span><span class="c">Confidencial</span></div><div class="body"><div class="chg"><div class="info">
+    <div class="eyebrow"><span class="no">06</span><span>Velocidad</span></div>
+    <h2 class="title">Medidas de velocidad (celular)</h2>
+    <div class="status done">Hecho</div>
+    <div class="qp que"><h3>Qué se cambió</h3><p>Se abrió el Inicio en un celular simulado (375 px, procesador 4 veces más lento) y se midió la carga y los cuadros por segundo al bajar toda la página. Tres corridas por versión; se muestra la mediana y, entre paréntesis, el rango.</p></div>
+    <div class="qp why"><h3>Por qué</h3><p>Para comprobar con números, y no solo a ojo, si los cambios del día ayudan.</p></div>
+    <div class="blk"><h3>Datos</h3><div class="kpis"><div class="kpi"><span class="kl">Corridas</span><b>3 + 3</b><span class="ks">antes y ahora, intercaladas</span></div><div class="kpi"><span class="kl">Celular</span><b>simulado</b><span class="ks">375 px, CPU ×4</span></div><div class="kpi"><span class="kl">Servidor</span><b>compilado</b><span class="ks">vite preview, sin internet</span></div><div class="kpi"><span class="kl">Bajada</span><b>8 s</b><span class="ks">10 216 px de página</span></div></div></div>
+  </div><div class="shots"><div class="sechead">Inicio en celular · mediana (rango)</div><table class="dt"><tr><th>Medida</th><th class="a">Antes</th><th class="n">Ahora</th></tr><tr><td>Cuadros por segundo al bajar<small>más es mejor; 60 es lo fluido</small></td><td>1.6 (1.5 a 1.8)</td><td>59.4 (51.5 a 60.0)</td></tr><tr><td>Cuadros trabados (más de 50 ms)<small>de los que se dibujaron al bajar</small></td><td>13 de 13 (13 a 15)</td><td>0 de 476 (0 a 2)</td></tr><tr><td>Tiempo bloqueado en los primeros 6 s<small>suma de tareas largas, menos es mejor</small></td><td>2 701 ms (2 068 a 3 060)</td><td>680 ms (570 a 1 464)</td></tr><tr><td>Carga completa (evento load)</td><td>2.83 s (2.70 a 3.19)</td><td>1.99 s (1.80 a 2.21)</td></tr><tr><td>Primer contenido visible (FCP)</td><td>0.91 s (0.68 a 2.55)</td><td>0.79 s (0.74 a 0.93)</td></tr><tr><td>Peticiones y KB al abrir<small>sube porque ahora se piden las 5 portadas</small></td><td>24 · 428 KB</td><td>36 · 527 KB</td></tr></table><p class="dnote"><b>Cómo leerlo.</b> Las pruebas corrieron en una computadora con la tarjeta de video simulada por software, así que el WebGL de las fibras se ve mucho más lento que en un teléfono real: los cuadros por segundo «antes» exageran la diferencia. El tiempo bloqueado y la carga son más confiables. Falta repetir en un teléfono real. Datos: docs/reportes/plantilla-DN/medidas-perf.json.</p></div></div></div><div class="ft"><span>Dirigido a Dirección &nbsp;|&nbsp; Elaboró Jadro Montes &nbsp;|&nbsp; Documento interno de uso exclusivo de la empresa</span><span><em>Velocidad</em> &nbsp; HOJA 9 DE 12</span></div></section>
+<section class="sheet is-chg"><div class="rh"><b>DN-RW-2026-01</b><span>Dental Nakeji · Tijuana, B.C.</span><span class="sep">|</span><span>IT · Páginas web</span><span class="sep">|</span><span>28 de noviembre de 2026</span><span class="c">Confidencial</span></div><div class="body"><div class="chg"><div class="info">
+    <div class="eyebrow"><span class="no">07</span><span>Carga</span></div>
+    <h2 class="title">Estilos de cada ruta en el HTML</h2>
+    <div class="status done">Hecho</div>
+    <div class="qp que"><h3>Qué se cambió</h3><p>El HTML de cada página ya trae el CSS propio de su ruta (por ejemplo el del blog) antes del script.</p></div>
+    <div class="qp why"><h3>Por qué</h3><p>Evita que la página se vea un momento sin estilo mientras llega el JavaScript.</p></div>
+    <div class="blk"><h3>Datos</h3><div class="kpis"><div class="kpi"><span class="kl">Páginas</span><b>Páginas con CSS propio</b><span class="ks">blog y similares</span></div><div class="kpi"><span class="kl">Idiomas</span><b>ES y EN</b><span class="ks">las dos versiones</span></div><div class="kpi"><span class="kl">Archivo</span><b>prerender</b><span class="ks">scripts/prerender.mjs</span></div><div class="kpi"><span class="kl">Revisión</span><b>Typecheck y build</b><span class="ks">sin errores (30-11); QA sin correr</span></div></div></div>
+  </div><div class="shots"><div class="sechead">Sin foto</div><p class="dnote">Es un cambio interno: la página se ve igual, pero ya no parpadea sin estilo al cargar.</p></div></div></div><div class="ft"><span>Dirigido a Dirección &nbsp;|&nbsp; Elaboró Jadro Montes &nbsp;|&nbsp; Documento interno de uso exclusivo de la empresa</span><span><em>Carga</em> &nbsp; HOJA 10 DE 12</span></div></section>
+<section class="sheet is-chg"><div class="rh"><b>DN-RW-2026-01</b><span>Dental Nakeji · Tijuana, B.C.</span><span class="sep">|</span><span>IT · Páginas web</span><span class="sep">|</span><span>28 de noviembre de 2026</span><span class="c">Confidencial</span></div><div class="body"><div class="chg"><div class="info">
+    <div class="eyebrow"><span class="no">08</span><span>Pruebas</span></div>
+    <h2 class="title">Pruebas esperan al inicio completo</h2>
+    <div class="status done">Hecho</div>
+    <div class="qp que"><h3>Qué se cambió</h3><p>Las pruebas de pantallas esperan a que las 8 secciones del inicio estén montadas antes de capturar o dar clic.</p></div>
+    <div class="qp why"><h3>Por qué</h3><p>En desarrollo las secciones llegan un momento después del héroe y las pruebas fallaban a medias.</p></div>
+    <div class="blk"><h3>Datos</h3><div class="kpis"><div class="kpi"><span class="kl">Archivo</span><b>pantallas</b><span class="ks">tests/pantallas.spec.ts</span></div><div class="kpi"><span class="kl">Secciones</span><b>8</b><span class="ks">héroe + 7</span></div><div class="kpi"><span class="kl">Para</span><b>Pruebas</b><span class="ks">no cambia el sitio</span></div><div class="kpi"><span class="kl">Revisión</span><b>Typecheck y build</b><span class="ks">sin errores (30-11); QA sin correr</span></div></div></div>
+  </div><div class="shots"><div class="sechead">Sin foto</div><p class="dnote">Solo toca las pruebas automáticas.</p></div></div></div><div class="ft"><span>Dirigido a Dirección &nbsp;|&nbsp; Elaboró Jadro Montes &nbsp;|&nbsp; Documento interno de uso exclusivo de la empresa</span><span><em>Pruebas</em> &nbsp; HOJA 11 DE 12</span></div></section>
+<section class="sheet is-sum"><div class="rh"><b>DN-RW-2026-01</b><span>Dental Nakeji · Tijuana, B.C.</span><span class="sep">|</span><span>IT · Páginas web</span><span class="sep">|</span><span>28 de noviembre de 2026</span><span class="c">Confidencial</span></div><div class="body"><div class="sum"><div class="phead"><h2 class="big"><span class="hb">Pendientes</span><span class="vl"></span><span>Lo que falta</span></h2></div>
+  <p class="lead">Pendientes de Jadro Montes (Sistemas), por tema y en orden de prioridad.</p>
+  <div class="pend"><div class="pcard"><div class="ph"><span class="pn">1</span><h3>Verificación</h3><span class="prio hi">Prioridad alta</span><span class="cnt">3</span></div><ul class="todo"><li>Correr QA (funcional y accesibilidad) sobre el inicio y las páginas con botón de WhatsApp.</li><li>Repetir la medida de fluidez en un teléfono real (la de este reporte usa tarjeta de video simulada y exagera la diferencia en cuadros por segundo).</li><li>Las hojas de animaciones calmadas, reseñas, estilos de ruta y pruebas no llevan foto: el cambio no se ve en una imagen fija.</li></ul></div><div class="pcard"><div class="ph"><span class="pn">2</span><h3>Publicación</h3><span class="prio mid">Prioridad media</span><span class="cnt">1</span></div><ul class="todo"><li>Commit y subida a la rama de versión solo cuando el dueño lo ordene.</li></ul></div><div class="pcard"><div class="ph"><span class="pn">3</span><h3>Contenido</h3><span class="prio mid">Prioridad media</span><span class="cnt">1</span></div><ul class="todo"><li>Documentos de Salud y Legal que bloquean publicar el video (ver pendientes del dueño).</li></ul></div></div>
+  <div class="firmas">
+    <div class="firma"><span class="fl">Elaboró</span><div class="fline"></div><b>Ing. Jadro Montes</b><span class="fr">Encargado del área tecnológica</span></div>
+    <div class="firma"><span class="fl">Recibió</span><div class="fline"></div><b>Dirección</b></div>
+  </div></div></div><div class="ft"><span>Dirigido a Dirección &nbsp;|&nbsp; Elaboró Jadro Montes &nbsp;|&nbsp; Documento interno de uso exclusivo de la empresa</span><span><em>Pendientes</em> &nbsp; HOJA 12 DE 12</span></div></section>
+</body></html>

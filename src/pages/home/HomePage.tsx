@@ -4,40 +4,63 @@
 // Para mover, quitar o agregar una sección, edita la lista de abajo.
 // Cada sección vive en ./sections/ y sus textos en src/data/ (home.ts y otros).
 // Estilos de las secciones: src/styles/pages/home/. Fondo compartido de toda la página: home/canvas.css.
+//
+// Rendimiento: el héroe va en el paquete principal; las demás secciones llegan en paquetes aparte (React.lazy) y cada una se
+// "enciende" por su lado (su propio Suspense), en vez de preparar todo el inicio de golpe y trabar el celular. El HTML
+// prerenderizado ya trae todas las secciones completas y visibles desde el principio (el prerender espera a los lazy).
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { lazy, Suspense } from 'react'
 import { GlassLights } from '@/components/decor/GlassLights'
 import { Hero } from '@/pages/home/sections/Hero'
-import { SeccionDiente } from '@/pages/home/sections/SeccionDiente'
-import { Schedule } from '@/pages/home/sections/Schedule'
-import { Testimonials } from '@/pages/home/sections/Testimonials'
-import { FeaturedServices } from '@/pages/home/sections/FeaturedServices'
-import { Partners } from '@/pages/home/sections/Partners'
-import { Reviews } from '@/pages/home/sections/Reviews'
-import { ContactLocation } from '@/pages/home/sections/ContactLocation'
+// Estilos que sus secciones importan por su cuenta: también aquí, para que sigan en el CSS principal (mismo orden que antes) y
+// no lleguen tarde con su paquete diferido (la sección prerenderizada se vería un momento sin estilo).
+import '@/features/booking/picker.css'
+import '@/styles/pages/home/testimonials.css'
+
+const SeccionDiente = lazy(() => import('@/pages/home/sections/SeccionDiente').then((m) => ({ default: m.SeccionDiente })))
+const Schedule = lazy(() => import('@/pages/home/sections/Schedule').then((m) => ({ default: m.Schedule })))
+const Testimonials = lazy(() => import('@/pages/home/sections/Testimonials').then((m) => ({ default: m.Testimonials })))
+const FeaturedServices = lazy(() => import('@/pages/home/sections/FeaturedServices').then((m) => ({ default: m.FeaturedServices })))
+const Partners = lazy(() => import('@/pages/home/sections/Partners').then((m) => ({ default: m.Partners })))
+const Reviews = lazy(() => import('@/pages/home/sections/Reviews').then((m) => ({ default: m.Reviews })))
+const ContactLocation = lazy(() => import('@/pages/home/sections/ContactLocation').then((m) => ({ default: m.ContactLocation })))
 
 export function HomePage() {
   return (
-    // Un solo fondo para toda la página (el degradado azul del hero, en App.tsx), fijo detrás de las secciones. Las
-    // fibras de luz animadas van solo en el hero.
+    // Un solo fondo para toda la página (el degradado azul del hero, en App.tsx), fijo detrás de las secciones.
     <div className="home-canvas">
       <GlassLights gold="none" />
-      {/* Primera pantalla, con las fibras de luz */}
+      {/* Primera pantalla */}
       <Hero />
       {/* Tres mensajes animados con el scroll */}
-      <SeccionDiente />
+      <Suspense>
+        <SeccionDiente />
+      </Suspense>
       {/* Agenda tu visita + formulario (id="agendar") */}
-      <Schedule />
+      <Suspense>
+        <Schedule />
+      </Suspense>
       {/* Testimonios de pacientes (solo si hay en src/data/testimonials.ts) */}
-      <Testimonials />
+      <Suspense>
+        <Testimonials />
+      </Suspense>
       {/* Servicios destacados */}
-      <FeaturedServices />
+      <Suspense>
+        <FeaturedServices />
+      </Suspense>
       {/* Aseguranzas y convenios */}
-      <Partners />
+      <Suspense>
+        <Partners />
+      </Suspense>
       {/* Reseñas de Google */}
-      <Reviews />
+      <Suspense>
+        <Reviews />
+      </Suspense>
       {/* Contacto y ubicación (id="ubicacion") */}
-      <ContactLocation />
+      <Suspense>
+        <ContactLocation />
+      </Suspense>
     </div>
   )
 }

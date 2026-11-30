@@ -1,4 +1,4 @@
-// Colores de prisma de la marca para el fondo de partículas (ParticlesBackground).
+// Colores de prisma de la marca para el círculo con siluetas (rings/Rings.tsx).
 
 // Paleta de la marca (tokens.css): oro base, blanco, azul claro del isotipo y azul del isotipo.
 export const GOLD = [224, 182, 92]
