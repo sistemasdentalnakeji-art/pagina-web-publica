@@ -27,6 +27,11 @@ test.beforeEach(async ({ page }) => {
 
 const slug =(path: string) => path.replace(/\//g, '_').replace(/^_|_$/g, '') || 'inicio'
 
+// En desarrollo (sin prerender) las secciones del inicio llegan un momento después del héroe (React.lazy en HomePage.tsx):
+// se espera a las 8 (héroe + 7) antes de capturar o hacer clic. En la página publicada ya vienen completas en el HTML.
+const isHome = (path: string) => /^\/(en|es)\/$/.test(path)
+const homeReady = (page: Page) => expect(page.locator('.home-canvas > section')).toHaveCount(8)
+
 test.describe('Pantallas principales', () => {
   for (const path of PAGES) {
     test(`${path} carga, sin errores y sin desborde horizontal`, async ({ page }) => {
@@ -34,6 +39,7 @@ test.describe('Pantallas principales', () => {
       page.on('pageerror', (error) => errors.push(error.message))
       await page.goto(path)
       await expect(page.locator('h1').first()).toBeVisible()
+      if (isHome(path)) await homeReady(page)
       // No se espera a "red en reposo": la página de contacto carga iframes de Facebook e Instagram que nunca terminan.
       await page.evaluate(() => document.fonts.ready)
 
@@ -90,6 +96,7 @@ test.describe('Navegación', () => {
 
   test('el botón Agendar lleva hasta el formulario', async ({ page }) => {
     await page.goto('/en/')
+    await homeReady(page)
     await openMenu(page)
     await page.locator(narrow(page) ? '.schedule-link--menu' : '.schedule-link--bar').click()
     await expect(page).toHaveURL(/#/)

@@ -107,17 +107,6 @@
   }
 }
 
-/* Fondo de partículas (ParticlesBackground) solo en la esquina inferior izquierda, junto al diente: arriba no pasa por
-   detrás de los textos. Sus orillas se desvanecen para que no se vea el corte. */
-.story .particles-bg {
-  inset: auto auto 0 0;
-  width: 60%;
-  height: clamp(280px, 34%, 440px);
-  /* La mitad de arriba (a la altura del diente y del tercer mensaje) queda casi vacía; abajo se unen con las de Agendar. */
-  mask-image: linear-gradient(to top, #000 30%, rgba(0, 0, 0, 0.15) 60%, transparent 85%), linear-gradient(to left, transparent, #000 25%);
-  mask-composite: intersect;
-}
-
 /* Hilo detrás de los mensajes (se estira al alto de la sección): tramos rectos con vueltas de 90° (SeccionDiente.tsx), con las
    clases de las líneas de Agendar (.decor, .decor-line y .decor-line__light de components/decor.css: las recorre una luz). */
 .story__thread {

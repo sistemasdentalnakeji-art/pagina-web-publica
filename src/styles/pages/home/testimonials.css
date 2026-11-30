@@ -469,8 +469,7 @@
   transition: outline-color 0.2s var(--ease);
 }
 
-.tchip__thumb img,
-.tchip__thumb video {
+.tchip__thumb img {
   display: block;
   width: 100%;
   height: 100%;
@@ -533,24 +532,6 @@ html[data-motion='paused'] .tcard__panel {
   .tcard {
     border-color: CanvasText;
   }
-}
-
-/* Fondo de partículas de prisma (ParticlesBackground): en las orillas, fuera del contenido (como en Servicios destacados) y,
-   abajo, la franja a todo lo ancho que queda hasta el título de esa sección; ahí se une con sus partículas (ver services.css).
-   Dos capas de máscara se suman: ve donde cualquiera de las dos es visible. Con menos de 960 px no hay partículas. */
-.testimonials-band .particles-bg {
-  /* Borde del contenido de esta sección (los dos paneles, 1320 px de ancho). */
-  --edge: calc(50% - 660px);
-
-  mask-image:
-    linear-gradient(
-      to right,
-      #000 calc(var(--edge) - 120px),
-      transparent calc(var(--edge) + 10px),
-      transparent calc(100% - var(--edge) - 10px),
-      #000 calc(100% - var(--edge) + 120px)
-    ),
-    linear-gradient(to top, #000 var(--band-padding), transparent calc(var(--band-padding) + 70px));
 }
 
 /* ── Dos paneles: videos a la izquierda (su ancho justo) y reseñas a la derecha (el resto) ── */

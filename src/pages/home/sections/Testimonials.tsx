@@ -3,7 +3,6 @@
 //   • Izquierda: los videos de pacientes. • Derecha: las reseñas (foto + cita).
 // En cada panel solo una tarjeta está abierta; las demás quedan como tiras con su foto/portada, nombre y "+" (o "▶").
 // Al tocar otra, se abre y la anterior se guarda. Inspirado en "pastel-testimonial-section" (21st.dev).
-// Fondo: las partículas de prisma de Servicios destacados (máscaras en testimonials.css y services.css).
 //
 // Accesibilidad (patrón acordeón APG): cada tarjeta es un <h3><button aria-expanded>; en la abierta el botón es la "×" y la cierra
 // (con todas cerradas, las tiras llenan el panel). Las flechas del teclado mueven el foco entre encabezados sin abrir; Enter/Espacio abre.
@@ -18,7 +17,6 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore, type Keyboard
 import { useLang } from '@/app/lang'
 import { TESTIMONIAL_VIDEOS, TESTIMONIALS, TESTIMONIALS_SECTION, type Testimonial } from '@/data/testimonials'
 import { Band } from '@/components/decor/Band'
-import { ParticlesBackground } from '@/components/decor/ParticlesBackground'
 import { BrandOrb } from '@/components/ui/BrandOrb'
 import { Icon } from '@/components/ui/Icon'
 import { SectionIntro } from '@/components/ui/SectionIntro'
@@ -123,13 +121,15 @@ function Row({ slides, label, variant }: { slides: Slide[]; label: string; varia
               {/* Portada: solo el video; las reseñas ya no llevan foto (el mismo elemento abierto y cerrado: no se reinicia). */}
               <div className="tcard__cover" aria-hidden={s.kind === 'review' || !shown}>
                 {s.kind === 'video' && (
+                  // preload="none" + portada: el video (2-4 MB) no compite con la carga de la página; se baja al darle play.
                   <video
                     playsInline
-                    preload="metadata"
+                    preload="none"
+                    poster={s.v.poster}
                     controls={shown}
                     tabIndex={shown ? 0 : -1}
                     aria-label={s.v.label[lang]}
-                    src={`${s.v.src}#t=0.1`}
+                    src={s.v.src}
                   />
                 )}
               </div>
@@ -193,7 +193,7 @@ function Row({ slides, label, variant }: { slides: Slide[]; label: string; varia
             <button key={s.id} type="button" className="tchip" aria-pressed={i === open} onClick={() => i !== open && select(i)}>
               <span className="tchip__thumb" aria-hidden="true">
                 {s.kind === 'review' && <span className="tchip__initial">{name.charAt(0)}</span>}
-                {s.kind === 'video' && <video muted playsInline preload="metadata" tabIndex={-1} src={`${s.v.src}#t=0.1`} />}
+                {s.kind === 'video' && <img src={s.v.poster} alt="" loading="lazy" decoding="async" />}
               </span>
               {/* Visible: solo el nombre de pila (cabe en el chip); el nombre completo va para lectores de pantalla. */}
               <span className="tchip__name">
@@ -215,7 +215,7 @@ export function Testimonials() {
   if (VIDEOS.length + REVIEWS.length === 0) return null
 
   return (
-    <Band tone="white" className="testimonials-band" labelledBy="testimonios-titulo" decor={<ParticlesBackground density={150} max={180} />}>
+    <Band tone="white" className="testimonials-band" labelledBy="testimonios-titulo">
       <div className="container">
         <div className="testimonials-intro">
           <SectionIntro icon="message" id="testimonios-titulo" title={section.title} text={section.text} />

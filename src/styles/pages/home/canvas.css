@@ -1,6 +1,6 @@
 /* ==========================================================================
    Fondo compartido de la homepage (pages/home/HomePage.tsx): el degradado azul del hero queda fijo del tamaño de la
-   pantalla (lo pone App.tsx en .page-shell) detrás de TODAS las secciones y del footer; las fibras de luz solo en el hero.
+   pantalla (lo pone App.tsx en .page-shell) detrás de TODAS las secciones y del footer.
    Como en /nosotros/: títulos dorados, textos claros y paneles de vidrio azul translúcido para que el contenido no se
    pierda. Las decoraciones propias de cada sección (diente, curvas del formulario, círculos) se conservan; solo se
    ocultan las olas y el arco blanco, que unían bandas de colores distintos.
@@ -13,13 +13,13 @@
   isolation: isolate;
   margin: var(--band-gap) var(--band-gap) 0;
   border-radius: var(--band-radius) var(--band-radius) 0 0;
-  /* clip (no hidden): las fibras sticky y las animaciones ligadas al scroll necesitan que no sea contenedor de scroll. */
+  /* clip (no hidden): las animaciones ligadas al scroll necesitan que no sea contenedor de scroll. */
   /* Solo a los lados: abajo, los anillos de Contacto pueden pasar al footer sin quedar cortados en línea recta. */
   overflow-x: clip;
   color: var(--text-on-dark);
 }
 
-/* Fondo: el degradado fijo compartido (components/decor/PageGradient.tsx). Las fibras de luz van solo en el hero (Hero.tsx). */
+/* Fondo: el degradado fijo compartido (components/decor/PageGradient.tsx). */
 
 /* Las secciones ya no llevan fondo propio: se ven sobre el fondo compartido. */
 .home-canvas .hero,
@@ -31,19 +31,6 @@
 .home-canvas .hero {
   margin-top: 0;
   border-radius: 0;
-}
-
-/* Las fibras del hero se desvanecen solo en los últimos 140 px, para no dejar un corte con la sección siguiente sin
-   recortar la animación. */
-.home-canvas .hero .fibers-bg {
-  -webkit-mask-image: linear-gradient(#000 calc(100% - 140px), transparent);
-  mask-image: linear-gradient(#000 calc(100% - 140px), transparent);
-}
-
-/* Las fibras se ven igual que en /nosotros/ (about.css): la misma intensidad atenuada. */
-.home-canvas .hero .fibers-bg__view {
-  opacity: 0.76;
-  filter: saturate(0.82) contrast(0.92);
 }
 
 .home-canvas .band {

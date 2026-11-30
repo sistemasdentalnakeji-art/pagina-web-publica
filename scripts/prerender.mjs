@@ -61,15 +61,19 @@ const chunkFiles = (key, seen = new Set()) => {
   const entry = manifest[key]
   if (!entry || seen.has(key) || entry.isEntry) return []
   seen.add(key)
-  return [entry.file, ...(entry.imports ?? []).flatMap((dep) => chunkFiles(dep, seen))]
+  // Su CSS propio (p. ej. blog-route.css) también: sin el <link> el HTML se veía un momento sin estilo hasta que llegaba el JS.
+  return [entry.file, ...(entry.css ?? []), ...(entry.imports ?? []).flatMap((dep) => chunkFiles(dep, seen))]
 }
 const modulePreloads = (routePath) => {
   const source = lazySourceOf(routePath)
   if (!source) return []
   if (!manifest[source]) throw new Error(`Sin entrada en el manifiesto de Vite para ${source} (¿cambió LAZY_SOURCES en App.tsx?)`)
   // Sin repetir los que index.html ya precarga (paquetes compartidos con el principal).
-  return chunkFiles(source).filter((file) => !template.includes(file)).map((file) => `<link rel="modulepreload" crossorigin href="/${file}" />`)
+  return chunkFiles(source).filter((file) => !template.includes(file))
 }
+const jsPreloads = (files) => files.filter((f) => !f.endsWith('.css')).map((f) => `<link rel="modulepreload" crossorigin href="/${f}" />`)
+// Al final del <head>, después del CSS principal: el mismo orden de cascada que cuando Vite lo agrega al cargar la página.
+const cssLinks = (files) => files.filter((f) => f.endsWith('.css')).map((f) => `<link rel="stylesheet" crossorigin href="/${f}" />`)
 
 const written = []
 for (const route of [...ALL_ROUTES, NOT_FOUND]) {
@@ -85,11 +89,13 @@ for (const route of [...ALL_ROUTES, NOT_FOUND]) {
   if (indexable && MARKER.test(html)) {
     throw new Error(`Textos de marcador en una ruta indexable: ${route.path}. Cambia sus textos o déjala en status 'empty'.`)
   }
+  const lazyFiles = modulePreloads(route.path)
   const page = template
     // Cada página fija su idioma (en: "en"; es: "es-MX").
     .replace(LANG_ATTR, `<html lang="${LOCALES[route.lang].lang}"`)
     // Reemplazo con función: evita que "$&", "$'"… del contenido se interpreten como patrones.
-    .replace(HEAD_SLOT, () => [head, ...fontPreloads, ...modulePreloads(route.path)].join('\n    '))
+    .replace(HEAD_SLOT, () => [head, ...fontPreloads, ...jsPreloads(lazyFiles)].join('\n    '))
+    .replace('</head>', () => [...cssLinks(lazyFiles), '</head>'].join('\n  '))
     .replace(APP_SLOT, () => `<div id="root" data-path="${route.path}">${html}</div>`)
 
   const file = route === NOT_FOUND ? path.join(dist, '404.html') : path.join(dist, route.path, 'index.html')

@@ -46,7 +46,8 @@
   z-index: -1;
   filter: blur(var(--siri-blur));
   opacity: 0.85;
-  animation: siri-pulse 1.6s ease-in-out infinite alternate;
+  /* 3 veces al aparecer y se queda encendido: repetirlo sin fin tenía ocupado al celular (rendimiento, nov 2026). */
+  animation: siri-pulse 1.6s ease-in-out 3 alternate forwards;
 }
 
 /* Contorno nítido: el degradado se recorta a un anillo del grosor --siri-width. */
@@ -60,7 +61,8 @@
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
   mask-composite: exclude;
-  animation: siri-spin 2.2s linear infinite;
+  /* 3 vueltas y quieto: girar --siri-angle obliga a repintar en cada cuadro. */
+  animation: siri-spin 2.2s linear 3;
 }
 
 @keyframes siri-spin {
