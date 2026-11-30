@@ -30,7 +30,7 @@ export function HomePage() {
   return (
     // Un solo fondo para toda la página (el degradado azul del hero, en App.tsx), fijo detrás de las secciones.
     <div className="home-canvas">
-      <GlassLights gold="none" />
+      <GlassLights />
       {/* Primera pantalla */}
       <Hero />
       {/* Tres mensajes animados con el scroll */}
