@@ -18,33 +18,25 @@
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: pm-gold-shine 9s ease-in-out infinite;
+    /* Quieto (brillo en su posición final). Antes `infinite` sobre background-position: repintaba seis títulos en cada
+       cuadro (rendimiento, 30-11-2026). Ahora el brillo pasa una vez (2.4 s) al entrar cada título a la vista. */
+  }
+
+  /* pauseOffscreen (lib/motion.ts) pone esta clase una sola vez, al entrar el título a la vista. (view() no sirve aquí: las
+     secciones con overflow:hidden se vuelven su "scroller" y el progreso queda fijo.) */
+  .gold-shine-once {
+    animation: pm-gold-shine 2.4s ease-in-out 1 both;
   }
 }
 
 @keyframes pm-gold-shine {
-  0% { background-position: 100% 0; }
-  45%, 100% { background-position: 0% 0; }
+  from { background-position: 100% 0; }
+  to { background-position: 0% 0; }
 }
 
 /* 2) Entradas con el scroll (solo CSS). Sin .contact-item ni nada con contorno .siri: el filter crea un contexto de
    apilamiento y su brillo (z-index -1, detrás) se pintaría DENTRO de la tarjeta en vez de solo en el borde. */
 @supports (animation-timeline: view()) {
-  :is(
-    .tcard,
-    .service-card,
-    .card,
-    .benefit-card__top,
-    .schedule__form,
-    .section-intro,
-    .before-after-wrap,
-    .testimonials-intro
-  ) {
-    animation: pm-in linear backwards;
-    animation-timeline: view();
-    animation-range: entry 0% entry 80%;
-  }
-
   /* 3) Letra viva: el peso de Inter sube a su valor final al entrar (eje variable 100-900) */
   :is(.home-canvas, .service-canvas) .section-text {
     animation: pm-weight linear backwards;
@@ -52,11 +44,6 @@
     animation-range: entry 0% entry 80%;
   }
 
-}
-
-@keyframes pm-in {
-  from { opacity: 0; translate: 0 24px; }
-  to { opacity: 1; translate: 0 0; }
 }
 
 @keyframes pm-weight {

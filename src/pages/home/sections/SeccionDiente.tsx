@@ -183,21 +183,29 @@ function StoryText({ lines }: { lines: StoryLines }) {
         )
       })
 
-  return lines.map((segments, lineIndex) => (
-    // data-indent: el CSS deja en blanco el ancho de ese texto (contenido generado, no forma parte del texto de la página)
-    // para que la línea empiece justo debajo de esas palabras.
-    <span key={lineIndex} className="story__line" data-indent={segments.find((segment) => segment.indent)?.indent}>
-      {segments.map((segment) =>
-        segment.accent ? (
-          <span key={segment.text} className="story__accent">
-            {words(segment.text)}
-          </span>
-        ) : (
-          <Fragment key={segment.text}>{words(segment.text)}</Fragment>
-        ),
-      )}
-    </span>
-  ))
+  return lines.map((segments, lineIndex) => {
+    const content = segments.map((segment) =>
+      segment.accent ? (
+        <span key={segment.text} className="story__accent">
+          {words(segment.text)}
+        </span>
+      ) : (
+        <Fragment key={segment.text}>{words(segment.text)}</Fragment>
+      ),
+    )
+    return (
+      // data-indent: el CSS deja en blanco el ancho de ese texto (contenido generado, no forma parte del texto de la página)
+      // para que la línea empiece justo debajo de esas palabras.
+      <span
+        key={lineIndex}
+        className="story__line"
+        style={{ '--l': lineIndex } as CSSProperties}
+        data-indent={segments.find((segment) => segment.indent)?.indent}
+      >
+        {content}
+      </span>
+    )
+  })
 }
 
 const noSubscribe = () => () => {}
@@ -227,6 +235,11 @@ function useScrollScrub(areaRef: RefObject<HTMLDivElement | null>, threadD?: str
     curve?.setAttribute('d', threadD ?? '')
     const length = curve ? curve.getTotalLength() : 0
 
+    // Las variables se escriben solo en quien las usa (trazo, diente y punta): en `area` obligaban a recalcular el estilo de
+    // todas las palabras del texto en cada cuadro de scroll.
+    const progressTargets = area.querySelectorAll<HTMLElement | SVGElement>('.decor-reveal, .story__tooth-body')
+    const tip = area.querySelector<HTMLElement>('.story__tip')
+
     let frame = 0
     const update = () => {
       frame = 0
@@ -234,12 +247,13 @@ function useScrollScrub(areaRef: RefObject<HTMLDivElement | null>, threadD?: str
       const end = window.innerHeight * 0.7
       const cover = (end - top) / (height + end)
       const progress = Math.min(1, Math.max(0, (cover - 0.12) / 0.68))
-      area.style.setProperty('--story-p', progress.toFixed(4))
-      if (curve) {
+      const value = progress.toFixed(4)
+      progressTargets.forEach((el) => el.style.setProperty('--story-p', value))
+      if (curve && tip) {
         const point = curve.getPointAtLength(progress * length)
-        area.style.setProperty('--tip-x', `${point.x.toFixed(1)}px`)
-        area.style.setProperty('--tip-y', `${point.y.toFixed(1)}px`)
-        area.style.setProperty('--tip-o', Math.min(1, progress / 0.06).toFixed(3))
+        tip.style.setProperty('--tip-x', `${point.x.toFixed(1)}px`)
+        tip.style.setProperty('--tip-y', `${point.y.toFixed(1)}px`)
+        tip.style.setProperty('--tip-o', Math.min(1, progress / 0.06).toFixed(3))
       }
     }
     const onScroll = () => {
@@ -256,7 +270,8 @@ function useScrollScrub(areaRef: RefObject<HTMLDivElement | null>, threadD?: str
       cancelAnimationFrame(frame)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
-      for (const name of ['--story-p', '--tip-x', '--tip-y', '--tip-o']) area.style.removeProperty(name)
+      progressTargets.forEach((el) => el.style.removeProperty('--story-p'))
+      for (const name of ['--tip-x', '--tip-y', '--tip-o']) tip?.style.removeProperty(name)
     }
   }, [areaRef, scrub, threadD])
 

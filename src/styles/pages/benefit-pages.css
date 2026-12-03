@@ -52,7 +52,7 @@
   margin-top: clamp(28px, 4vw, 44px);
 }
 
-/* Aseguranzas, Convenios y Promociones van sobre el degradado fijo con plasma (Band tone="gradient" + PagePlasma), como Contacto:
+/* Aseguranzas, Convenios y Promociones van sobre el degradado fijo (Band tone="gradient"), como Contacto:
    encabezado en claro; el brillo del título lo da .shiny-text. Las tarjetas conservan su fondo claro. */
 :is(.insurance, .agreements, .promotions) .page-back {
   color: var(--color-brand-light);

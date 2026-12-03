@@ -4,14 +4,13 @@ import { LiquidGlassContent, LiquidMetalArrow } from '@/components/ui/AnimatedBu
 // (promociones, aseguranzas, convenios) y franja de contacto. Estructura parecida a /servicios/, con su propia composición.
 //
 // • Textos, tarjetas y lista de beneficios → src/data/benefits.ts.
-// • Estilos → src/styles/pages/benefits.css. Fondo: plasma de página (PagePlasma), como convenios y aseguranzas.
+// • Estilos → src/styles/pages/benefits.css.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useLang } from '@/app/lang'
 import { BENEFIT_CARDS, BENEFIT_CARDS_CTA, BENEFITS_CTA, BENEFITS_HERO, type BenefitCard } from '@/data/benefits'
 import { PARTNERS_CTA } from '@/data/partners'
 import { Band } from '@/components/decor/Band'
-import { PagePlasma } from '@/components/decor/PagePlasma'
 import { Icon } from '@/components/ui/Icon'
 import { TextBlurReveal } from '@/components/ui/TextBlurReveal'
 
@@ -57,7 +56,6 @@ export function BenefitsPage() {
       tone="gradient"
       className="benefits band--clip"
       labelledBy="beneficios-titulo"
-      decor={<PagePlasma />}
     >
       <div className="container">
         <header className="benefits-hero">

@@ -34,31 +34,6 @@
   user-select: none;
 }
 
-.spin-shutter__aurora,
-.spin-shutter__fibers {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 1.2s var(--ease);
-}
-
-.spin-shutter__aurora.is-ready {
-  opacity: 0.6;
-}
-
-.spin-shutter__fibers {
-  z-index: -1;
-  mix-blend-mode: screen;
-}
-
-.spin-shutter__fibers.is-ready {
-  opacity: 0.65;
-}
-
 /* Pila inicial (antes de verse) y apertura: la órbita se abre en ~1.9 s. */
 .spin-shutter[data-phase='stacked'] {
   --ss-spread: 0;

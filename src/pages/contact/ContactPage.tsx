@@ -25,7 +25,6 @@ import {
 } from '@/data/contact'
 import { UI } from '@/data/ui'
 import { Band } from '@/components/decor/Band'
-import { PagePlasma } from '@/components/decor/PagePlasma'
 import { AddressText } from '@/components/ui/AddressText'
 import { BrandIcon } from '@/components/ui/BrandIcon'
 import { InteractiveHoverContent } from '@/components/ui/AnimatedButtons'
@@ -149,7 +148,6 @@ export function ContactPage() {
       tone="gradient"
       className="contact-page band--clip"
       labelledBy="contacto-titulo"
-      decor={<PagePlasma />}
     >
       <div className="container">
         <header>

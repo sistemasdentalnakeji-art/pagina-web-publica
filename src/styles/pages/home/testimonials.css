@@ -58,7 +58,7 @@
   border: 1px solid transparent;
   border-radius: var(--radius-card);
   background:
-    var(--glass-cursor) padding-box, var(--glass-sheen) padding-box, var(--glass-grain) padding-box,
+    var(--glass-sheen) padding-box, var(--glass-grain) padding-box,
     var(--glass-tint) padding-box, var(--prism) border-box;
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);

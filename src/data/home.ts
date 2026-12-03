@@ -12,16 +12,16 @@
 // Equivalencias del inglés: gan-harness/glosario-en.md.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import type { AuroraTheme } from '@/components/decor/AuroraBackground'
 import type { Lang } from '@/config/routes'
 
 /** 'dark' (azul marino, como la referencia) o 'light' (porcelana). Igual en los dos idiomas. */
-const THEME: AuroraTheme = 'dark'
+type HeroTheme = 'dark' | 'light'
+const THEME: HeroTheme = 'dark'
 
 export const HERO: Record<
   Lang,
   {
-    theme: AuroraTheme
+    theme: HeroTheme
     titleLead: string
     titleMuted: string
     lead: string

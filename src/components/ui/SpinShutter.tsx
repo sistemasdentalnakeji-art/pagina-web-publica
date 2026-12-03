@@ -21,7 +21,6 @@ import { useEffect, useId, useRef, useState, type CSSProperties, type MouseEvent
 import { useLang } from '@/app/lang'
 import { UI } from '@/data/ui'
 import { Icon } from '@/components/ui/Icon'
-import { AuroraBackground } from '@/components/decor/AuroraBackground'
 import { motionOff } from '@/lib/motion'
 import { below, BP } from '@/config/breakpoints'
 
@@ -343,8 +342,6 @@ export function SpinShutter({ photos, label, speed = 2.2, tilt = 30, roll = 26 }
         }
       }}
     >
-      <AuroraBackground theme="dark" className="spin-shutter__aurora" />
-      <AuroraBackground theme="dark" effect="fibers" fiberCount={9} className="spin-shutter__fibers" />
       <div
         className="spin-shutter__stage"
         inert={!!expandedPhoto}

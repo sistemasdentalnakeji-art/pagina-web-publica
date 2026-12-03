@@ -14,7 +14,7 @@
 .page-gradient {
   position: absolute;
   inset: 0;
-  /* Por debajo de las animaciones de fondo (plasma, z-index -1) y del contenido. */
+  /* Por debajo del contenido. */
   z-index: -2;
   pointer-events: none;
 }

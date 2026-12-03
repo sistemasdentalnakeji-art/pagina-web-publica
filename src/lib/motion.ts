@@ -27,6 +27,14 @@ export function pauseOffscreen() {
   const loops = new IntersectionObserver((entries) => {
     for (const entry of entries) entry.target.toggleAttribute('data-offscreen-loop', !entry.isIntersecting)
   })
+  // Títulos dorados: un solo brillo al entrar a la vista (clase .gold-shine-once, motion-passive.css).
+  const gold = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      entry.target.classList.add('gold-shine-once')
+      gold.unobserve(entry.target)
+    }
+  })
   const watch = (observer: IntersectionObserver, el: Element) => {
     if (seen.has(el)) return
     seen.add(el)
@@ -35,6 +43,8 @@ export function pauseOffscreen() {
 
   const scan = () => {
     for (const el of document.querySelectorAll('.siri, .shiny-text')) watch(glow, el)
+    for (const el of document.querySelectorAll('.home-canvas .section-title, .service-canvas .section-title, .home-canvas .schedule__alt-title'))
+      watch(gold, el)
     for (const animation of document.getAnimations()) {
       const effect = animation.effect as KeyframeEffect | null
       const target = effect?.target

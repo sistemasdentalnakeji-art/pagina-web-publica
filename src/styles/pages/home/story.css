@@ -269,18 +269,17 @@ path.story__tooth-gloss {
 }
 
 /* --- Movimiento ligado al scroll ----------------------------------------- */
-/* Text blur reveal: cada palabra pasa de transparente y borrosa a nítida, subiendo un poco. */
+/* Cada palabra pasa de transparente a visible, subiendo un poco (sin desenfoque: 49 `filter: blur` ligados al scroll
+   eran caros; 30-11-2026, para volver: añade `filter: blur(10px)` en from y `filter: blur(0)` en to). */
 @keyframes story-blur {
   from {
     opacity: 0;
     transform: translateY(0.25em);
-    filter: blur(10px);
   }
 
   to {
     opacity: 1;
     transform: none;
-    filter: blur(0);
   }
 }
 
@@ -340,11 +339,22 @@ path.story__tooth-gloss {
     view-timeline-inset: 0px 30%;
   }
 
-  /* Palabras: aparecen en cascada mientras el mensaje sube por la pantalla. */
-  .story__word {
-    animation: story-blur ease-out both;
-    animation-timeline: --beat;
-    animation-range: cover calc(4% + var(--i) * 3%) cover calc(22% + var(--i) * 3%);
+  /* Palabras: aparecen en cascada mientras el mensaje sube por la pantalla (compu). En celular (< 768 px) entra una
+     animación por línea (--l = número de línea) en vez de una por palabra: menos animaciones a la vez (02-12-2026). */
+  @media (width >= 768px) {
+    .story__word {
+      animation: story-blur ease-out both;
+      animation-timeline: --beat;
+      animation-range: cover calc(4% + var(--i) * 3%) cover calc(22% + var(--i) * 3%);
+    }
+  }
+
+  @media (width < 768px) {
+    .story__line {
+      animation: story-blur ease-out both;
+      animation-timeline: --beat;
+      animation-range: cover calc(4% + var(--l) * 12%) cover calc(22% + var(--l) * 12%);
+    }
   }
 
   /* Línea inferior: se dibuja cuando el mensaje ya está legible. */
@@ -360,8 +370,16 @@ path.story__tooth-gloss {
     view-timeline-inset: 0px 12%;
   }
 
-  :is(.story__item--left, .story__item--right) .story__word {
-    animation-range: cover calc(2% + var(--i) * 1.6%) cover calc(14% + var(--i) * 1.6%);
+  @media (width >= 768px) {
+    :is(.story__item--left, .story__item--right) .story__word {
+      animation-range: cover calc(2% + var(--i) * 1.6%) cover calc(14% + var(--i) * 1.6%);
+    }
+  }
+
+  @media (width < 768px) {
+    :is(.story__item--left, .story__item--right) .story__line {
+      animation-range: cover calc(2% + var(--l) * 6%) cover calc(14% + var(--l) * 6%);
+    }
   }
 
   :is(.story__item--left, .story__item--right) .story__accent {
@@ -430,6 +448,7 @@ path.story__tooth-gloss {
 
 @media (prefers-reduced-motion: reduce) {
   .story__word,
+  .story__line,
   .story__accent,
   .story__thread .decor-reveal,
   .story__tip,

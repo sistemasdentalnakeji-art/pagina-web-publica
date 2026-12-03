@@ -2,39 +2,11 @@
    Página /servicios/: servicios en 5 categorías con riel y tarjetas (pages/services/ServicesPage.tsx)
    Inspirada en la referencia "Features 6" de React Bits Pro. Código propio, con los colores de la marca.
    ========================================================================== */
-/* Fondo de plasma (components/decor/PlasmaBackground.tsx, con ogl). El plasma calcula su perspectiva con las
-   proporciones del lienzo, así que se dibuja del tamaño de la pantalla (100svh) y se queda fijo (sticky) detrás del
-   contenido mientras se hace scroll por la sección. Si no hay WebGL 2 o no se pinta, queda el blanco de la banda. */
+/* Banda sin fondo propio: deja ver el degradado fijo de la página. */
 .catalog.band {
-  /* clip (no hidden): hidden convertiría la banda en contenedor de scroll y el sticky dejaría de funcionar. */
   overflow: clip;
   /* Poco relleno abajo: la ola blanca del footer ya aporta separación y así las tarjetas quedan cerca del footer. */
   padding-bottom: 16px;
-}
-
-.catalog__plasma {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  /* Arriba (encabezado) el plasma va atenuado para que no tape el título; abajo se desvanece solo en los últimos 90 px:
-     sin eso termina en un borde recto justo antes del footer (blanco) y se ve como un bloque aparte. */
-  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0, #000 780px, #000 calc(100% - 90px), transparent 100%);
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.35) 0, #000 780px, #000 calc(100% - 90px), transparent 100%);
-}
-
-.catalog__plasma-view {
-  position: sticky;
-  top: 0;
-  width: 100%;
-  height: 100vh;
-  height: 100lvh;
-  opacity: 0;
-  transition: opacity 1.2s var(--ease);
-}
-
-.catalog__plasma-view.is-ready {
-  opacity: 1;
 }
 
 /* Más ancho que el resto del sitio (igual que la barra del header) para que héroe y cartas llenen la pantalla sin aire vacío a los lados
@@ -875,11 +847,6 @@ html[data-motion='paused'] .catalog-card__glow {
 /* Sin panel propio: el carrusel va directo sobre el degradado fijo de la página. */
 .catalog-showcase .spin-shutter {
   background: none;
-}
-
-.catalog-showcase .spin-shutter__aurora,
-.catalog-showcase .spin-shutter__fibers {
-  display: none;
 }
 
 /* Celular: órbita horizontal (--roll-k: 0 anula el giro diagonal en pantalla), más baja y pegada a las tarjetas; sin el alto

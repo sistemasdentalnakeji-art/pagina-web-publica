@@ -62,6 +62,14 @@
   animation: siri-spin 3.4s linear 3 reverse;
 }
 
+/* 02-12-2026 (dueño): en celular el contorno queda quieto; girarlo le quitaba ~16 cuadros/s a esta sección. */
+@media (width < 768px) {
+  .contact-item.siri::before,
+  .contact-item.siri::after {
+    animation: none;
+  }
+}
+
 .contact-item__body {
   display: flex;
   flex-direction: column;

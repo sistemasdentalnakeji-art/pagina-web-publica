@@ -107,8 +107,7 @@
   animation-delay: calc(var(--word) * 29ms + 1.7s);
 }
 
-/* ~50 palabras con blur(10px) a la vez traban el cuadro justo al abrir: el párrafo solo se funde y sube (el título sí
-   lleva el desenfoque). */
+/* El párrafo solo se funde y sube. Desde 30-11-2026 el título también (text-blur-reveal.css ya no desenfoca). */
 .hero__lead .text-blur-reveal {
   animation-name: text-fade-up;
 }

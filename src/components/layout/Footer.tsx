@@ -4,14 +4,12 @@
 // Estructura: marca (logo, descripción, redes y botón) → columnas de enlaces → contacto → aviso legal.
 // Para agregar o quitar enlaces/columnas NO edites este archivo: usa src/data/footer.ts.
 // Los datos de contacto salen de src/config/site.ts. Estilos: src/styles/layout/footer.css.
-// Fondo: hilos de luz animados (AuroraBackground, efecto "fibers") con los colores del hero.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { ariaCurrent, routeOf, scheduleHref, type RouteDef } from '@/config/routes'
 import { SITE } from '@/config/site'
 import { FOOTER_COLUMNS, type FooterLink } from '@/data/footer'
 import { UI } from '@/data/ui'
-import { AuroraBackground } from '@/components/decor/AuroraBackground'
 import { SectionDecor } from '@/components/decor/SectionDecor'
 import { AddressText } from '@/components/ui/AddressText'
 import { BrandOrb } from '@/components/ui/BrandOrb'
@@ -37,9 +35,6 @@ export function Footer({ route }: FooterProps) {
 
   return (
     <footer className="site-footer band band--night">
-      <AuroraBackground theme="dark" effect="fibers" fiberCount={10} className="site-footer__fibers" />
-      <div className="site-footer__scrim" aria-hidden="true" />
-      {/* Ola blanca arriba: los hilos de luz llegan hasta la curva, sin franja lisa. */}
       <SectionDecor variant="wave" position="top" inverse />
       <div className="container">
         <div className="footer-grid">
