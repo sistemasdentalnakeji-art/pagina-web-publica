@@ -9,7 +9,6 @@
 
 import '@/styles/pages/blog-route.css'
 import { Band } from '@/components/decor/Band'
-import { PagePlasma } from '@/components/decor/PagePlasma'
 import { Icon } from '@/components/ui/Icon'
 import { TextBlurReveal } from '@/components/ui/TextBlurReveal'
 import { routeOf, type RouteDef } from '@/config/routes'
@@ -49,7 +48,7 @@ export function BlogArticleRoute({ route, article }: { route: RouteDef; article:
   trail.push({ label: article.title })
 
   return (
-    <Band tone="gradient" labelledBy="articulo-titulo" className="blog-head blog-dark band--clip art" decor={<PagePlasma />}>
+    <Band tone="gradient" labelledBy="articulo-titulo" className="blog-head blog-dark band--clip art">
       <header className="container art-hero">
         <img
           className="art-hero__img"

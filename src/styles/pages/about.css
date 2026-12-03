@@ -1,8 +1,8 @@
 /* ==========================================================================
    Página /nosotros/ — historia (línea de tiempo), misión y visión, y equipo por áreas.
    Línea de tiempo inspirada en "Growth Story Timeline" y tarjetas del equipo en "Flip Card" (21st.dev, código propio).
-   El fondo es oscuro, con las fibras de luz de GhostFibers (ghost-fibers.css): los textos que van directo sobre él son claros
-   y las tarjetas usan vidrio azul translúcido para conservar profundidad sin competir con las fibras. Los estilos base son el estado final: sin soporte de animation-timeline,
+   El fondo es oscuro, azul noche liso: los textos que van directo sobre él son claros
+   y las tarjetas usan vidrio azul translúcido para conservar profundidad sin competir con el fondo. Los estilos base son el estado final: sin soporte de animation-timeline,
    con "reducir movimiento" o con "Pausar animaciones" todo se ve completo y quieto.
    ========================================================================== */
 .about-page {
@@ -15,27 +15,13 @@
   --about-card-shadow: var(--card-blue-shadow);
 }
 
-/* Las fibras terminan al pie de Administración (--fibers-end lo mide AboutPage.tsx) y se desvanecen, para no encimarse con
-   los hilos del footer. Sin JS (prerender) llegan hasta el final, como antes. */
-.about-page .fibers-bg {
-  bottom: var(--fibers-end, 0px);
-  -webkit-mask-image: linear-gradient(#000 calc(100% - 220px), transparent);
-  mask-image: linear-gradient(#000 calc(100% - 220px), transparent);
-}
-
-/* El fondo conserva su presencia, pero deja de competir con las tarjetas y los retratos. */
-.about-page .fibers-bg__view {
-  opacity: 0.76;
-  filter: saturate(0.82) contrast(0.92);
-}
-
 /* El foco del teclado, en blanco como en el hero y el footer (el azul de marca no se ve sobre el fondo oscuro). */
 .about-page :focus-visible {
   outline-color: var(--color-white);
   box-shadow: none;
 }
 
-/* Cabecera: eyebrow en celeste, título en blanco y la frase en blanco atenuado (contraste sobre las fibras). */
+/* Cabecera: eyebrow en celeste, título en blanco y la frase en blanco atenuado (contraste sobre el fondo). */
 .about-page header > .page-eyebrow {
   color: var(--color-brand-light);
 }
@@ -642,7 +628,7 @@
   box-shadow: var(--about-card-shadow);
 }
 
-/* Ventana de la foto: detrás va su propio lienzo con la aurora del hero (shaderPool); el azul del hero queda de respaldo. */
+/* Ventana de la foto: degradado azul liso (mismo del reverso) detrás de la persona. */
 .member__photo {
   position: relative;
   isolation: isolate;
@@ -650,11 +636,11 @@
   place-items: center;
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  background: var(--color-night);
-  color: rgba(255, 255, 255, 0.8); /* icono de los lugares sin foto, sobre la aurora */
+  background: radial-gradient(circle at 50% 35%, #18305a, var(--color-night) 70%);
+  color: rgba(255, 255, 255, 0.8); /* icono de los lugares sin foto */
 }
 
-/* La persona ocupa ~82 % del alto de la ventana y se apoya abajo: arriba queda aire con la aurora y se ve menos de cerca. */
+/* La persona ocupa ~82 % del alto de la ventana y se apoya abajo: arriba queda aire y se ve menos de cerca. */
 .member__photo img {
   width: 100%;
   height: 100%;
@@ -708,8 +694,7 @@
   text-wrap: pretty;
 }
 
-/* Reverso: el orbe de marca del footer con el nombre, sobre sus propios hilos de luz (lienzo animado por shaderPool).
-   El degradado queda de respaldo sin WebGL. */
+/* Reverso: el orbe de marca del footer con el nombre, sobre un degradado azul liso. */
 .member__face--back {
   position: relative;
   isolation: isolate;
@@ -722,38 +707,11 @@
   transform: rotateY(180deg);
 }
 
-/* Canvas y foto crean capas GPU propias en Safari y se saltan el backface-visibility del padre:
-   se lo forzamos directamente para que no aparezcan en espejo durante el giro. */
-.member__canvas,
+/* La foto crea su capa GPU propia en Safari y se salta el backface-visibility del padre:
+   se lo forzamos directamente para que no aparezca en espejo durante el giro. */
 .member__photo img {
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
-}
-
-/* Lienzos animados de cada cara (aurora tras la foto, hilos en el reverso): detrás del contenido de su cara. */
-.member__canvas {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity var(--dur-fast) var(--ease-out);
-}
-
-.member__canvas.is-ready {
-  opacity: 1;
-}
-
-/* Menos movimiento simultáneo: los lienzos acompañan, sin dominar el retrato ni el reverso. */
-.member__face--front .member__canvas.is-ready {
-  opacity: 0.72;
-}
-
-/* Reverso sin fundido: el lienzo ya está listo al verse, así el logo y los hilos no "aparecen" tras el giro. */
-.member__face--back .member__canvas {
-  opacity: 0.68;
-  transition: none;
 }
 
 .member__brand {

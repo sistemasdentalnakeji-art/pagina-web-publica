@@ -76,6 +76,14 @@
   animation-play-state: paused;
 }
 
+/* Celular: sin vaivén (costaba fps); la tarjeta queda en su posición de reposo, sin inclinación. */
+@media (width < 768px) {
+  .loc__card {
+    animation: none;
+    transform: none;
+  }
+}
+
 /* Respiración del resplandor: solo escala (la opacidad la lleva el desvanecido al abrir). */
 @keyframes loc-glow {
   from {

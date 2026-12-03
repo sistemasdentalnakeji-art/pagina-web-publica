@@ -25,7 +25,7 @@
   z-index: -1;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(123, 195, 235, 0.5), rgba(47, 99, 173, 0.18) 45%, transparent 68%);
-  animation: orb-breathe 3.2s ease-in-out infinite;
+  animation: orb-breathe 3.2s ease-in-out 3; /* 3 respiros y queda quieto (antes infinite; 30-11-2026) */
 }
 
 .brand-orb__mark {

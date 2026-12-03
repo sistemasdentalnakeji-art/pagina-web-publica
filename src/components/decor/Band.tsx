@@ -5,7 +5,7 @@ import { SectionDecor } from '@/components/decor/SectionDecor'
 type Wave = 'plain' | 'flip'
 
 interface BandProps {
-  /** gradient: sin fondo propio, deja ver el degradado azul fijo de la página (PageGradient en App.tsx). Con algo fijo dentro (PagePlasma) sumar la clase band--clip. */
+  /** gradient: sin fondo propio, deja ver el degradado azul fijo de la página (PageGradient en App.tsx). */
   tone: 'white' | 'tint' | 'night' | 'gradient'
   id?: string
   labelledBy: string

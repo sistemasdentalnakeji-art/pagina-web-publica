@@ -19,7 +19,6 @@
     "@paper-design/shaders": "^0.0.81",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.0",
-    "ogl": "^1.0.11",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },

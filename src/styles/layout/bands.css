@@ -13,7 +13,7 @@
   overflow: hidden;
 }
 
-/* Bandas con algo sticky dentro (plasma, índice de privacidad, ayuda del FAQ): clip recorta igual que hidden
+/* Bandas con algo sticky dentro (índice de privacidad, ayuda del FAQ): clip recorta igual que hidden
    pero no vuelve a la banda contenedor de scroll, que impediría que el sticky se pegue. */
 .band.band--clip {
   overflow: clip;

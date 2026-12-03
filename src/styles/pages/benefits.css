@@ -1,6 +1,6 @@
 /* ==========================================================================
    Página /beneficios/ (pages/benefits/BenefitsPage.tsx). Estructura parecida a /servicios/: encabezado con lista y
-   tres tarjetas y una franja de contacto. Fondo: plasma de página (PagePlasma).
+   tres tarjetas y una franja de contacto.
    Idea visual: "cuentas claras". Las tarjetas y la franja de cierre son boletos con perforación; al pasar el cursor por
    su botón, el renglón punteado se "recorta" en rojo y se marca la silueta del boleto, como una promoción por recortar.
    ========================================================================== */
@@ -13,7 +13,7 @@
 
 .benefits.band {
   --promo-red: #e0262d;
-  /* clip (no hidden): hidden convertiría la banda en contenedor de scroll y el sticky del plasma dejaría de funcionar. */
+  /* clip (no hidden): hidden convertiría la banda en contenedor de scroll. */
   overflow: clip;
   /* Aire entre la tarjeta de WhatsApp y el pie de página. */
   padding-bottom: clamp(56px, 7vw, 96px);

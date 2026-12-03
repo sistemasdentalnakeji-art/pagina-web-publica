@@ -18,10 +18,8 @@
 // • Ruta desconocida → EmptyPage con el mensaje de "página no encontrada".
 // ─────────────────────────────────────────────────────────────────────────────
 
-import { lazy, Suspense, useEffect } from 'react'
-import { initPointerGlow } from '@/lib/pointerGlow'
-import { FloatingContact } from '@/components/ui/FloatingContact'
-import { RingCursor } from '@/components/decor/RingCursor'
+import { lazy, Suspense } from 'react'
+import '@/styles/components/floating-contact.css' // aquí (no en FloatingContact): su paquete es diferido y el HTML no debe verse sin estilo
 import { LangContext } from '@/app/lang'
 import { UI } from '@/data/ui'
 import { findRoute, type RouteKey, type ServiceKey } from '@/config/routes'
@@ -29,12 +27,14 @@ import { Header } from '@/components/layout/Header'
 import { Footer } from '@/components/layout/Footer'
 import { PageGradient } from '@/components/decor/PageGradient'
 import { HomePage } from '@/pages/home/HomePage'
-import { EmptyPage } from '@/pages/empty/EmptyPage'
-import { BenefitsPage } from '@/pages/benefits/BenefitsPage'
 import { SERVICE_PAGES } from '@/data/services'
 
-// Inicio y Beneficios van en el paquete principal (Beneficios: los boletos no cambian su forma de carga); las demás páginas se
-// descargan solo al visitarlas. El prerender (entry-server) espera a que carguen, así que el HTML sale completo.
+// Solo el Inicio va en el paquete principal; las demás páginas (Beneficios y el vacío/404 incluidos) y los extras que no se ven en la
+// primera pantalla (botones flotantes) se descargan aparte. El prerender (entry-server) espera
+// a que carguen, así que el HTML sale completo.
+const EmptyPage = lazy(() => import('@/pages/empty/EmptyPage').then((m) => ({ default: m.EmptyPage })))
+const BenefitsPage = lazy(() => import('@/pages/benefits/BenefitsPage').then((m) => ({ default: m.BenefitsPage })))
+const FloatingContact = lazy(() => import('@/components/ui/FloatingContact').then((m) => ({ default: m.FloatingContact })))
 const BlogRoute = lazy(() => import('@/pages/blog/BlogRoute').then((m) => ({ default: m.BlogRoute })))
 const ServicePage = lazy(() => import('@/pages/service/ServicePage').then((m) => ({ default: m.ServicePage })))
 const ServicesPage = lazy(() => import('@/pages/services/ServicesPage').then((m) => ({ default: m.ServicesPage })))
@@ -69,6 +69,7 @@ const PAGES: Partial<Record<RouteKey, React.ComponentType>> = {
 /** Archivo de cada página diferida (mismos imports que los lazy de arriba): el prerender precarga su paquete en el HTML. */
 const LAZY_SOURCES: Partial<Record<RouteKey, string>> = {
   services: 'src/pages/services/ServicesPage.tsx',
+  benefits: 'src/pages/benefits/BenefitsPage.tsx',
   promotions: 'src/pages/promotions/PromotionsPage.tsx',
   agreements: 'src/pages/agreements/AgreementsPage.tsx',
   insurance: 'src/pages/insurance/InsurancePage.tsx',
@@ -86,19 +87,19 @@ export function lazySourceOf(path: string): string | null {
   if (PAGES[route.key]) return LAZY_SOURCES[route.key] ?? null
   if (route.template === 'service' && SERVICE_PAGES[route.lang][route.key as ServiceKey]) return 'src/pages/service/ServicePage.tsx'
   if (route.template === 'blog') return 'src/pages/blog/BlogRoute.tsx'
-  return null
+  return 'src/pages/empty/EmptyPage.tsx'
 }
 
 export function App({ path }: AppProps) {
   const route = findRoute(path)
   const Page = PAGES[route.key]
-  useEffect(initPointerGlow, [])
   const service = route.template === 'service' ? SERVICE_PAGES[route.lang][route.key as ServiceKey] : undefined
 
   return (
     <LangContext value={route.lang}>
-      <FloatingContact />
-      <RingCursor />
+      <Suspense fallback={null}>
+        <FloatingContact />
+      </Suspense>
       <a className="skip-link" href="#contenido">
         {UI[route.lang].skipLink}
       </a>

@@ -8,7 +8,6 @@
 // Estilos → src/styles/components/floating-contact.css.
 // ─────────────────────────────────────────────────────────────────────────────
 
-import '@/styles/components/floating-contact.css'
 import { useEffect, useRef, useState } from 'react'
 import { useLang } from '@/app/lang'
 import { SITE } from '@/config/site'

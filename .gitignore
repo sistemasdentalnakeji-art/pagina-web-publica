@@ -40,3 +40,6 @@ INSTALAR-ENTORNO.md
 
 # Candado de habilidades de agentes (no lo usa el sitio)
 skills-lock.json
+
+# Documentos, capturas y reportes: viven en Escritorio\Departamentos\DN\IT\Paginas Web\Docs (docs es un enlace a esa carpeta)
+/docs

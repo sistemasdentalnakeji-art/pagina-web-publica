@@ -12,7 +12,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from 'react'
 import type { LegalBlock, LegalDoc } from '@/data/legal'
 import { Band } from '@/components/decor/Band'
-import { PagePlasma } from '@/components/decor/PagePlasma'
 import { ExternalLink } from '@/components/ui/ExternalLink'
 import { Icon } from '@/components/ui/Icon'
 import { atLeast, BP } from '@/config/breakpoints'
@@ -151,7 +150,7 @@ export function LegalDocument({ doc, titleId, compact = false }: { doc: LegalDoc
   }
 
   return (
-    <Band tone="gradient" className="legal-page band--clip" decor={<PagePlasma />} labelledBy={titleId}>
+    <Band tone="gradient" className="legal-page band--clip" labelledBy={titleId}>
       <div className="container">
         <header className="legal-head legal-head--doc">
           <p className="legal-head__eyebrow pill-label">{doc.eyebrow}</p>

@@ -13,8 +13,6 @@ import { useLang } from '@/app/lang'
 import { CATALOG_CTA, CATALOG_GROUPS, CATALOG_HERO, type CatalogService } from '@/data/servicesCatalog'
 import { SHOWCASE_LABEL, SHOWCASE_PHOTOS } from '@/data/servicesShowcase'
 import { Band } from '@/components/decor/Band'
-import { PlasmaBackground } from '@/components/decor/PlasmaBackground'
-import { GlassLights } from '@/components/decor/GlassLights'
 import { Icon } from '@/components/ui/Icon'
 import { SpinShutter } from '@/components/ui/SpinShutter'
 import { TextBlurReveal } from '@/components/ui/TextBlurReveal'
@@ -97,25 +95,6 @@ export function ServicesPage() {
       tone="gradient"
       className="catalog"
       labelledBy="servicios-titulo"
-      decor={
-        <>
-        <div className="catalog__plasma">
-          <PlasmaBackground
-            className="catalog__plasma-view"
-            color="#7bc3eb"
-            opacity={0.5}
-            scale={0.6}
-            speed={1.4}
-            iterations={45}
-            renderScale={0.4}
-            targetFps={30}
-            maxDpr={1}
-          />
-        </div>
-        {/* La luz dorada de fondo, como en Beneficios, Contacto y Blog (PagePlasma la incluye; aquí el plasma es propio). */}
-        <GlassLights sides={false} />
-        </>
-      }
     >
       <div className="container">
         <header className="catalog-hero">

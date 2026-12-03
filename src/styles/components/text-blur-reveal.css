@@ -13,7 +13,7 @@
   from {
     display: inline-block;
     opacity: 0.01; /* 0.01 y no 0: a la vista es igual, pero Google cuenta el texto como pintado desde el inicio (LCP) */
-    filter: blur(10px);
+    /* Sin filter: blur (30-11-2026, rendimiento: bloqueaba el hilo al abrir). Para volver: filter: blur(10px) aquí. */
     transform: translateY(0.35em);
     -webkit-text-fill-color: var(--shiny-base, currentColor);
   }

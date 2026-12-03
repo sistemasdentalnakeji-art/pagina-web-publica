@@ -12,7 +12,6 @@ import { AGREEMENT_COMPANIES, AGREEMENT_JOIN, AGREEMENT_SUMMARY, AGREEMENTS_INTR
 import { PARTNERS_CTA } from '@/data/partners'
 import { useLang } from '@/app/lang'
 import { routeOf } from '@/config/routes'
-import { PagePlasma } from '@/components/decor/PagePlasma'
 import { Band } from '@/components/decor/Band'
 import { ExternalLink } from '@/components/ui/ExternalLink'
 import { Icon } from '@/components/ui/Icon'
@@ -23,7 +22,7 @@ export function AgreementsPage() {
   const lang = useLang()
   const benefits = routeOf('benefits', lang)
   return (
-    <Band tone="gradient" className="agreements band--clip" decor={<PagePlasma />} labelledBy="convenios-titulo">
+    <Band tone="gradient" className="agreements band--clip" labelledBy="convenios-titulo">
       <div className="container">
         <a className="page-back" href={benefits.path}>
           <Icon name="chevronLeft" size={16} />

@@ -938,7 +938,7 @@
   }
 }
 
-/* ---------- Fondo oscuro (Band tone="gradient" + PagePlasma): toda la página es una sola banda oscura ---------- */
+/* ---------- Fondo oscuro (Band tone="gradient"): toda la página es una sola banda oscura ---------- */
 .blog-dark {
   padding-block: 0 var(--band-padding);
 }
@@ -1096,14 +1096,6 @@
   background: var(--card-blue);
   box-shadow: var(--card-blue-shadow);
   color: var(--card-blue-title);
-}
-
-/* Móvil: el blog es una página muy larga y la lava (plasma con máscara sobre toda la altura) se ve mal en el teléfono.
-   Se quita el plasma (el observador de visibilidad lo pausa) y queda solo el degradado azul fijo. Escritorio sin cambios. */
-@media (width < 768px) {
-  .blog-dark .page-plasma {
-    display: none;
-  }
 }
 
 /* "Reducir movimiento": la tarjeta del riel y los resaltados cambian sin transición. */

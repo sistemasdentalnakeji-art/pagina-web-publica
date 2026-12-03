@@ -131,9 +131,7 @@
 }
 
 .home-canvas .contact-item__label {
-  color: var(--color-gold);
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  color: var(--color-brand-light);
 }
 
 .home-canvas .contact-item__value,
