@@ -4,7 +4,7 @@
    mirar siempre de frente; el anillo se inclina hacia la cámara (--tilt) y se gira sobre la pantalla (--roll), como en la
    página oficial. --spin (el giro), --tilt y --roll los escribe el componente cada frame; --ss-spread (0 a 1) abre el anillo
    desde una pila. El desenfoque y el apagado por profundidad también los pone el componente.
-   Aurora y fibras del footer detrás de las fotos. Cada foto se despliega dentro del panel como la tarjeta LocationMap.
+   Cada foto se despliega dentro del panel como la tarjeta LocationMap.
    Sin movimiento: órbita quieta y completa, apertura y cierre inmediatos.
    ========================================================================== */
 @property --ss-spread {

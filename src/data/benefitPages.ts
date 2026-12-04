@@ -1,6 +1,6 @@
 // TEXTOS DE LAS TRES PÁGINAS INTERNAS DE BENEFICIOS, en inglés (en) y español (es) (todo provisional; los definitivos llegan después)
 //
-// • Promociones → pages/promotions/PromotionsPage.tsx. Convenios → pages/agreements/AgreementsPage.tsx.
+// • Promociones → pages/PromotionsPage.tsx. Convenios → pages/agreements/AgreementsPage.tsx.
 //   Aseguranzas → pages/insurance/InsurancePage.tsx.
 // • Aseguranzas: nombres y logos REALES (los dio la clínica; archivos en public/images/aseguranzas/).
 // • Empresas con convenio: logos REALES (src/data/partners.ts → AGREEMENT_PARTNERS). Las promociones son marcadores:

@@ -33,37 +33,37 @@ export const TESTIMONIALS_SECTION: Record<
 /**
  * Videos verticales (9:16) del panel izquierdo (acordeón de videos). `name` es lo que se lee en la tira cerrada.
  * Reels de @dentalnakeji (Instagram): DdxDNxfSXhu (Aron), DdZy3A0Shzm (Casey), DdUs65KSiPe (Precisión), DdsI7U7oosh (Equipo).
- * `poster`: portada (cuadro en 0.1 s, 540 px de ancho) en public/images/testimonios/videos/. Con ella el video no se baja
+ * `poster`: portada (cuadro en 0.1 s, 540 px de ancho) en public/videos/testimonios/. Con ella el video no se baja
  * hasta que le dan play. Si cambias un video, saca de nuevo su portada con el mismo nombre.
  */
 export const TESTIMONIAL_VIDEOS: { src: string; poster: string; name: Record<Lang, string>; label: Record<Lang, string> }[] = [
   {
     src: '/videos/testimonios/paciente-san-diego.mp4',
-    poster: '/images/testimonios/videos/paciente-san-diego.webp',
+    poster: '/videos/testimonios/paciente-san-diego.webp',
     name: { es: 'Aron', en: 'Aron' },
     label: { es: 'Video: Aron, paciente de San Diego, con implantes', en: 'Video: Aron, a San Diego patient with implants' },
   },
   {
     src: '/videos/testimonios/casey-missouri.mp4',
-    poster: '/images/testimonios/videos/casey-missouri.webp',
+    poster: '/videos/testimonios/casey-missouri.webp',
     name: { es: 'Casey', en: 'Casey' },
     label: { es: 'Video: Casey, paciente de Missouri', en: 'Video: Casey, a patient from Missouri' },
   },
   {
     src: '/videos/testimonio-dental-nakeji.mp4',
-    poster: '/images/testimonios/videos/testimonio-dental-nakeji.webp',
+    poster: '/videos/testimonios/testimonio-dental-nakeji.webp',
     name: { es: 'Natalie', en: 'Natalie' },
     label: { es: 'Video: Natalie, paciente de Dental Nakeji', en: 'Video: Natalie, a Dental Nakeji patient' },
   },
   {
     src: '/videos/testimonios/precision.mp4',
-    poster: '/images/testimonios/videos/precision.webp',
+    poster: '/videos/testimonios/precision.webp',
     name: { es: 'Equipo', en: 'Team' },
     label: { es: 'Video: nuestro equipo en consulta', en: 'Video: our team at work' },
   },
   {
     src: '/videos/testimonios/equipo.mp4',
-    poster: '/images/testimonios/videos/equipo.webp',
+    poster: '/videos/testimonios/equipo.webp',
     name: { es: 'Equipo', en: 'Team' },
     label: { es: 'Video: nuestro equipo en consulta', en: 'Video: our team at work' },
   },

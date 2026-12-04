@@ -74,8 +74,8 @@ export const BEFORE_AFTER: Partial<Record<RouteKey, BeforeAfterPhoto>> = {
   },
   // https://www.instagram.com/p/C3bfsweBYVI/
   implants: {
-    before: crop('implantes.jpg', 2048, 2048, 520, 380, 1000, 540),
-    after: crop('implantes.jpg', 2048, 2048, 530, 1070, 1000, 540),
+    before: crop('implantes.webp', 2048, 2048, 520, 380, 1000, 540),
+    after: crop('implantes.webp', 2048, 2048, 530, 1070, 1000, 540),
     alt: patient('sin dientes antes y con implantes después', 'without teeth before and with implants after'),
   },
   // Única foto que no es de la clínica: Wikimedia Commons, Onetimeuseaccount, CC0 (dominio público, sin crédito obligatorio).

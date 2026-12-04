@@ -43,7 +43,6 @@ interface UiText {
     answer: string
     sources: string
     crumbs: string
-    chapters: string
     topicsNav: string
     articleCount: (n: number) => string
     inCategory: string
@@ -123,7 +122,6 @@ export const UI: Record<Lang, UiText> = {
       answer: 'Short answer.',
       sources: 'Sources:',
       crumbs: 'Breadcrumb',
-      chapters: 'Article sections',
       topicsNav: 'Blog topics',
       articleCount: (n) => (n === 1 ? '1 article' : `${n} articles`),
       inCategory: 'In this topic',
@@ -205,7 +203,6 @@ export const UI: Record<Lang, UiText> = {
       answer: 'Respuesta breve.',
       sources: 'Fuentes:',
       crumbs: 'Migas de pan',
-      chapters: 'Secciones del artículo',
       topicsNav: 'Temas del blog',
       articleCount: (n) => (n === 1 ? '1 artículo' : `${n} artículos`),
       inCategory: 'En este tema',

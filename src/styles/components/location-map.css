@@ -1,24 +1,11 @@
 /* ==========================================================================
    Tarjeta de ubicación expandible (components/ui/LocationMap.tsx)
    Reemplaza al mapa de Google. Azul oscuro de la marca (--color-ink → --color-night) con trazos celestes.
-   Contraída: tarjeta centrada que se mece de lado a lado. Expandida: llena todo el recuadro.
+   Contraída: tarjeta centrada y quieta (sin vaivén desde 03-12-2026). Expandida: llena todo el recuadro.
    La tarjeta SIEMPRE mide todo el recuadro y lo que se ve es un recorte (clip-path) del tamaño contraído que se abre:
    antes se animaban width/height y cada cuadro recalculaba el diseño y reescalaba el plano (se veía trabado, y el rebote
    del resorte chocaba con max-width: 100%). "Reducir movimiento" lo resume global/preferences.css.
    ========================================================================== */
-/* Registradas para poder interpolarlas: la inclinación (la pone LocationMap.tsx), el vaivén y su intensidad. */
-@property --loc-sway {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
-
-@property --loc-amp {
-  syntax: '<number>';
-  inherits: false;
-  initial-value: 1;
-}
-
 .loc {
   --loc-w: min(340px, 100% - 32px); /* tamaño contraído (los % se resuelven contra el recuadro donde se usan) */
   --loc-h: min(200px, 100% - 64px);
@@ -29,7 +16,6 @@
   --loc-pin-dot: #8f1d14;
   position: absolute;
   inset: 0;
-  perspective: 1000px;
 }
 
 /* Resplandor amarillo que respira detrás de la tarjeta contraída (mismo ritmo que el contorno .siri de las tarjetas de contacto).
@@ -62,26 +48,12 @@
   clip-path: inset(
     max(0px, (100% - var(--loc-h)) / 2) max(0px, (100% - var(--loc-w)) / 2) round var(--loc-radius)
   );
-  transform: rotateY(calc(var(--loc-sway) * var(--loc-amp)));
-  animation: loc-sway 2s ease-in-out infinite;
-  transition:
-    clip-path var(--loc-open),
-    --loc-amp 0.6s var(--ease-out);
+  transition: clip-path var(--loc-open);
 }
 
-/* Abierta, el vaivén se apaga suave (--loc-amp a 0) y la animación se detiene. */
+/* Abierta: el recorte se abre a todo el recuadro. */
 .loc[data-expanded] .loc__card {
-  --loc-amp: 0;
   clip-path: inset(0 round var(--radius-card));
-  animation-play-state: paused;
-}
-
-/* Celular: sin vaivén (costaba fps); la tarjeta queda en su posición de reposo, sin inclinación. */
-@media (width < 768px) {
-  .loc__card {
-    animation: none;
-    transform: none;
-  }
 }
 
 /* Respiración del resplandor: solo escala (la opacidad la lleva el desvanecido al abrir). */
@@ -92,18 +64,6 @@
 
   to {
     transform: scale(1.1);
-  }
-}
-
-/* Vaivén automático de lado a lado: un ciclo de ~2 s, el mismo tiempo que tarda en abrirse sola. */
-@keyframes loc-sway {
-  0%,
-  100% {
-    --loc-sway: -7deg;
-  }
-
-  50% {
-    --loc-sway: 7deg;
   }
 }
 

@@ -1,5 +1,7 @@
 # Estructura de `src/`
 
+Resumen del proyecto y comandos: `README.md` de la raíz.
+
 Organización basada en la documentación de React (agrupar por funcionalidad y página, máximo 3 o 4 niveles de carpetas) y en la guía [Bulletproof React](https://github.com/alan2207/bulletproof-react/blob/master/docs/project-structure.md), muy usada en proyectos de equipo:
 
 - carpetas `app/`, `components/`, `config/`, `features/` y `lib/`;
@@ -12,21 +14,22 @@ src/
 ├── entry-server.tsx     Entrada al compilar (genera el HTML de cada página)
 ├── app/
 │   └── App.tsx          Esqueleto de toda página: Header → contenido → Footer
-├── pages/               Una carpeta por página
+├── pages/               Página de un solo archivo: directo aquí; página con varias piezas: su carpeta
+│   ├── BenefitsPage.tsx, ContactPage.tsx, EmptyPage.tsx (destinos sin contenido y 404),
+│   │   FaqPage.tsx, PromotionsPage.tsx, ServicesPage.tsx
 │   ├── home/
 │   │   ├── HomePage.tsx Orden de las secciones del homepage
 │   │   └── sections/    Hero, Schedule, FeaturedServices, Partners, Reviews, ContactLocation
-│   └── empty/           Página para destinos aún sin contenido (y 404)
+│   └── about/, agreements/, blog/, insurance/, legal/, service/ (con sections/)
 ├── features/            Funcionalidades con lógica propia
 │   └── booking/         Formulario de citas (componente + validación y fechas)
 ├── components/          Piezas reutilizables en cualquier página
 │   ├── layout/          Header, Footer, Logo
 │   ├── ui/              Íconos, enlaces, carrusel, estrellas, redes, filas de contacto…
-│   └── decor/           Bandas, olas, curvas, anillos y la aurora (fondos animados)
+│   └── decor/           Bandas, olas, curvas y anillos (decoración de las secciones)
 ├── config/              Datos de configuración: clínica, rutas, menú, horarios de citas
 ├── data/                Textos y contenido editable (homepage, footer, servicios, reseñas…)
-├── seo/                 Etiquetas <head>: título, descripción, Open Graph, JSON-LD
-├── lib/                 Utilidades pequeñas sin interfaz (p. ej. cx para unir clases)
+├── lib/                 Utilidades pequeñas sin interfaz (cx para unir clases, head.ts: etiquetas <head>, Open Graph, JSON-LD)
 └── styles/              CSS dividido por carpetas (ver styles/index.css)
     ├── global/          Variables de diseño, base, botones, accesibilidad
     ├── layout/          Header, footer, bandas, encabezados de sección
@@ -53,7 +56,7 @@ src/
 
 ## Reglas para crecer sin desordenar
 
-1. **Página nueva:** crea `pages/<nombre>/<Nombre>Page.tsx` y su hoja `styles/pages/<nombre>.css`. Registra la ruta en `config/routes.ts` y elige la página en `app/App.tsx`.
+1. **Página nueva:** crea `pages/<Nombre>Page.tsx` (o `pages/<nombre>/` si tendrá varias piezas) y su hoja `styles/pages/<nombre>.css`. Registra la ruta en `config/routes.ts` y elige la página en `app/App.tsx`.
 2. **Funcionalidad con lógica** (formularios, búsquedas, integraciones): va en `features/<nombre>/`.
 3. **Componente reutilizable:** va en `components/ui/` o `components/layout/`. Si solo lo usa una página, déjalo en la carpeta de esa página.
 4. **Textos:** van en `data/`. Los datos de configuración van en `config/`. Los componentes solo los leen.

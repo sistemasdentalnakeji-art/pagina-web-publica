@@ -46,7 +46,7 @@ main > .band:first-child {
   background: transparent;
 }
 
-/* Nosotros: sus fibras van encima del degradado fijo, sin fondo propio que corte con el footer. */
+/* Nosotros: va sobre el degradado fijo, sin fondo propio que corte con el footer. */
 .band--night.about-page {
   background: transparent;
 }

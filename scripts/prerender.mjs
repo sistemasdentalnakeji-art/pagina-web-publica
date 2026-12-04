@@ -1,7 +1,8 @@
 // Prerender sencillo sin dependencias extra:
 // 1. `vite build` genera el cliente en dist/.
 // 2. `vite build --ssr` genera dist-server/entry-server.js.
-// 3. Este script escribe el HTML estático de cada ruta, robots.txt y sitemap.xml.
+// 3. Este script escribe el HTML estático de cada ruta, robots.txt y sitemap.xml y, al terminar, borra dist-server/
+//    (paso intermedio: no queda en la raíz del proyecto).
 //
 // Por defecto el build es de VISTA PREVIA (todo noindex). Solo `npm run build:prod`
 // (o SITE_ENV=production) genera páginas indexables y el sitemap.
@@ -190,4 +191,5 @@ console.log(`\nPrerender (${production ? 'PRODUCCIÓN' : 'vista previa, todo noi
 console.log(written.map((line) => `  ${line}`).join('\n'))
 // El manifiesto solo le sirve al prerender: no se publica.
 await fs.rm(path.join(dist, '.vite'), { recursive: true, force: true })
+await fs.rm(path.join(root, 'dist-server'), { recursive: true, force: true })
 console.log(production ? '  + robots.txt, sitemap.xml\n' : '  + robots.txt (Disallow), sin sitemap\n')

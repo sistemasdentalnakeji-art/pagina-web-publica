@@ -428,7 +428,7 @@
     border-radius: 28px;
     -webkit-mask-image: none;
     mask-image: none;
-    /* Solo el filo de luz: sin sombra ni halo (nada debe quedar encima del degradado y la lava del fondo). */
+    /* Solo el filo de luz: sin sombra ni halo (nada debe quedar encima del degradado del fondo). */
     box-shadow: 0 0 0 1px rgba(224, 182, 92, 0.38);
   }
 

@@ -1,4 +1,4 @@
-// TEXTOS DE LA PÁGINA /beneficios/ (componente: pages/benefits/BenefitsPage.tsx), en inglés (en) y español (es).
+// TEXTOS DE LA PÁGINA /beneficios/ (componente: pages/BenefitsPage.tsx), en inglés (en) y español (es).
 //
 // • Encabezado: BENEFITS_HERO (titular y lista de beneficios).
 // • Tarjetas: BENEFIT_CARDS, en el orden en que se muestran. Cada una enlaza a su página (routes.ts).

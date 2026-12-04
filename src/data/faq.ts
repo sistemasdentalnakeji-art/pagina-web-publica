@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// TEXTOS DE /preguntas-frecuentes/ (pages/faq/FaqPage.tsx).
+// TEXTOS DE /preguntas-frecuentes/ (pages/FaqPage.tsx).
 //
 // Para agregar una pregunta, añade un objeto a la lista de su grupo; para un grupo nuevo, otro objeto a FAQ_GROUPS
 // (id corto y único). El inglés es una traducción pendiente de revisión por la clínica.

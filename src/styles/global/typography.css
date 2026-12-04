@@ -73,7 +73,6 @@ h4 {
 .review-card__author,
 .review-card__avatar,
 .booking-ticket dd,
-.reviews-summary__score,
 .catalog-hero__features li,
 .insurance__steps li {
   font-family: var(--font-body);
@@ -131,7 +130,6 @@ p .text-link,
 .social-wall__eyebrow,
 .booking-form__eyebrow,
 .catalog-hero__index-label,
-.service-card__eyebrow,
 .benefit-card__badge,
 .benefit-card__top::before,
 .promo__badge,
@@ -144,7 +142,6 @@ p .text-link,
 .footer-brand__name,
 .toc__label,
 .rail__title,
-.plate__label,
 .steps__number,
 .booking-group__num,
 .legal-head__date,
@@ -208,7 +205,6 @@ p .text-link,
 }
 
 .loc__tag,
-.loc__badge,
 .loc__hint {
   font-family: var(--font-ui);
   font-weight: 600;

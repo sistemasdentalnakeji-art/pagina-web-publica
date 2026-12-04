@@ -52,7 +52,7 @@ export const HERO: Record<
     secondaryCta: 'Escríbenos por WhatsApp',
     // Frases publicadas en el sitio oficial. Confírmalas con la clínica antes de publicar.
     highlights: ['Dentistas certificados', 'Aceptamos aseguranzas americanas', 'Laboratorio propio'],
-    // Etiquetas decorativas que aparecen y desaparecen sobre la aurora (solo escritorio).
+    // Etiquetas decorativas que aparecen y desaparecen sobre el degradado del héroe (solo escritorio).
     ambientLabels: ['Implantes dentales', 'Coronas', 'Carillas dentales', 'Blanqueamiento dental', 'Limpieza dental', 'Ortodoncia'],
   },
 }
