@@ -13,6 +13,7 @@ import { App } from '@/app/App'
 import { SCHEDULE_ANCHOR, findRoute, routeOf } from '@/config/routes'
 import { applyHead } from '@/lib/head'
 import { motionOff, pauseOffscreen } from '@/lib/motion'
+import { softRender } from '@/lib/render'
 import '@/styles/index.css'
 
 // Estadísticas de Vercel (visitas y velocidad real de carga). Solo en la página publicada y cuando el navegador queda libre, para
@@ -51,6 +52,9 @@ const app = (
     <App path={path} />
   </StrictMode>
 )
+
+// Sin tarjeta gráfica marca html[data-render='soft'] (lib/render.ts): el CSS quita ahí lo que más cuesta.
+window.addEventListener('load', () => ('requestIdleCallback' in window ? requestIdleCallback(softRender) : setTimeout(softRender, 200)), { once: true })
 
 if (container.dataset.path === route.path) {
   // HTML prerenderizado para esta ruta: solo se hidrata. Tras el primer cuadro pausa los contornos y brillos fuera de pantalla.

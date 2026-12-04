@@ -34,7 +34,9 @@ export function AnimatedLines({ lines, className, viewBox, revealId }: AnimatedL
   const svgRef = useRef<SVGSVGElement>(null)
   useSmilMotion(svgRef)
 
-  const wave = (line: Line, index: number) => (
+  // Una curva con las dos formas iguales (el hilo de la historia) no ondula: su <animate> no cambiaba nada pero repintaba toda
+  // la sección en cada cuadro.
+  const wave = (line: Line, index: number) => line.a !== line.b && (
     <animate
       attributeName="d"
       values={`${line.a};${line.b};${line.a}`}

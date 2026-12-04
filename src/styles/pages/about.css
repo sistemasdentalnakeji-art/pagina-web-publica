@@ -15,19 +15,12 @@
   --about-card-shadow: var(--card-blue-shadow);
 }
 
-/* Fibras de luz (FibersBackground) solo en la primera pantalla (título e inicio de la historia) y se desvanecen: así, al bajar,
-   salen de la vista y se pausan solas (un lienzo fijo de toda la página dibujaría todo el tiempo). */
-.about-page .fibers-bg {
-  bottom: auto;
-  height: 100lvh;
-  -webkit-mask-image: linear-gradient(#000 55%, transparent);
-  mask-image: linear-gradient(#000 55%, transparent);
-}
+/* Las fibras de luz (FibersBackground) cubren toda la página, fijas a la pantalla como en Inicio (ghost-fibers.css,
+   .band--clip). */
 
-.about-page .fibers-bg__view {
-  position: static;
-  height: 100%;
-  opacity: 0.76;
+/* Sin tarjeta gráfica los textos de la línea de tiempo entran sin desenfoque (solo aparecen y suben). */
+html[data-render='soft'] .timeline__reveal {
+  filter: none !important;
 }
 
 /* El foco del teclado, en blanco como en el hero y el footer (el azul de marca no se ve sobre el fondo oscuro). */
@@ -71,16 +64,21 @@
   transform: translateY(16px);
 }
 
+/* Al terminar queda en su estilo final sin filtro (`backwards`, no `both`): con `both` cada letra conservaba un
+   `filter: blur(0)` y el navegador seguía componiendo ~18 capas con filtro en cada cuadro. */
 .soft-blur-in[data-visible] .soft-blur-in__character {
-  animation: soft-blur-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  opacity: 1;
+  filter: none;
+  transform: none;
+  animation: soft-blur-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
   animation-delay: calc(var(--character) * 25ms);
 }
 
 @keyframes soft-blur-in {
-  to {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
+  from {
+    opacity: 0;
+    filter: blur(12px);
+    transform: translateY(16px);
   }
 }
 
@@ -781,7 +779,9 @@
   animation-play-state: running;
 }
 
-/* ---- Movimiento con el scroll ---- */
+/* ---- Movimiento con el scroll ----
+   `backwards` (no `both`): ya pasada la entrada vale el estilo base (el final) y la tarjeta deja de llevar un filtro y una
+   capa animada en cada cuadro. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     /* El relleno avanza mientras la línea cruza el centro de la pantalla (inset 50 %/50 % = una línea a media altura). */
@@ -791,7 +791,7 @@
     }
 
     .timeline::after {
-      animation: timeline-fill linear both;
+      animation: timeline-fill linear backwards;
       animation-timeline: --history;
     }
 
@@ -799,20 +799,20 @@
        y el contenido aparece en cascada, enfocándose (--d = orden). */
     .timeline__item {
       --swing: 1;
-      animation: timeline-in linear both;
+      animation: timeline-in linear backwards;
       animation-timeline: view();
       /* Tope en píxeles: una tarjeta más alta que la pantalla (zoom, celular horizontal) no se queda atenuada. */
       animation-range: entry 0% entry min(80%, 240px);
     }
 
     .timeline__sketch rect {
-      animation: sketch-draw linear both;
+      animation: sketch-draw linear backwards;
       animation-timeline: view();
       animation-range: entry 30% cover 50%;
     }
 
     .timeline__reveal {
-      animation: reveal-in linear both;
+      animation: reveal-in linear backwards;
       animation-timeline: view();
       animation-range: entry calc(20% + var(--d) * 12%) entry calc(75% + var(--d) * 12%);
     }

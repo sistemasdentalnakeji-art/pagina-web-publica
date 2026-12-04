@@ -7,8 +7,19 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { useEffect, useRef, type HTMLAttributes } from 'react'
+import { softRender } from '@/lib/render'
+import type { SoftJob, SoftSetup } from '@/components/decor/softCompose.worker'
 
 const MAX_RENDER_DIM = 2400;
+// Modo ligero (sin tarjeta grafica): un cuadro de las fibras cada SOFT_FRAME_MS (8 por segundo) dibujado a SOFT_QUALITY de
+// resolucion; cuanto tardan en irse o regresar (SoftLook.hideAfter); y si el WebGL por software tarda mas de SOFT_SLOW_MS en
+// SOFT_SLOW_FRAMES cuadros seguidos, baja la resolucion un escalon. Medido en 2K con scroll: a 20 cuadros la pagina daba
+// ~48 fps, a 10 ~57 y a 8 ~59 (cada imagen nueva es una capa de pantalla completa que el compositor por software vuelve a subir).
+const SOFT_FRAME_MS = 125;
+const SOFT_QUALITY = 0.7;
+const SOFT_SWITCH_MS = 800;
+const SOFT_SLOW_MS = 45;
+const SOFT_SLOW_FRAMES = 8;
 // Rendimiento: tope de ~30 cuadros por segundo (el movimiento es lento, no se nota) y, si el equipo aun asi va lento,
 // el lienzo baja de resolucion por pasos (el brillo es suave: casi no se ve).
 const MIN_FRAME_MS = 28;
@@ -599,6 +610,23 @@ export interface GhostFibersProps extends HTMLAttributes<HTMLDivElement> {
   lightMode?: boolean
   paused?: boolean
   dpr?: number
+  /** Modo ligero (sin tarjeta gráfica): cómo se arma la imagen de las fibras. */
+  softLook?: SoftLook
+}
+
+/**
+ * Modo ligero: lo que en CSS costaría una pasada más por cuadro va dentro de la imagen de las fibras.
+ * - backdrop: pinta lo que queda detrás (en px de pantalla × scale); la capa queda opaca y el navegador no mezcla nada debajo.
+ * - opacity y fadeFrom: la opacidad de las fibras y su desvanecido hacia abajo (desde esa fracción del alto), lo que harían
+ *   `opacity` y `mask-image`.
+ * - hideAfter: con la página bajada más de esa fracción del alto de la pantalla las fibras se funden al fondo; al subir
+ *   regresan.
+ */
+export interface SoftLook {
+  backdrop?: (ctx: CanvasRenderingContext2D, rect: DOMRect, scale: number) => void
+  opacity?: number
+  fadeFrom?: number
+  hideAfter?: number
 }
 
 interface Settings {
@@ -639,6 +667,7 @@ interface Settings {
   lightMode: boolean
   paused: boolean
   dpr: number | undefined
+  softLook: SoftLook | undefined
 }
 
 export function GhostFibers({
@@ -679,6 +708,7 @@ export function GhostFibers({
   lightMode = false,
   paused = false,
   dpr,
+  softLook,
   ...rest
 }: GhostFibersProps) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -721,7 +751,8 @@ export function GhostFibers({
     intro,
     lightMode,
     paused,
-    dpr
+    dpr,
+    softLook
   };
   const settingsRef = useRef(settings);
 
@@ -740,12 +771,15 @@ export function GhostFibers({
     function start() {
     const container = containerRef.current;
     const canvas = canvasRef.current;
+    const soft = softRender();
     const gl = canvas?.getContext('webgl2', {
       alpha: true,
       premultipliedAlpha: true,
       antialias: false,
       depth: false,
-      stencil: false
+      stencil: false,
+      // Modo ligero: lo dibujado se copia unos cuadros despues (cuando el WebGL termino), no en el mismo cuadro.
+      preserveDrawingBuffer: soft
     });
     if (!container || !canvas || !gl) return undefined;
 
@@ -797,7 +831,9 @@ export function GhostFibers({
     probe.width = 1;
     probe.height = 1;
     const probeContext = probe.getContext('2d', { willReadFrequently: true });
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+    // En modo ligero no hay bucle por cuadro ni efectos del mouse: se dibuja solo cuando toca (ver restartSoft).
+    const reduce = soft || prefersReduced;
     const state = {
       time: 0,
       roll: 0,
@@ -807,7 +843,7 @@ export function GhostFibers({
       width: 1,
       height: 1,
       fit: 1,
-      quality: 1,
+      quality: soft ? SOFT_QUALITY : 1,
       slow: 0,
       colorKey: '',
       glow: [0.55, 0.36, 0.96],
@@ -908,10 +944,140 @@ export function GhostFibers({
       state.width = width;
       state.height = height;
       state.fit = clamp(width / height / 1.5, 0.6, 1);
-      render();
+      if (soft) void restartSoft();
+      else render();
     };
 
-    const drawPass = (program: Program, target: Target, source: Target, texel: number[]) => {
+    // ── Modo ligero (navegador sin tarjeta grafica, lib/render.ts) ──
+    // Por CPU, mostrar el lienzo WebGL tal cual (escalado y semitransparente a pantalla completa) obliga a mezclarlo en cada
+    // cuadro y traba toda la pagina. Aqui cada cuadro de las fibras se arma como imagen opaca del tamano exacto de la pantalla
+    // (con el fondo, la opacidad y el desvanecido ya dentro: softLook) en un worker (softCompose.worker.ts; en el hilo
+    // principal lo ocupaba ~20 ms y se perdia un cuadro) y se pasa a un lienzo `bitmaprenderer`, que el navegador solo vuelve
+    // a copiar cuando recibe una imagen nueva. Las fibras se mueven a ~1000/SOFT_FRAME_MS cuadros por segundo (con tarjeta, 30)
+    // y bajan de resolucion si el WebGL por software no alcanza.
+    // shortcut: sin OffscreenCanvas en workers (Safari < 16.4) el worker falla y queda solo el degradado; basta mientras
+    // el modo ligero sea cosa de Chrome/Edge/Firefox sin aceleracion.
+    const layer = soft ? document.createElement('canvas') : null;
+    if (layer) {
+      layer.className = 'ghost-fibers-canvas ghost-fibers-canvas--soft';
+      layer.setAttribute('aria-hidden', 'true');
+      container.appendChild(layer);
+      container.classList.add('ghost-fibers-container--soft');
+    }
+    let softRun = 0; // cada reinicio (cambio de tamano) deja atras el ciclo anterior
+    let layerSize = { width: 1, height: 1 };
+    const composer = soft ? new Worker(new URL('./softCompose.worker.ts', import.meta.url), { type: 'module' }) : null;
+    const composed = new Map<number, (bitmap: ImageBitmap) => void>();
+    let jobId = 0;
+    if (composer)
+      composer.onmessage = ({ data }: MessageEvent<{ id: number; bitmap: ImageBitmap }>) => {
+        composed.get(data.id)?.(data.bitmap);
+        composed.delete(data.id);
+      };
+    const gone = () => {
+      const after = settingsRef.current.softLook?.hideAfter;
+      return after !== undefined && window.scrollY > after * window.innerHeight;
+    };
+    const sleep =(ms: number) => new Promise(resolve => window.setTimeout(resolve, ms));
+
+    // Espera a que el WebGL termine sin bloquear la pagina (si se copiara enseguida, la copia esperaria ~60 ms).
+    const gpuDone = async () => {
+      const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+      gl.flush();
+      while (sync && alive && gl.getSyncParameter(sync, gl.SYNC_STATUS) !== gl.SIGNALED) await sleep(4);
+      if (sync) gl.deleteSync(sync);
+    };
+
+    // Arma un cuadro en el worker (`fibers` null: solo el fondo) y lo pone en pantalla.
+    const present = async (fibers: ImageBitmap | null, alpha: number, run: number) => {
+      const shown = layer?.getContext('bitmaprenderer');
+      if (!composer || !layer || !shown) {
+        fibers?.close();
+        return false;
+      }
+      const id = ++jobId;
+      const bitmap = await new Promise<ImageBitmap>(resolve => {
+        composed.set(id, resolve);
+        composer.postMessage({ id, fibers, alpha } satisfies SoftJob, fibers ? [fibers] : []);
+      });
+      if (!alive || run !== softRun) {
+        bitmap.close();
+        return false;
+      }
+      layer.width = layerSize.width;
+      layer.height = layerSize.height;
+      shown.transferFromImageBitmap(bitmap);
+      return true;
+    };
+
+    const restartSoft = async () => {
+      const run = ++softRun;
+      const rect = container.getBoundingClientRect();
+      const scale = window.devicePixelRatio || 1;
+      layerSize = { width: Math.max(1, Math.round(rect.width * scale)), height: Math.max(1, Math.round(rect.height * scale)) };
+      const look = settingsRef.current.softLook;
+      const backdrop = look?.backdrop ? document.createElement('canvas') : null;
+      const backdropContext = backdrop?.getContext('2d', { alpha: false });
+      let backdropImage: ImageBitmap | null = null;
+      if (backdrop && backdropContext && look?.backdrop) {
+        backdrop.width = layerSize.width;
+        backdrop.height = layerSize.height;
+        look.backdrop(backdropContext, rect, scale);
+        backdropImage = await createImageBitmap(backdrop);
+        if (!alive || run !== softRun) {
+          backdropImage.close();
+          return;
+        }
+      }
+      const setup: SoftSetup = { ...layerSize, backdrop: backdropImage, opacity: look?.opacity ?? 1, fadeFrom: look?.fadeFrom };
+      composer?.postMessage(setup, backdropImage ? [backdropImage] : []);
+      // shortcut: con "reducir movimiento" queda el primer cuadro aunque se baje (hideAfter no aplica); basta para hoy.
+      let alpha = gone() ? 0 : 1; // las fibras se van (hideAfter) y regresan fundiendose en SOFT_SWITCH_MS
+      let last = performance.now();
+      let slow = 0;
+      let shown = Promise.resolve(true); // un cuadro a la vez en el worker; el WebGL ya dibuja el siguiente
+      for (;;) {
+        // Fuera de pantalla, con la pestana oculta, con "Pausar animaciones" o ya idas (hideAfter) no se dibuja nada nuevo.
+        while (!visible || document.hidden || settingsRef.current.paused || (alpha === 0 && gone())) {
+          await sleep(300);
+          if (!alive || run !== softRun) return;
+          last = performance.now();
+        }
+        const start = performance.now();
+        const dt = Math.min(0.1, (start - last) / 1000);
+        last = start;
+        alpha = clamp(alpha + ((gone() ? -1 : 1) * dt * 1000) / SOFT_SWITCH_MS, 0, 1);
+        let fibers: ImageBitmap | null = null;
+        if (alpha > 0) {
+          const s = settingsRef.current;
+          state.frame += 1;
+          state.time += dt * s.speed;
+          state.roll += dt * s.speed * s.rollSpeed;
+          state.flow += dt * s.flow * 12;
+          render();
+          await gpuDone();
+          if (!alive || run !== softRun) return;
+          // Si el WebGL por software tarda mas de SOFT_SLOW_MS varias veces seguidas, baja la resolucion un escalon.
+          slow = performance.now() - start > SOFT_SLOW_MS ? slow + 1 : 0;
+          if (slow >= SOFT_SLOW_FRAMES && state.quality > MIN_QUALITY) {
+            state.quality = Math.max(MIN_QUALITY, state.quality - 0.25);
+            resize(); // empieza otro ciclo
+            return;
+          }
+          fibers = await createImageBitmap(canvas);
+        }
+        if (!(await shown) || !alive || run !== softRun) {
+          fibers?.close();
+          return;
+        }
+        shown = present(fibers, alpha, run);
+        if (prefersReduced) return;
+        await sleep(SOFT_FRAME_MS - (performance.now() - start));
+        if (!alive || run !== softRun) return;
+      }
+    };
+
+    const drawPass =(program: Program, target: Target, source: Target, texel: number[]) => {
       gl.bindFramebuffer(gl.FRAMEBUFFER, target.framebuffer);
       gl.viewport(0, 0, target.width, target.height);
       gl.useProgram(program.program);
@@ -1140,6 +1306,7 @@ export function GhostFibers({
     };
 
     const wake = () => {
+      if (soft) return; // modo ligero: sin bucle por cuadro (restartSoft)
       if (!raf && alive && visible && !document.hidden) raf = requestAnimationFrame(frame);
     };
 
@@ -1201,10 +1368,12 @@ export function GhostFibers({
     window.addEventListener('pointerdown', onPointerDown);
     document.documentElement.addEventListener('pointerleave', onPointerLeave);
     document.addEventListener('visibilitychange', onVisibility);
-    resize();
+    // En modo ligero el primer dibujo lo pide el ResizeObserver (avisa al empezar a observar): asi no se dibuja dos veces.
+    if (!soft) resize();
     wake();
 
     wakeRef.current = () => {
+      if (soft) return; // el ciclo de restartSoft ya mira `paused`
       if (!raf) render();
       wake();
     };
@@ -1213,6 +1382,11 @@ export function GhostFibers({
       alive = false;
       cancelAnimationFrame(raf);
       wakeRef.current = null;
+      softRun += 1;
+      composer?.terminate();
+      composed.clear();
+      layer?.remove();
+      container.classList.remove('ghost-fibers-container--soft');
       canvas.removeEventListener('webglcontextlost', onLost);
       resizeObserver.disconnect();
       intersection.disconnect();

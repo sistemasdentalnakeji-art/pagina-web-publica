@@ -81,6 +81,30 @@ html[data-motion='paused'] .booking-success__check path {
   stroke-dashoffset: 0;
 }
 
+/* Navegador sin tarjeta gráfica (lib/render.ts marca html[data-render='soft']): Chrome compone la página por CPU y lo que se
+   desenfoca o se repinta en cada cuadro le quita tiempo al fondo de fibras. Medido en Chrome sin aceleración a 2560×1305
+   (03-12-2026): el vidrio, el desenfoque de los iconos de la órbita, la luz que recorre el hilo de la historia y el trazo del
+   hilo que se dibuja con el scroll eran lo más caro. Aquí se quitan o quedan en su estado final; con tarjeta gráfica no cambia
+   nada. */
+html[data-render='soft'] *,
+html[data-render='soft'] *::before,
+html[data-render='soft'] *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-render='soft'] .social-orbit__item {
+  filter: none !important;
+}
+
+html[data-render='soft'] .decor-line__light {
+  display: none;
+}
+
+html[data-render='soft'] .story__thread .decor-reveal {
+  animation: none !important;
+}
+
 @media (forced-colors: active) {
   .btn,
   .card,

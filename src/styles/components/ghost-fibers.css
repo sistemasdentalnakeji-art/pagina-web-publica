@@ -17,6 +17,12 @@
   height: 100%;
 }
 
+/* Modo ligero sin tarjeta gráfica (GhostFibers.tsx, lib/render.ts): el lienzo WebGL no se ve; se ve un lienzo
+   `bitmaprenderer` opaco del tamaño exacto de la pantalla que recibe cada cuadro ya armado. */
+.ghost-fibers-container--soft > .ghost-fibers-canvas:not(.ghost-fibers-canvas--soft) {
+  visibility: hidden;
+}
+
 /* Rellena a su contenedor. */
 .fibers-bg {
   position: absolute;

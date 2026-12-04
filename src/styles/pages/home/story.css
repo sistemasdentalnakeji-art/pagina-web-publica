@@ -331,6 +331,8 @@ path.story__tooth-gloss {
   }
 }
 
+/* `backwards` (no `both`): ya pasada cada animación vale el estilo base (el final) y el navegador deja de componer esas
+   capas en cada cuadro. */
 @supports (animation-timeline: view()) {
   /* Cada mensaje tiene su propia línea de tiempo (la comparten sus palabras y su subrayado). El 30 % inferior de la
      pantalla no cuenta: el texto sigue invisible mientras esté ahí y aparece cuando el visitante llega a esa zona. */
@@ -342,14 +344,14 @@ path.story__tooth-gloss {
   /* Una animación por línea (--l = número de línea), en todos los anchos: antes en compu iba una por palabra (49 a la vez,
      trababa el diente; 03-12-2026). Para volver: .story__word con animation-range cover calc(4% + var(--i) * 3%) … */
   .story__line {
-    animation: story-blur ease-out both;
+    animation: story-blur ease-out backwards;
     animation-timeline: --beat;
     animation-range: cover calc(4% + var(--l) * 12%) cover calc(22% + var(--l) * 12%);
   }
 
   /* Línea inferior: se dibuja cuando el mensaje ya está legible. */
   .story__accent {
-    animation: story-mark linear both;
+    animation: story-mark linear backwards;
     animation-timeline: --beat;
     animation-range: cover 48% cover 90%;
   }
@@ -382,21 +384,21 @@ path.story__tooth-gloss {
   }
 
   .story__thread .decor-reveal {
-    animation: story-reveal linear both;
+    animation: story-reveal linear backwards;
     animation-timeline: --thread;
     animation-range: cover 12% cover 80%;
   }
 
   /* El diente se mece de lado a lado con el mismo avance y termina de frente... */
   .story__tooth-body {
-    animation: story-tooth-sway ease-in-out both;
+    animation: story-tooth-sway ease-in-out backwards;
     animation-timeline: --thread;
     animation-range: cover 12% cover 80%;
   }
 
   /* Punta: avanza por el hilo al mismo ritmo que se dibuja y se detiene donde termina. */
   .story__tip {
-    animation: story-tooth-path linear both;
+    animation: story-tooth-path linear backwards;
     animation-timeline: --thread;
     animation-range: cover 12% cover 80%;
   }
