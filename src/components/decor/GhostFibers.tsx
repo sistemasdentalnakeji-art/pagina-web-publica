@@ -1069,22 +1069,11 @@ export function GhostFibers({
       gl.bindVertexArray(null);
     };
 
-    let scrollingUntil = 0;
-    const onScroll = () => {
-      scrollingUntil = performance.now() + 200;
-    };
-
     const frame = (now: number) => {
       raf = 0;
       if (!alive || !visible || document.hidden) return;
       const s = settingsRef.current;
       if (last && now - last < MIN_FRAME_MS && !settingsRef.current.paused) {
-        raf = requestAnimationFrame(frame);
-        return;
-      }
-      // Mientras la persona hace scroll, las fibras se quedan en su último cuadro: todo el equipo trabaja para que el scroll
-      // vaya fluido (es fondo fijo; un instante quieto no se nota). Retoman ~0.2 s después de soltar.
-      if (now < scrollingUntil) {
         raf = requestAnimationFrame(frame);
         return;
       }
@@ -1198,7 +1187,6 @@ export function GhostFibers({
       canvas.style.display = 'none';
     };
     canvas.addEventListener('webglcontextlost', onLost);
-    window.addEventListener('scroll', onScroll, { passive: true });
     const resizeObserver = new ResizeObserver(() => resize());
     resizeObserver.observe(container);
     const intersection = new IntersectionObserver(entries => {
@@ -1226,7 +1214,6 @@ export function GhostFibers({
       cancelAnimationFrame(raf);
       wakeRef.current = null;
       canvas.removeEventListener('webglcontextlost', onLost);
-      window.removeEventListener('scroll', onScroll);
       resizeObserver.disconnect();
       intersection.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
