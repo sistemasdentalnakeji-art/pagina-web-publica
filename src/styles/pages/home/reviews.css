@@ -19,9 +19,9 @@
   color: var(--gc);
   opacity: 0;
   animation:
-    google-bounce 1.6s cubic-bezier(0.22, 1, 0.36, 1) both,
+    google-bounce 1.1s cubic-bezier(0.22, 1, 0.36, 1) both,
     google-hop 2.8s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 0.13s + 0.2s), calc(var(--i) * 0.09s + 3.2s);
+  animation-delay: calc(var(--i) * 0.07s + 0.05s), calc(var(--i) * 0.09s + 2s); /* 03-12-2026: «Google» entra en ~1.5 s (antes ~2.5 s) */
   animation-play-state: paused;
 }
 
@@ -199,6 +199,7 @@
 }
 
 .mac-window__btn {
+  position: relative;
   display: inline-block;
   padding: 12px 24px;
   border-radius: var(--radius-pill);
@@ -207,6 +208,18 @@
   font-weight: 600;
   text-decoration: none;
   animation: mac-press 11s ease-in-out infinite;
+}
+
+/* Onda del clic: anillo fijo que solo escala y se desvanece (antes se animaba box-shadow, que repinta en cada cuadro). */
+.mac-window__btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 3px solid rgb(224, 182, 92);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  animation: mac-ripple 11s ease-in-out infinite;
 }
 
 .mac-window__btn:hover {
@@ -257,10 +270,15 @@
 }
 
 @keyframes mac-press {
-  0%, 11%  { transform: scale(1); box-shadow: 0 0 0 0 rgba(224, 182, 92, 0); }
-  12.5%    { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(224, 182, 92, 0.6); }
-  19%      { transform: scale(1); box-shadow: 0 0 0 16px rgba(224, 182, 92, 0); }
-  100%     { transform: scale(1); box-shadow: 0 0 0 0 rgba(224, 182, 92, 0); }
+  0%, 11%   { transform: scale(1); }
+  12.5%     { transform: scale(0.95); }
+  19%, 100% { transform: scale(1); }
+}
+
+@keyframes mac-ripple {
+  0%, 11%   { opacity: 0; transform: scale(1); }
+  12.5%     { opacity: 0.8; transform: scale(1); }
+  19%, 100% { opacity: 0; transform: scale(1.18, 1.6); }
 }
 
 @keyframes mac-scene {
@@ -293,6 +311,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .mac-window__btn,
+  .mac-window__btn::after,
   .mac-window__scene,
   .mac-window__stars-fill,
   .mac-window__brand {
@@ -391,7 +410,7 @@
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
-  animation: neon-sweep 10s linear infinite;
+  animation: neon-sweep 10s linear 2; /* dos pasadas y se calma (03-12-2026, rendimiento): pintaba todas las tarjetas en cada cuadro. Antes: infinite */
   animation-delay: calc(var(--i, 0) * -2.5s);
 }
 

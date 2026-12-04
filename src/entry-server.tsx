@@ -4,7 +4,7 @@ import { prerender } from 'react-dom/static'
 import { App } from '@/app/App'
 export { lazySourceOf } from '@/app/App'
 import { findRoute } from '@/config/routes'
-import { buildHead, type HeadOptions } from '@/seo/head'
+import { buildHead, type HeadOptions } from '@/lib/head'
 
 export { ALL_ROUTES, NOT_FOUND, counterpart, routeOf } from '@/config/routes'
 export { LOCALES, SITE } from '@/config/site'

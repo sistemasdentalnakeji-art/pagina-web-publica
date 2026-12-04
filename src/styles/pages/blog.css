@@ -3,7 +3,6 @@
    La tarjeta usa el diseño "Glass Blog Card" de 21st.dev (código propio, sin librerías): vidrio, zoom
    de la foto y botón "Leer artículo" al pasar el cursor. El contorno azul (.siri) solo aparece en hover.
    Portada: cabecera con el índice de temas, barra de temas fija al bajar y los artículos agrupados por tema.
-   El riel de capítulos (components/ui/ChapterScrubber.tsx) sigue la lectura del artículo.
    ========================================================================== */
 
 /* Cabecera azul noche (portada, categorías y artículos): el titular manda. */
@@ -480,183 +479,6 @@
   text-underline-offset: 3px;
 }
 
-/* ---------- Artículo (el mismo diseño para los 14): cabecera con foto y lectura en una sola columna ---------- */
-.blog-article-head {
-  display: grid;
-  gap: var(--space-6);
-  padding-block: 40px var(--space-4);
-}
-
-.blog-article__title {
-  max-width: 20ch;
-  margin: 0 0 var(--space-5);
-  color: var(--color-white);
-  font-family: var(--font-display);
-  font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4rem);
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  line-height: 1.04;
-  text-wrap: balance;
-}
-
-.blog-article__lead {
-  max-width: 36ch;
-  margin: 0;
-  color: var(--color-sky-strong);
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
-  font-weight: 400;
-  line-height: 1.35;
-  text-wrap: pretty;
-}
-
-/* Fecha y minutos de lectura bajo la entradilla. */
-.blog-article__stamp {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
-  margin: var(--space-5) 0 0;
-  color: rgb(213 232 246 / 0.75);
-  font-size: var(--text-small);
-  font-variant-numeric: tabular-nums;
-}
-
-.blog-article__time {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-/* Foto del servicio: contorno neutro para que el borde no se funda con el fondo oscuro. */
-.blog-article-head__photo {
-  margin: 0;
-}
-
-.blog-article-head__img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-3);
-  outline: 1px solid rgb(255 255 255 / 0.14);
-  outline-offset: -1px;
-}
-
-.blog-article {
-  display: grid;
-  grid-template-columns: minmax(0, var(--measure)) 244px;
-  justify-content: center;
-  gap: var(--space-8);
-  align-items: start;
-}
-
-.blog-article__body {
-  color: var(--color-text);
-  font-size: 1.125rem;
-  line-height: 1.75;
-}
-
-/* La respuesta llega primero: una hoja blanca; su título lleva la rayita dorada corta del resto del sitio. */
-.blog-answer {
-  margin: 0 0 var(--space-6);
-  padding: var(--space-5) var(--space-6);
-  border: var(--border-hairline);
-  border-radius: var(--radius-card);
-  background: var(--color-white);
-  box-shadow: var(--shadow-1);
-  color: var(--color-text);
-  font-family: var(--font-display);
-  font-size: 1.1875rem;
-  line-height: 1.65;
-  text-wrap: pretty;
-}
-
-.blog-answer strong {
-  display: block;
-  margin-bottom: var(--space-3);
-  color: var(--color-ink-strong);
-  font-size: 1.5rem;
-  line-height: 1.2;
-}
-
-.blog-answer strong::after {
-  content: '';
-  display: block;
-  width: var(--gold-rule-w);
-  height: var(--gold-rule-h);
-  margin-top: var(--space-2);
-  border-radius: var(--gold-rule-radius);
-  background: var(--gold-rule-bg);
-}
-
-/* Selección de texto con el azul claro de la marca (no el azul del navegador). */
-.blog-article__body ::selection {
-  background: rgb(123 195 235 / 0.35);
-  color: var(--color-ink-strong);
-}
-
-/* Cada sección es una tarjeta desplegable (mismo diseño que las de Términos y condiciones): el título arriba, separado por una
-   línea punteada del texto, que se abre y cierra con el botón invisible sobre la cabecera. */
-.blog-article__section {
-  margin-top: var(--space-4);
-  border: 1px solid var(--color-fog);
-  border-radius: var(--radius-card);
-  background: var(--color-white);
-  box-shadow: var(--shadow);
-}
-
-.blog-article__head {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  margin: 0 clamp(18px, 3vw, 32px);
-  padding-block: clamp(16px, 2.2vw, 24px);
-}
-
-.blog-article__section[data-open] .blog-article__head {
-  border-bottom: var(--gold-rule-h) solid;
-  border-color: var(--gold-rule-bg);
-}
-
-/* Flecha: gira al abrir. */
-.blog-article__head::after {
-  content: '';
-  flex: none;
-  width: 8px;
-  height: 8px;
-  margin: -3px 6px 0 auto;
-  border: solid var(--color-brand);
-  border-width: 0 2px 2px 0;
-  rotate: 45deg;
-  transition: rotate var(--dur) var(--ease-out);
-}
-
-.blog-article__section[data-open] .blog-article__head::after {
-  margin-top: 3px;
-  rotate: 225deg;
-}
-
-.blog-article__toggle {
-  position: absolute;
-  inset: 0;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-card);
-  background: transparent;
-  cursor: pointer;
-}
-
-.blog-article__text {
-  padding: var(--space-4) clamp(18px, 3vw, 32px) var(--space-2);
-}
-
-.blog-article__section[data-open] .blog-article__text {
-  animation: blog-section-open var(--dur) var(--ease-out) both;
-}
-
 @keyframes blog-section-open {
   from {
     opacity: 0;
@@ -664,126 +486,9 @@
   }
 }
 
-.blog-article__h2 {
-  margin: 0;
-  color: var(--color-ink-strong);
-  font-family: var(--font-display);
-  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.625rem);
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  line-height: 1.2;
-  text-wrap: balance;
-}
-
-.blog-article__section p {
-  margin: 0 0 var(--space-5);
-  text-wrap: pretty;
-}
-
-/* Primer párrafo de cada sección: un peldaño más grande. */
-.blog-article__section p:first-of-type {
-  color: var(--color-ink);
-  font-size: 1.25rem;
-  line-height: 1.6;
-}
-
-/* Cierre: fuentes, servicio relacionado y la cita, juntos en una tarjeta. */
-.blog-article__end {
-  margin-top: var(--space-4);
-  padding: var(--space-5);
-  border: var(--border-hairline);
-  border-radius: var(--radius-lg);
-  background: var(--color-white);
-  box-shadow: var(--shadow-1);
-}
-
-.blog-article__meta {
-  margin: 0;
-  font-size: var(--text-small);
-  line-height: 1.7;
-}
-
-.blog-article__meta + .blog-article__meta {
-  margin-top: var(--space-3);
-}
-
-.blog-article__meta a {
-  color: var(--color-brand);
-}
-
-.blog-article__end .btn {
-  margin-top: var(--space-5);
-}
-
-/* ---------- Riel de capítulos (tipo Chapter Scrubber de 21st.dev) ---------- */
-.chapter {
-  --chapter-pitch: 24px; /* igual que PITCH en ChapterScrubber.tsx (24 px: tamaño mínimo de toque, WCAG 2.5.8) */
-  position: sticky;
-  top: calc(var(--header-height) + 32px);
-}
-
-.chapter__rail {
-  width: 56px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.chapter__tick {
-  display: flex;
-  align-items: center;
-  height: var(--chapter-pitch);
-  border-radius: var(--radius-xs);
-}
-
-/* Marca de 14 px; crece con transform (origen a la izquierda) y se aclara con opacity. */
-.chapter__line {
-  width: 14px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--color-ink-strong);
-  transform-origin: left center;
-  transition-property: transform, opacity;
-  transition-duration: var(--dur);
-  transition-timing-function: var(--ease-out);
-}
-
-.chapter__line[data-state='active'] {
-  background: var(--color-brand);
-}
-
-/* Tarjeta con el título de la sección: baja junto a la marca activa o a la que señala el cursor. */
-.chapter__card {
-  position: absolute;
-  top: 0;
-  left: 72px;
-  width: 170px;
-  margin: 0;
-  padding: 10px 14px;
-  border: var(--border-hairline);
-  border-radius: var(--radius-sm);
-  background: var(--color-white);
-  box-shadow: var(--shadow-2);
-  color: var(--color-ink-strong);
-  font-size: 0.875rem;
-  font-weight: 600;
-  line-height: 1.35;
-  pointer-events: none;
-  transition: transform var(--dur) var(--ease-out);
-}
-
-@media (width >= 960px) {
-  .blog-article-head {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    align-items: center;
-    gap: var(--space-7);
-  }
-}
-
 /* ---------- Pantallas pequeñas ---------- */
 @media (width < 960px) {
-  .blog-hero,
-  .blog-article {
+  .blog-hero {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -792,21 +497,9 @@
     padding-block: 40px 16px;
   }
 
-  .blog-article {
-    gap: 0;
-  }
-
-  .blog-answer {
-    padding: var(--space-4) var(--space-5);
-  }
-
   .blog-topics li + li {
     border-left: 0;
     border-top: var(--border-hairline);
-  }
-
-  .chapter {
-    display: none;
   }
 
   /* En la portada, la barra de temas ya cumple esa función: así la primera tarjeta queda más arriba. */
@@ -885,56 +578,6 @@
       right: auto;
       left: 14px;
     }
-  }
-
-  /* Artículo en celular: más compacto (menos aire y letra un peldaño menor) para que no se haga tan largo. */
-  .blog-article-head {
-    gap: var(--space-4);
-    padding-block: 24px 0;
-  }
-
-  .blog-article__title {
-    margin-bottom: var(--space-3);
-    font-size: 2rem;
-  }
-
-  .blog-article__lead {
-    font-size: 1.125rem;
-  }
-
-  .blog-article__stamp {
-    margin-top: var(--space-3);
-  }
-
-  .blog-dark .blog-article {
-    padding-top: var(--space-5);
-  }
-
-  .blog-article__body {
-    font-size: 1rem;
-    line-height: 1.65;
-  }
-
-  .blog-answer {
-    margin-bottom: var(--space-4);
-    padding: 14px 16px;
-    font-size: 1rem;
-    line-height: 1.6;
-  }
-
-  .blog-answer strong {
-    font-size: 1.25rem;
-  }
-
-  .blog-article__section p,
-  .blog-article__section p:first-of-type {
-    margin-bottom: var(--space-3);
-    font-size: 1rem;
-    line-height: 1.65;
-  }
-
-  .blog-article__end {
-    padding: var(--space-4);
   }
 }
 
@@ -1024,16 +667,6 @@
   }
 }
 
-/* El botón del cierre del artículo va sobre la hoja clara: vuelve al azul de marca (el blanco de .blog-head es para fondos oscuros). */
-.blog-dark .blog-article__end .btn--primary {
-  background: var(--color-ink);
-  color: var(--color-white);
-}
-
-.blog-dark .blog-article__end .btn--primary:hover {
-  background: var(--color-ink-strong);
-}
-
 .blog-dark .blog-cta {
   padding-top: var(--space-8);
 }
@@ -1076,29 +709,7 @@
   background: rgb(255 255 255 / 0.12);
 }
 
-/* Artículo (todos): las tarjetas blancas (respuesta, secciones, cierre) van directo sobre el fondo, sin hoja azul debajo
-   (tarjeta dentro de tarjeta encajonaba el texto y en celular le quitaba ancho). */
-.blog-dark .blog-article {
-  padding-top: var(--space-7);
-}
-
-.blog-dark .chapter__line {
-  background: rgb(255 255 255 / 0.7);
-}
-
-.blog-dark .chapter__line[data-state='active'] {
-  background: var(--color-gold);
-}
-
-/* Título de la sección junto al riel: vidrio azul del sitio en vez de una burbuja blanca sobre el fondo oscuro. */
-.blog-dark .chapter__card {
-  border-color: var(--card-blue-border);
-  background: var(--card-blue);
-  box-shadow: var(--card-blue-shadow);
-  color: var(--card-blue-title);
-}
-
-/* "Reducir movimiento": la tarjeta del riel y los resaltados cambian sin transición. */
+/* "Reducir movimiento": los resaltados cambian sin transición. */
 @media (prefers-reduced-motion: reduce) {
   .blog-index__link,
   .blog-chips a,

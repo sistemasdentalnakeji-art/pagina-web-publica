@@ -5,13 +5,13 @@
 // Decide qué página mostrar según la URL (rutas, en /en/ y /es/, en src/config/routes.ts) y fija el idioma
 // (LangContext) para todo el árbol. La página se elige por la CLAVE de la ruta (PAGES), igual en los dos idiomas:
 // • home → HomePage (src/pages/home/HomePage.tsx).
-// • services → ServicesPage (tarjetas de todos los servicios, src/pages/services/ServicesPage.tsx).
-// • benefits → BenefitsPage (promociones, convenios y aseguranzas, src/pages/benefits/BenefitsPage.tsx).
+// • services → ServicesPage (tarjetas de todos los servicios, src/pages/ServicesPage.tsx).
+// • benefits → BenefitsPage (promociones, convenios y aseguranzas, src/pages/BenefitsPage.tsx).
 // • promotions, agreements, insurance → PromotionsPage, AgreementsPage e InsurancePage (cada una con su diseño).
-// • contact → ContactPage (teléfonos, dirección y redes, src/pages/contact/ContactPage.tsx).
+// • contact → ContactPage (teléfonos, dirección y redes, src/pages/ContactPage.tsx).
 // • about → AboutPage (historia, misión y visión, equipo; src/pages/about/AboutPage.tsx).
 // • privacy, terms → PrivacyPage / TermsPage (src/pages/legal/).
-// • faq → FaqPage (src/pages/faq/FaqPage.tsx).
+// • faq → FaqPage (src/pages/FaqPage.tsx).
 // • Rutas con template 'service' y textos en src/data/services.ts → ServicePage (plantilla de servicio).
 // • Rutas con template 'blog' (hub, categorías y artículos, en los dos idiomas) → BlogRoute (src/pages/blog/).
 // • Cualquier otra ruta conocida → EmptyPage (destino en construcción, noindex).
@@ -32,19 +32,19 @@ import { SERVICE_PAGES } from '@/data/services'
 // Solo el Inicio va en el paquete principal; las demás páginas (Beneficios y el vacío/404 incluidos) y los extras que no se ven en la
 // primera pantalla (botones flotantes) se descargan aparte. El prerender (entry-server) espera
 // a que carguen, así que el HTML sale completo.
-const EmptyPage = lazy(() => import('@/pages/empty/EmptyPage').then((m) => ({ default: m.EmptyPage })))
-const BenefitsPage = lazy(() => import('@/pages/benefits/BenefitsPage').then((m) => ({ default: m.BenefitsPage })))
+const EmptyPage = lazy(() => import('@/pages/EmptyPage').then((m) => ({ default: m.EmptyPage })))
+const BenefitsPage = lazy(() => import('@/pages/BenefitsPage').then((m) => ({ default: m.BenefitsPage })))
 const FloatingContact = lazy(() => import('@/components/ui/FloatingContact').then((m) => ({ default: m.FloatingContact })))
 const BlogRoute = lazy(() => import('@/pages/blog/BlogRoute').then((m) => ({ default: m.BlogRoute })))
 const ServicePage = lazy(() => import('@/pages/service/ServicePage').then((m) => ({ default: m.ServicePage })))
-const ServicesPage = lazy(() => import('@/pages/services/ServicesPage').then((m) => ({ default: m.ServicesPage })))
-const PromotionsPage = lazy(() => import('@/pages/promotions/PromotionsPage').then((m) => ({ default: m.PromotionsPage })))
+const ServicesPage = lazy(() => import('@/pages/ServicesPage').then((m) => ({ default: m.ServicesPage })))
+const PromotionsPage = lazy(() => import('@/pages/PromotionsPage').then((m) => ({ default: m.PromotionsPage })))
 const AgreementsPage = lazy(() => import('@/pages/agreements/AgreementsPage').then((m) => ({ default: m.AgreementsPage })))
-const ContactPage = lazy(() => import('@/pages/contact/ContactPage').then((m) => ({ default: m.ContactPage })))
+const ContactPage = lazy(() => import('@/pages/ContactPage').then((m) => ({ default: m.ContactPage })))
 const AboutPage = lazy(() => import('@/pages/about/AboutPage').then((m) => ({ default: m.AboutPage })))
 const PrivacyPage = lazy(() => import('@/pages/legal/PrivacyPage').then((m) => ({ default: m.PrivacyPage })))
 const TermsPage = lazy(() => import('@/pages/legal/TermsPage').then((m) => ({ default: m.TermsPage })))
-const FaqPage = lazy(() => import('@/pages/faq/FaqPage').then((m) => ({ default: m.FaqPage })))
+const FaqPage = lazy(() => import('@/pages/FaqPage').then((m) => ({ default: m.FaqPage })))
 const InsurancePage = lazy(() => import('@/pages/insurance/InsurancePage').then((m) => ({ default: m.InsurancePage })))
 
 interface AppProps {
@@ -68,16 +68,16 @@ const PAGES: Partial<Record<RouteKey, React.ComponentType>> = {
 
 /** Archivo de cada página diferida (mismos imports que los lazy de arriba): el prerender precarga su paquete en el HTML. */
 const LAZY_SOURCES: Partial<Record<RouteKey, string>> = {
-  services: 'src/pages/services/ServicesPage.tsx',
-  benefits: 'src/pages/benefits/BenefitsPage.tsx',
-  promotions: 'src/pages/promotions/PromotionsPage.tsx',
+  services: 'src/pages/ServicesPage.tsx',
+  benefits: 'src/pages/BenefitsPage.tsx',
+  promotions: 'src/pages/PromotionsPage.tsx',
   agreements: 'src/pages/agreements/AgreementsPage.tsx',
   insurance: 'src/pages/insurance/InsurancePage.tsx',
-  contact: 'src/pages/contact/ContactPage.tsx',
+  contact: 'src/pages/ContactPage.tsx',
   about: 'src/pages/about/AboutPage.tsx',
   privacy: 'src/pages/legal/PrivacyPage.tsx',
   terms: 'src/pages/legal/TermsPage.tsx',
-  faq: 'src/pages/faq/FaqPage.tsx',
+  faq: 'src/pages/FaqPage.tsx',
 }
 
 /** Archivo de la página diferida que muestra `path` (misma elección que App), o null si va en el paquete principal. */
@@ -87,7 +87,7 @@ export function lazySourceOf(path: string): string | null {
   if (PAGES[route.key]) return LAZY_SOURCES[route.key] ?? null
   if (route.template === 'service' && SERVICE_PAGES[route.lang][route.key as ServiceKey]) return 'src/pages/service/ServicePage.tsx'
   if (route.template === 'blog') return 'src/pages/blog/BlogRoute.tsx'
-  return 'src/pages/empty/EmptyPage.tsx'
+  return 'src/pages/EmptyPage.tsx'
 }
 
 export function App({ path }: AppProps) {

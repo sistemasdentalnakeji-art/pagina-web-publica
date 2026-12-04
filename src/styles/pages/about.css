@@ -1,7 +1,7 @@
 /* ==========================================================================
    Página /nosotros/ — historia (línea de tiempo), misión y visión, y equipo por áreas.
    Línea de tiempo inspirada en "Growth Story Timeline" y tarjetas del equipo en "Flip Card" (21st.dev, código propio).
-   El fondo es oscuro, azul noche liso: los textos que van directo sobre él son claros
+   El fondo es oscuro, azul noche, con las fibras de luz arriba: los textos que van directo sobre él son claros
    y las tarjetas usan vidrio azul translúcido para conservar profundidad sin competir con el fondo. Los estilos base son el estado final: sin soporte de animation-timeline,
    con "reducir movimiento" o con "Pausar animaciones" todo se ve completo y quieto.
    ========================================================================== */
@@ -13,6 +13,21 @@
   --about-card-border: var(--card-blue-border);
   --about-card-text: var(--card-blue-text);
   --about-card-shadow: var(--card-blue-shadow);
+}
+
+/* Fibras de luz (FibersBackground) solo en la primera pantalla (título e inicio de la historia) y se desvanecen: así, al bajar,
+   salen de la vista y se pausan solas (un lienzo fijo de toda la página dibujaría todo el tiempo). */
+.about-page .fibers-bg {
+  bottom: auto;
+  height: 100lvh;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+
+.about-page .fibers-bg__view {
+  position: static;
+  height: 100%;
+  opacity: 0.76;
 }
 
 /* El foco del teclado, en blanco como en el hero y el footer (el azul de marca no se ve sobre el fondo oscuro). */
@@ -131,7 +146,7 @@
   border-radius: var(--radius-card);
   background: var(--about-card);
   box-shadow: var(--about-card-shadow);
-  backdrop-filter: blur(18px) saturate(0.78);
+  backdrop-filter: none; /* antes blur(18px) saturate(0.78) */
 }
 
 .timeline__title {
@@ -357,7 +372,7 @@
   border-radius: var(--radius-card);
   background: var(--about-card-soft);
   box-shadow: var(--about-card-shadow);
-  backdrop-filter: blur(18px) saturate(0.78);
+  backdrop-filter: none; /* antes blur(18px) saturate(0.78) */
 }
 
 /* Visión en azul noche (el mismo degradado del orbe de marca); el borde claro la separa del fondo oscuro. */
@@ -425,7 +440,7 @@
   border-radius: var(--radius-card);
   background: var(--about-card);
   box-shadow: var(--about-card-shadow);
-  backdrop-filter: blur(16px) saturate(0.78);
+  backdrop-filter: none; /* antes blur(16px) saturate(0.78) */
 }
 
 .value-card__icon {

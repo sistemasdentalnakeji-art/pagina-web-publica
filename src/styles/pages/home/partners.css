@@ -245,12 +245,6 @@
   box-shadow: none;
 }
 
-/* Anillos detrás del botón de WhatsApp: el contenedor crea su propio contexto para que queden sobre la sección y bajo el botón. */
-.section-cta--ringed {
-  position: relative;
-  isolation: isolate;
-}
-
 /* Solo los logos con su propio cuadro de fondo (Xolo Girls) llevan esquinas redondas: en los demás recortaría las esquinas. */
 .plate--logo img.is-framed {
   border-radius: 12px;
@@ -262,12 +256,6 @@
   height: auto;
   max-height: 120px;
   object-fit: contain;
-}
-
-/* Anillos detrás del botón de WhatsApp: el contenedor crea su propio contexto para que queden sobre la sección y bajo el botón. */
-.section-cta--ringed {
-  position: relative;
-  isolation: isolate;
 }
 
 @media (width >= 960px) {

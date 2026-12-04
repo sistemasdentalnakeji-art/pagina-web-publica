@@ -301,7 +301,7 @@ const PAGES: PageDef[] = [
         'Implantes, coronas, carillas, blanqueamiento, ortodoncia, limpieza, endodoncia y más servicios dentales en Tijuana. Conoce cada tratamiento en Dental Nakeji.',
     }),
   }),
-  // Página /beneficios/: promociones, convenios y aseguranzas en una sola página (pages/benefits/BenefitsPage.tsx).
+  // Página /beneficios/: promociones, convenios y aseguranzas en una sola página (pages/BenefitsPage.tsx).
   page('benefits', { en: '/en/benefits/', es: '/es/beneficios/' }, {
     en: withTitle('Benefits', {
       description:

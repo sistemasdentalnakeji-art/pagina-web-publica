@@ -1,5 +1,5 @@
 // Textos de la página /contacto/ (provisionales, pendientes de revisión de la clínica), en inglés (en) y español (es).
-// Teléfonos, dirección, correo, horario y WhatsApp salen de src/config/site.ts. Página: src/pages/contact/ContactPage.tsx.
+// Teléfonos, dirección, correo, horario y WhatsApp salen de src/config/site.ts. Página: src/pages/ContactPage.tsx.
 // Equivalencias del inglés: gan-harness/glosario-en.md.
 
 import type { Lang } from '@/config/routes'

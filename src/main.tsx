@@ -11,7 +11,7 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { App } from '@/app/App'
 import { SCHEDULE_ANCHOR, findRoute, routeOf } from '@/config/routes'
-import { applyHead } from '@/seo/head'
+import { applyHead } from '@/lib/head'
 import { motionOff, pauseOffscreen } from '@/lib/motion'
 import '@/styles/index.css'
 

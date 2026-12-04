@@ -3,7 +3,7 @@ import { InteractiveHoverContent } from '@/components/ui/AnimatedButtons'
 // SECCIÓN HERO (primera pantalla del homepage)
 //
 // Orbe con el isotipo + título, texto, botones y frases sobre el degradado azul fijo de toda la homepage (HomePage.tsx y
-// home/canvas.css). Las fibras de luz animadas se quitaron por rendimiento (docs/animaciones-quitadas.md).
+// home/canvas.css), con las fibras de luz de toda la página encima (FibersBackground en HomePage.tsx).
 // • Textos y tema (oscuro/claro) → src/data/home.ts (HERO).
 // • Burbujas flotantes → hero.ambientLabels en src/data/home.ts.
 // • Estilos → src/styles/pages/home/hero.css.

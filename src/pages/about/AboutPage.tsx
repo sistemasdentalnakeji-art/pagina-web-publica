@@ -4,9 +4,9 @@
 // • Historia: línea de tiempo vertical cuya línea se llena con el scroll (inspirada en "Growth Story Timeline" de 21st.dev).
 //   Cada tarjeta entra girando desde su lado, su borde se dibuja a mano y el contenido aparece en cascada
 //   (inspirado en "Sketchbook Reveal Card" de 21st.dev). Código propio: CSS animation-timeline, sin JS ni librerías.
-// • Equipo: tarjetas que voltean al hacer clic, sobre la aurora del hero (ver TeamSection.tsx).
-// • Fondo azul noche liso (sin animación); los textos que van
-//   directo sobre el fondo son claros y las tarjetas conservan su fondo blanco.
+// • Equipo: tarjetas que voltean al hacer clic, con fondo azul liso (ver TeamSection.tsx).
+// • Sin fondo propio: se ve el degradado azul fijo de la página (App.tsx); los textos que van
+//   directo sobre él son claros y las tarjetas conservan su fondo blanco.
 // • Textos → src/data/about.ts. Estilos → src/styles/pages/about.css.
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -15,6 +15,7 @@ import { useLang } from '@/app/lang'
 import { ABOUT_A11Y, ABOUT_INTRO, HISTORY, PURPOSE, VALUES, type HistoryPhoto } from '@/data/about'
 import { UI } from '@/data/ui'
 import { Band } from '@/components/decor/Band'
+import { FibersBackground } from '@/components/decor/FibersBackground'
 import { Icon } from '@/components/ui/Icon'
 import { motionOff } from '@/lib/motion'
 import { SoftBlurIn } from '@/pages/about/SoftBlurIn'
@@ -88,7 +89,7 @@ export function AboutPage() {
   const history = HISTORY[lang]
   const values = VALUES[lang]
   return (
-    <Band tone="night" className="about-page band--clip" labelledBy="nosotros-titulo">
+    <Band tone="night" className="about-page band--clip" labelledBy="nosotros-titulo" decor={<FibersBackground />}>
       <div className="container">
         <header>
           <p className="page-eyebrow">{intro.eyebrow}</p>

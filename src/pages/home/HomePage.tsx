@@ -11,6 +11,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { lazy, Suspense } from 'react'
+import { FibersBackground } from '@/components/decor/FibersBackground'
 import { Hero } from '@/pages/home/sections/Hero'
 // Estilos que sus secciones importan por su cuenta: también aquí, para que sigan en el CSS principal (mismo orden que antes) y
 // no lleguen tarde con su paquete diferido (la sección prerenderizada se vería un momento sin estilo).
@@ -29,6 +30,8 @@ export function HomePage() {
   return (
     // Un solo fondo para toda la página (el degradado azul del hero, en App.tsx), fijo detrás de las secciones.
     <div className="home-canvas">
+      {/* Fibras de luz de toda la página: encima del degradado azul y debajo de las secciones (home/canvas.css). */}
+      <FibersBackground />
       {/* Primera pantalla */}
       <Hero />
       {/* Tres mensajes animados con el scroll */}

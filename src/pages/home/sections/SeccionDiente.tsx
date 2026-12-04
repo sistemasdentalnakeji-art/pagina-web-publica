@@ -12,7 +12,7 @@
 //   `animation-timeline` (Safari anterior a 26, p. ej. iPhone 12): un efecto mide el scroll y pone `--story-p` (0 a 1) en el
 //   área; story.css lo usa para mover el hilo y el diente (clase `story--scrub`).
 // • El trazado del hilo se calcula con las cajas reales del texto (cualquier idioma y ancho) para no tocarlo:
-//   src/lib/storyThread.ts (prueba en tests/story-thread.spec.ts).
+//   src/lib/storyThread.ts.
 // ─────────────────────────────────────────────────────────────────────────────
 
 import { Fragment, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type RefObject } from 'react'

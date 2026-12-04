@@ -30,16 +30,4 @@ Prompt_Claude_Homepage_Nakeji.md
 # Informes de auditoría locales (contienen detalles internos; no van a git)
 AUDITORIA-*
 
-# Pruebas de Playwright (resultados locales)
-test-results/
-playwright-report/
-tests/**/*-snapshots/
 
-# Configuración de agentes y guía del entorno local (no va al repositorio)
-INSTALAR-ENTORNO.md
-
-# Candado de habilidades de agentes (no lo usa el sitio)
-skills-lock.json
-
-# Documentos, capturas y reportes: viven en Escritorio\Departamentos\DN\IT\Paginas Web\Docs (docs es un enlace a esa carpeta)
-/docs

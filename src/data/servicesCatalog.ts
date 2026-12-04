@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// TARJETAS DE LA PÁGINA /servicios/ (componente: pages/services/ServicesPage.tsx)
+// TARJETAS DE LA PÁGINA /servicios/ (componente: pages/ServicesPage.tsx)
 //
 // • Categorías, orden e intros: CATALOG_GROUPS (4-3-3-2-2). Para mover un servicio, cambia su línea `entry(...)`;
 //   la comprobación del final falla al compilar si un servicio de las rutas queda fuera o repetido.

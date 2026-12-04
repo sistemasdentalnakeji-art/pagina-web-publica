@@ -19,7 +19,18 @@
   color: var(--text-on-dark);
 }
 
-/* Fondo: el degradado fijo compartido (components/decor/PageGradient.tsx). */
+/* Fondo: el degradado fijo compartido (components/decor/PageGradient.tsx) y, encima, las fibras de luz (FibersBackground en
+   HomePage.tsx), fijas del tamaño de la pantalla mientras se baja y por debajo de todas las secciones. */
+.home-canvas > .fibers-bg {
+  z-index: -1;
+}
+
+.home-canvas > .fibers-bg .fibers-bg__view {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100lvh;
+}
 
 /* Las secciones ya no llevan fondo propio: se ven sobre el fondo compartido. */
 .home-canvas .hero,

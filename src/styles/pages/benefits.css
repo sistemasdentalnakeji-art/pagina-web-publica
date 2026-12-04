@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Página /beneficios/ (pages/benefits/BenefitsPage.tsx). Estructura parecida a /servicios/: encabezado con lista y
+   Página /beneficios/ (pages/BenefitsPage.tsx). Estructura parecida a /servicios/: encabezado con lista y
    tres tarjetas y una franja de contacto.
    Idea visual: "cuentas claras". Las tarjetas y la franja de cierre son boletos con perforación; al pasar el cursor por
    su botón, el renglón punteado se "recorta" en rojo y se marca la silueta del boleto, como una promoción por recortar.
@@ -124,7 +124,7 @@
 
 .benefit-grid__item {
   counter-increment: ticket;
-  filter: drop-shadow(0 12px 18px rgba(42, 66, 105, 0.1)) drop-shadow(0 1px 1px rgba(37, 36, 41, 0.1));
+  /* Sin drop-shadow (03-12-2026): se recalculaba en cada cuadro (/beneficios/ 24 fps) y sobre azul oscuro casi no se veía. */
   transition: transform 0.35s var(--ease);
 }
 
@@ -478,7 +478,7 @@ html[data-motion='paused'] .benefit-card__badge {
   margin-top: clamp(48px, 6vw, 80px);
   color: var(--color-white);
   /* Sombra en el contenedor (como en las tarjetas): da profundidad al talón cuando se despega. */
-  filter: drop-shadow(0 12px 18px rgba(42, 66, 105, 0.14)) drop-shadow(0 1px 1px rgba(37, 36, 41, 0.12));
+  /* Sin drop-shadow (03-12-2026): se recalculaba en cada cuadro (/beneficios/ 24 fps) y sobre azul oscuro casi no se veía. */
   transition: --notch 0.3s var(--ease);
 }
 
